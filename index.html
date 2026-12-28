@@ -1429,7 +1429,7 @@ function mvDraw(){const on=tabMode&&mvOn();$('mv').hidden=!on;$('today-s').class
  <button class="btn sm" data-mv="see">このスケールの5つの形を見る</button>`;
  const v=mvV();v.playbackRate=mvRate;v.onplay=()=>{quiet();v.playbackRate=mvRate;$('mv').querySelector('[data-mv=play]').textContent='止める';mvTick()};v.onpause=()=>{const p=$('mv').querySelector('[data-mv=play]');if(p)p.textContent='再生';mvChips()};v.onseeked=()=>{mvPrev=v.currentTime;mvPaint(v.currentTime,v.paused)};v.onended=()=>{if(mvLoop){v.currentTime=mvRange()[0];v.play()}};v.ontimeupdate=()=>{if(v.readyState)mvPos=v.currentTime;mvLap();mvSeekBar()};const mvSeekBar=()=>seekShow('mvK',v.currentTime,0,mv.len);$('mvK').oninput=e=>{mvSeek(+e.target.value)};seekShow('mvK',v.currentTime,0,mv.len);const p0=mvPos;v.onloadedmetadata=()=>mvSeek(p0);$('mv').querySelectorAll('[data-key]').forEach(q=>{q.onchange=()=>{const [r,t]=[...$('mv').querySelectorAll('[data-key]')].map(x=>x.value);mv={...mv,key:r===''?null:{r:+r,t:+t}};mvThink();mvSave();mvPaint(v.currentTime,true)}});$('mv').querySelector('details').ontoggle=e=>{mvFold=e.target.open};mvBtns()}
 function mvBtns(){const b=(k,t,p)=>`<button class="btn sm" data-mv="${k}"${p==null?'':` aria-pressed="${p}"`}>${t}</button>`,end=mvBar+mvLen-1,step=(w,t,n)=>`<div class="mvs"><span>${t} <b>${n+1}</b>小節目</span>${b(w+'-','−')}${b(w+'+','＋')}</div>`;
- $('mvL').innerHTML=`<h3>くり返し</h3><div class="mvr c4">${b('all','通す',!mvLoop&&mvFrom==null)}${b('one','この小節')}${b('from','ここから',mvFrom!=null)}${b('to','ここまで')}</div>`+(mvFrom!=null?`<p class="muted">${mvFrom+1}小節目から。終わりの所で「ここまで」を押す。</p>`:mvLoop?`${step('s','始め',mvBar)}${step('e','終わり',end)}${b('head','くり返しの頭に戻る')}`:'');
+ $('mvL').innerHTML=`<h3>くり返し</h3><div class="mvr c4">${b('all','通す',!mvLoop&&mvFrom==null)}${b('one','この小節')}${b('from','ここから',mvFrom!=null)}${b('to','ここまで')}</div>`+(mvFrom!=null?`<p class="muted">${mvFrom+1}小節目から。終わりの所で「ここまで」を押す。</p>${b('off','やめる')}`:mvLoop?`${step('s','始め',mvBar)}${step('e','終わり',end)}<div class="mvr c2">${b('head','頭に戻る')}${b('off','くり返しをやめる')}</div>`:'');
  $('mvR').innerHTML=RATES.map(r=>b('r'+r,rateText(r),mvRate===r)).join('');mvBand()}
 // くり返す所を、再生バーに黄色で出す
 function mvBand(){const k=$('mvK'),at=t=>`calc(13px + (100% - 26px) * ${(t/mv.len).toFixed(4)})`,[a,b]=mvFrom!=null?[mv.bars[mvFrom],mv.bars[mvFrom]]:mvRange(),on=mvLoop||mvFrom!=null;k.style.background=on?`linear-gradient(to right,transparent ${at(a)},var(--yellow) ${at(a)},var(--yellow) calc(${at(b)} + 3px),transparent calc(${at(b)} + 3px)) center/100% 26px no-repeat`:''}
@@ -1437,17 +1437,17 @@ function mvSeek(t){const v=mvV(),to=Math.max(0,Math.min(mv.len-.1,t));mvPrev=mvP
 const mvGo=i=>mvSeek(mv.bars[Math.max(0,Math.min(mv.bars.length-1,i))]-.02);
 function mvLoopSet(a,z){const last=mv.bars.length-1;mvBar=Math.max(0,Math.min(last,Math.min(a,z)));mvLen=Math.min(last,Math.max(a,z))-mvBar+1;mvLoop=true;mvFrom=null}
 function mvLoopDo(k){const now=mvBarAt(mvV().currentTime+.05),end=mvBar+mvLen-1;
- if(k==='all'){mvLoop=false;mvFrom=null}else if(k==='one')mvLoopSet(now,now);else if(k==='from'){mvFrom=now;mvLoop=false}
+ if(k==='all'||k==='off'){mvLoop=false;mvFrom=null}else if(k==='one')mvLoopSet(now,now);else if(k==='from'){mvFrom=now;mvLoop=false}
  else if(k==='to'){mvLoopSet(mvFrom??(mvLoop?mvBar:now),now);mvGo(mvBar)}
  else if(k==='s-'||k==='s+'){mvLoopSet(Math.max(0,Math.min(end,mvBar+(k==='s+'?1:-1))),end);mvGo(mvBar)}
  else if(k==='e-'||k==='e+')mvLoopSet(mvBar,Math.max(mvBar,end+(k==='e+'?1:-1)));else if(k==='head')mvGo(mvBar);
- mvBtns();if(k!=='all')$('mvL').querySelector(`[data-mv="${k}"]`)?.focus({preventScroll:true})}
+ mvBtns();$('mvL').querySelector(`[data-mv="${k==='off'?'all':k}"]`)?.focus({preventScroll:true})}
 function mvFix(k){const n=mv.notes[k],t=prompt(`${n[0]}弦のフレット（消すときは空にする）`,n[1]??'');if(t===null)return;const v=t.trim();if(v&&!(/^\d{1,2}$/.test(v)&&+v<=24))return tell('0〜24 の数字を入れてください');mv={...mv,notes:mv.notes.flatMap((q,i)=>i!==k?[q]:v?[[q[0],+v,q[2],1]]:[])};mvThink();mvSave();mvPaint(mvV().currentTime,true)}
 function labSet(e){const k=e.target.closest('[data-lab]')?.dataset.lab;if(!k)return false;labK=k;ls.set('lab',k);document.querySelectorAll('[data-lab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lab===k));return true}
 $('mv').onclick=e=>{if(labSet(e)){const t=mvV().currentTime,p=$('mvP');if(p)p.hidden=labK!=='fin';return mvPaint(t,true)}const f=e.target.closest('[data-mf]')?.dataset.mf;if(f)return mvFix(+f);const k=e.target.closest('[data-mv]')?.dataset.mv,v=mvV();if(!k)return;
  if(k==='see'){const i=mvBarAt(v.currentTime+.05),s=mvKeys[i];scl={...s};ls.set('scale',JSON.stringify([s.r,s.t]));scForm=formOf(s,mvNotes(i))??scAll()[0].i;scMode='list';ls.set('scm','list');history.replaceState(null,'','#scale');go('scale');return mapShow($('scMap'),scAll().find(p=>p.i===scForm).from)}
  if(k==='play')return v.paused?v.play().catch(()=>tell('再生できません')):v.pause();
- if(['all','one','from','to','s-','s+','e-','e+','head'].includes(k))return mvLoopDo(k);
+ if(['all','one','from','to','s-','s+','e-','e+','head','off'].includes(k))return mvLoopDo(k);
  if(k[0]==='j')return mvSeek(v.currentTime+ +k.slice(1));
  if(k[0]==='r'){mvRate=+k.slice(1);v.playbackRate=mvRate;return mvBtns()}
  mvGo(mvBarAt(v.currentTime+.05)+ +k)};
