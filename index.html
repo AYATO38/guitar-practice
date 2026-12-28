@@ -995,13 +995,13 @@ addEventListener('pagehide',flush);
 // 種類：名前、記号、度数、5つの形の押さえ方（C A G E D の開放の形。6弦から1弦。x は鳴らさない。- は、押さえられる形がないので出さない）
 const CTYPE=[['メジャー','',[0,4,7],'x32010 x02220 320003 022100 xx0232'],['マイナー','m',[0,3,7],'x3101x x02210 3100xx 022000 xx0231'],['7','7',[0,4,7,10],'x32310 x02020 320001 020100 xx0212'],['M7','M7',[0,4,7,11],'x32000 x02120 320002 021100 xx0222'],
  ['m7','m7',[0,3,7,10],'x3131x x02010 3100x1 020000 xx0211'],['sus2','sus2',[0,2,7],'x3003x x02200 300033 022x02 xx0230'],['sus4','sus4',[0,5,7],'x3301x x02230 33001x 022200 xx0233'],['add9','add9',[0,2,4,7],'x32030 x02420 300003 02x102 xx4230'],
- ['9','9',[0,2,4,7,10],'x3233x - 300001 020102 -'],['m9','m9',[0,2,3,7,10],'x3133x - - 020002 -'],['m7♭5','m7♭5',[0,3,6,10],'x31312 x0101x 313x2x 012030 xx0111'],['dim','dim',[0,3,6],'x31x12 x0121x 31x02x 0120xx xx0131']];
+ ['9','9',[0,2,4,7,10],'x3233x - 300001 020102 -'],['m9','m9',[0,2,3,7,10],'x3133x - - 020002 -'],['m7♭5','m7♭5',[0,3,6,10],'x31312 x0101x 3x332x 012030 xx0111'],['dim','dim',[0,3,6],'x31x12 x0121x 31x02x 0120xx xx0131'],['dim7','dim7',[0,3,6,9],'x3424x - 3x232x - xx0101']];
 // 形の名前、ルートの弦、開放の形でのルートのフレット、まわりの音を出す範囲（ルートから）
 const CAGED=[['C',5,3,-3,0],['A',5,0,0,3],['G',6,3,-3,0],['E',6,0,0,3],['D',4,0,0,3]],CNAME=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],NECK=17;
 // 指番号：いちばん低いフレットが2つ以上ならび、音が多いときは人差し指でまとめて押さえる
 function fingers(g){const on=g.map((f,n)=>[f,n]).filter(([f])=>f>0).sort((a,b)=>a[0]-b[0]||b[1]-a[1]),out={};if(!on.length)return out;
  const min=on[0][0],low=on.filter(v=>v[0]===min).map(v=>v[1]),near=low.some(n=>low.includes(n-1));
- const span=low.length>1&&on.at(-1)[0]-min>1&&g.slice(Math.min(...low),Math.max(...low)+1).every(f=>f>=min);
+ const span=low.length>1&&(on.at(-1)[0]-min>1||g[Math.max(...on.map(v=>v[1]))]>min)&&g.slice(Math.min(...low),Math.max(...low)+1).every(f=>f>=min);
  const bar=low.length>1&&!g.includes(0)&&(on.length>4||on.length===4&&(near||span)),rest=bar?on.filter(v=>v[0]!==min):on;
  if(bar)low.forEach(n=>out[n]=1);let k=bar||g.includes(0)&&min===2&&on.length<3?2:1;
  rest.forEach(([f,n],i)=>{const w=Math.max(k,Math.min(4-(rest.length-i-1),1+f-min));out[n]=w;k=w+1});return out}
@@ -1011,11 +1011,11 @@ function grip(root,type,form){const [name,rs,at,lo,hi]=CAGED[form],s=CTYPE[type]
  const g=has?raw.map((v,n)=>n&&s[6-n]!=='x'?v+r:-1):null,fr=has?g.filter(f=>f>=0):[];if(has&&Math.max(0,...Object.values(fingers(g)))>4)g[1]=-1;
  return {name,rs,r,g,from:Math.min(r+lo,...fr),to:Math.max(r+hi,...fr),fg:has?fingers(g):{}}}
 const degOf=(root,n,f)=>((STR[n]+f-root)%12+12)%12;
-let chd=(()=>{try{const [r,t]=JSON.parse(ls.get('chord'));if(CNAME[r]&&CTYPE[t])return {r,t}}catch{}return {r:0,t:0}})(),chForm=0;
-const FINGER=['','人','中','薬','小'],FNOTE='人＝人差し指、中＝中指、薬＝薬指、小＝小指。同じ指が並ぶ所は、1本でまとめて押さえる。';
-const fingerT=(x,y,z,t)=>`<text x="${x}" y="${y+z*.36}" font-size="${z}" font-weight="900" text-anchor="middle" stroke="var(--beige)" stroke-width="6" paint-order="stroke">${t}</text>`;
+let chd=(()=>{try{const [r,t]=JSON.parse(ls.get('chord'));if(CNAME[r]&&CTYPE[t])return {r,t}}catch{}return {r:0,t:0}})(),chForm=0,chFin=false;
+const FINGER=['0','人','中','薬','小'],FNOTE='人＝人差し指、中＝中指、薬＝薬指、小＝小指、0＝開放弦。同じ指が並ぶ所は、1本でまとめて押さえる。';
+const finB=()=>`<div class="cg c2">${['度数','指'].map((t,i)=>`<button class="btn sm" data-fin="${i}" aria-pressed="${chFin===!!i}">${t}</button>`).join('')}</div>`;
 // 9 が付くコードの2度は、9 と書く
-const chDeg=d=>d===2&&/9/.test(CTYPE[chd.t][1])?'9':DEG[d];
+const chDeg=d=>d===2&&/9/.test(CTYPE[chd.t][1])?'9':d===9&&CTYPE[chd.t][1]==='dim7'?'♭♭7':DEG[d];
 const chName=()=>CNAME[chd.r]+CTYPE[chd.t][1],dotC=(x,y,r,d,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d}" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+7}" font-size="${t.length>2?16:20}" text-anchor="middle">${t}</text>`;
 // 指板の図。a フレットから n 個。大きい丸が押さえる所、小さい丸は同じコードのほかの音
 function neckSvg(a,n,w,label,mark,mute,H=48){const L=64,y=k=>28+(k-1)*H,x=f=>L+(f-a+.5)*w;
@@ -1023,13 +1023,13 @@ function neckSvg(a,n,w,label,mark,mute,H=48){const L=64,y=k=>28+(k-1)*H,x=f=>L+(
  for(let f=0;f<=n;f++)g+=`<path d="M${L+f*w} 8V${H*5+48}" stroke="var(--ink)" stroke-width="${a+f===1?8:3}"/>`;
  for(let k=1;k<7;k++)g+=`<path d="M${L} ${y(k)}H${L+w*n}" stroke="var(--ink)" stroke-width="${1.2+k*.45}"/><text x="0" y="${y(k)+7}" font-size="20">${k}弦</text>`;
  for(let f=a;f<a+n;f++)g+=`<text x="${x(f)}" y="${H*5+78}" font-size="22" text-anchor="middle">${f||'開放'}</text>`;
- for(let k=1;k<7;k++)for(let f=a;f<a+n;f++){const m=mark(k,f);if(m)g+=m.big?(m.fg?fingerT(x(f)+(w>80?24:20),y(k),w>80?27:22,m.fg):'')+dotC(x(f)-(m.fg?w>80?14:11:0),y(k),m.fg&&w<=80?19:21,m.fill,m.t):`<circle cx="${x(f)}" cy="${y(k)}" r="8" fill="${m.fill==='var(--root)'?m.fill:'#fff'}" stroke="var(--ink)" stroke-width="2"/>`}
+ for(let k=1;k<7;k++)for(let f=a;f<a+n;f++){const m=mark(k,f);if(m)g+=m.big?dotC(x(f),y(k),21,m.fill,m.t):`<circle cx="${x(f)}" cy="${y(k)}" r="8" fill="${m.fill==='var(--root)'?m.fill:'#fff'}" stroke="var(--ink)" stroke-width="2"/>`}
  for(const k of mute)g+=`<text x="${L-10}" y="${y(k)+8}" font-size="22" text-anchor="middle">×</text>`;
  return `<svg viewBox="0 0 ${L+w*n+4} ${H*5+88}" role="img" aria-label="${label}">${g}</svg>`}
-const chBoard=(a,n,p,w,label)=>neckSvg(a,n,w,label,(k,f)=>{const d=degOf(chd.r,k,f);return CTYPE[chd.t][2].includes(d)?{big:p.g[k]===f,fill:d?'var(--yellow)':'var(--root)',t:chDeg(d),fg:p.g[k]===f&&FINGER[p.fg[k]]}:null},[1,2,3,4,5,6].filter(k=>p.g[k]<0));
+const chBoard=(a,n,p,w,label)=>neckSvg(a,n,w,label,(k,f)=>{const d=degOf(chd.r,k,f);return CTYPE[chd.t][2].includes(d)?{big:p.g[k]===f,fill:d?'var(--yellow)':'var(--root)',t:chFin&&p.g[k]===f?FINGER[p.fg[k]??0]:chDeg(d)}:null},[1,2,3,4,5,6].filter(k=>p.g[k]<0));
 // ---- 形からコードの名前を調べる ----
 // 調べるときだけ使う種類（一覧にはない）
-const FTYPE=[...CTYPE.map(c=>[c[1],c[2]]),['6',[0,4,7,9]],['m6',[0,3,7,9]],['7sus4',[0,5,7,10]],['mM7',[0,3,7,11]],['M9',[0,2,4,7,11]],['aug',[0,4,8]],['dim7',[0,3,6,9]],['5',[0,7]]];
+const FTYPE=[...CTYPE.map(c=>[c[1],c[2]]),['6',[0,4,7,9]],['m6',[0,3,7,9]],['7sus4',[0,5,7,10]],['mM7',[0,3,7,11]],['M9',[0,2,4,7,11]],['aug',[0,4,8]],['5',[0,7]]];
 // g[弦]=フレット（−1 は鳴らさない）。いちばん低い音がルートのもの、音が全部そろうものを先に出す
 function findChord(g){const on=[6,5,4,3,2,1].filter(n=>g[n]>=0),pcs=on.map(n=>(STR[n]+g[n])%12),bass=pcs[0],match=(set,extra)=>{const hit=[];if(set.size<2)return hit;
   for(let r=0;r<12;r++)FTYPE.forEach(([name,tones],t)=>{const have=[...set].map(p=>(p-r+12)%12);if(!have.every(d=>tones.includes(d)))return;const miss=tones.filter(d=>!have.includes(d));
@@ -1064,23 +1064,23 @@ function miniNeck(t,p,a,n){const L=22,w=(220-L-4)/n,y=k=>16+(k-1)*27,root=(STR[p
  for(let f=0;f<=n;f++)g+=`<path d="M${L+f*w} 6V161" stroke="var(--ink)" stroke-width="1.5"/>`;
  for(let k=1;k<7;k++){g+=`<path d="M${L} ${y(k)}H${L+w*n}" stroke="var(--ink)" stroke-width="${.8+k*.25}"/>`;const f=p.g[k];
   if(f<0){g+=`<text x="10" y="${y(k)+6}" font-size="17" text-anchor="middle">×</text>`;continue}
-  const d=degOf(root,k,f),fz=w>45?19:15,x=L+(f-a+.5)*w-(w>45?10:7),tx=d===2&&/9/.test(CTYPE[t][1])?'9':DEG[d];
-  g+=`${fingerT(x+(w>45?23:20),y(k),fz,FINGER[p.fg[k]])}<circle cx="${x}" cy="${y(k)}" r="12.5" fill="${d?'var(--yellow)':'var(--root)'}" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y(k)+5}" font-size="${tx.length>1?12:14}" text-anchor="middle">${tx}</text>`}
+  const d=degOf(root,k,f),x=L+(f-a+.5)*w,tx=chFin?FINGER[p.fg[k]??0]:chDeg(d);
+  g+=`<circle cx="${x}" cy="${y(k)}" r="12.5" fill="${d?'var(--yellow)':'var(--root)'}" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y(k)+5}" font-size="${tx.length>2?11:tx.length>1?12:14}" letter-spacing="${tx.length>2?-2:0}" text-anchor="middle">${tx}</text>`}
  return `<svg viewBox="0 0 220 168" aria-hidden="true">${g}</svg>`}
 function formDraw(){const t=chd.t,c=CTYPE[t],list=FORM_ORDER.map(f=>({f,p:formGrip(t,f)})).filter(v=>v.p.g),lo=p=>Math.min(...p.g.filter(f=>f>=0)),n=Math.max(4,...list.map(({p})=>Math.max(...p.g)-lo(p)+1));
  const b=(k,v,on,x)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${x}</button>`;
- $('cdName').textContent=c[0]+'の形';$('cdTone').textContent=c[2].map(d=>d===2&&/9/.test(c[1])?'9':DEG[d]).join('・');
- $('chR').innerHTML=`<h2>種類</h2><div class="cg c4">${CTYPE.map((v,i)=>b('type',i,i===t,v[0])).join('')}</div><h2>${list.length}つの形</h2><div class="forms">${list.map(({f,p})=>`<button data-go="${f}"><b>${p.rs}弦ルート</b>${chNamed()?`<small>${p.name}の形</small>`:''}${miniNeck(t,p,lo(p),n)}</button>`).join('')}</div><p class="muted">上が1弦。× は鳴らさない弦。${FNOTE}紫（ルート）を出したい音のフレットに合わせると、その音のコードになる。図を押すと、${CNAME[chd.r]+c[1]} の場所が見られる。</p>`}
-function formDo(key,v){if(key==='type'){chd={...chd,t:v};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i}else if(key==='go'){chForm=v;chMode='name';chordDraw();chShow();return scrollTo(0,0)}else return;
+ $('cdName').textContent=c[0]+'の形';$('cdTone').textContent=c[2].map(chDeg).join('・');
+ $('chR').innerHTML=`<h2>種類</h2><div class="cg c4">${CTYPE.map((v,i)=>b('type',i,i===t,v[0])).join('')}</div><div class="line"><h2>${list.length}つの形</h2>${finB()}</div><div class="forms">${list.map(({f,p})=>`<button data-go="${f}"><b>${p.rs}弦ルート</b>${chNamed()?`<small>${p.name}の形</small>`:''}${miniNeck(t,p,lo(p),n)}</button>`).join('')}</div><p class="muted">上が1弦。× は鳴らさない弦。${chFin?FNOTE:''}紫（ルート）を出したい音のフレットに合わせると、その音のコードになる。図を押すと、${CNAME[chd.r]+c[1]} の場所が見られる。</p>`}
+function formDo(key,v){if(key==='type'){chd={...chd,t:v};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i}else if(key==='fin')chFin=!!v;else if(key==='go'){chForm=v;chMode='name';chordDraw();chShow();return scrollTo(0,0)}else return;
  chordDraw();$('chR').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})}
 function chordDraw(){if($('chord-s').hidden)return;const find=chMode==='find';$('chM').innerHTML=[['name','名前から'],['form','形の一覧'],['find','名前を調べる']].map(([k,t])=>`<button class="btn sm" data-mode="${k}" aria-pressed="${k===chMode}">${t}</button>`).join('');
  const byForm=chMode==='form';$('chP').hidden=$('chL').hidden=find||byForm;$('chR').hidden=!find&&!byForm;if(byForm)return formDraw();if(find)return findDraw(findChord(fd.g));const list=chAll(),b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===chForm),left=$('chMap')?.scrollLeft||0;
  $('cdName').textContent=chName();$('cdTone').textContent=CTYPE[chd.t][2].map(d=>`${DO[(chd.r+d)%12]}（${chDeg(d)}）`).join('・');
  $('chP').innerHTML=`<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===chd.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c4">${CTYPE.map((c,i)=>b('type',i,i===chd.t,c[0])).join('')}</div>`;
  $('chL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===chForm,chNamed()?p.name+'の形':chSpan(p)+'<small>フレット</small>')).join('')}</div><div id="chMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${chBoard(0,NECK,sel,64,chName()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。紫がルート。${chNamed()?'形の名前は、開放弦で押さえる C・A・G・E・D と同じ形という意味。':''}</p>
- <h2>${list.length}つの形</h2>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
+ <div class="line"><h2>${list.length}つの形</h2>${finB()}</div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
   return `<article><div class="line"><h3>${chNamed()?p.name+'の形':chSpan(p)+'フレット'}<small>${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${chNamed()?p.name+'の形':chSpan(p)+'フレット'}`)}</article>`}).join('')+
- `<p class="muted">丸の中は度数。${FNOTE}× は鳴らさない弦。小さい丸は、同じコードのほかの音。</p>`;
+ `<p class="muted">${chFin?FNOTE:'丸の中は度数。'}× は鳴らさない弦。小さい丸は、同じコードのほかの音。</p>`;
  $('chMap').scrollLeft=left}
 // 選んだ形が見える所まで、指板の全体を横に動かす
 function mapShow(m,from){m.scrollLeft=from<2?0:(64+from*64)*(m.firstElementChild.getBoundingClientRect().width/(68+64*NECK))-30}
@@ -1089,9 +1089,9 @@ function chPlay(p){const t=audio().currentTime+.05;[6,5,4,3,2,1].filter(n=>p.g[n
 $('chord-s').onkeydown=e=>{const c=e.target.dataset?.cell;if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();findTap(c)}};
 $('chord-s').onclick=e=>{const c=e.target.dataset?.cell;if(c)return findTap(c);const d=e.target.closest('button')?.dataset;if(!d)return;const key=Object.keys(d)[0],v=+d[key];
  if(key==='mode'){chMode=d.mode;chordDraw();return $('chM').querySelector(`[data-mode="${chMode}"]`).focus({preventScroll:true})}if(chMode==='find')return findDo(key,v);if(chMode==='form')return formDo(key,v);
- if(key==='play'){chForm=v;chPlay(chAll().find(p=>p.i===v))}else if(key==='form')chForm=v;
+ if(key==='play'){chForm=v;chPlay(chAll().find(p=>p.i===v))}else if(key==='form')chForm=v;else if(key==='fin')chFin=!!v;
  else{chd=key==='root'?{...chd,r:v}:{...chd,t:v};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i}
- chordDraw();chShow();$('chord-s').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})};
+ chordDraw();if(key!=='fin')chShow();$('chord-s').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})};
 // ---- スケール：CAGED の5つの形 ----
 // 名前、記号、度数、骨組みの5音（何番目の音か）。骨組みを1本の弦に2つずつ置き、残りの音を間に入れる
 const MIN5=[0,2,3,4,6],MAJ5=[0,1,2,4,5],ALL5=[0,1,2,3,4];
