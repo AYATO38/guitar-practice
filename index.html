@@ -100,7 +100,7 @@ input[type=date],input[type=number],textarea{width:100%;min-height:48px;padding:
 #course svg{display:block;width:100%;max-width:480px;margin:0 auto;border:2px solid var(--ink);border-radius:12px;touch-action:pan-y}#course .sp{cursor:pointer;outline:0}#course .sp:focus-visible .dot{stroke:var(--purple);stroke-width:6}#course text{text-anchor:middle;fill:var(--ink);font-weight:900;font-size:15px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}#course .tm{font:700 14px var(--f-num)}
 .beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.12)}}
 #menu:empty,#quest:empty{display:none}.card{border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--yellow-soft)}.card h3{margin:0;font-size:17px;font-weight:900;line-height:1.5}.card .d{font-size:14px;line-height:1.7;margin:6px 0 0}.card .row{margin-top:10px}.card label{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:700;font-size:14px;cursor:pointer}.card input{width:24px;height:24px;accent-color:var(--ink);margin:0}
-#today-s .wrap{padding-top:10px;gap:10px}#today-s.tabmode>.yellow,#today-s.tabmode .wrap>:not(#vid){display:none}#tab-s{padding-bottom:0}#tab-s .yellow-in{grid-template-columns:1fr}#ownU{font-size:16px;min-height:48px}.steps{margin:6px 0 0;padding-left:1.4em;font-weight:700;font-size:14px}#srcB[hidden]{display:none}#srcB{display:flex;gap:8px}#srcB .btn{flex:1}#srcB [aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}#menu{scroll-margin:8px}#vid{display:grid;gap:10px}#vid[hidden]{display:none}#ytb{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden}#ytb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#today-s .wrap{padding-top:10px;gap:10px}#today-s.tabmode>.yellow,#today-s.tabmode .wrap>:not(#vid){display:none}#tab-s{padding-bottom:0}#tab-s .yellow-in{grid-template-columns:1fr}#pad,#idea{display:grid;gap:12px}#idea[hidden],#techD[hidden],#techL[hidden]{display:none}#idea svg{width:100%;display:block}#idea text{font-weight:800;fill:var(--ink)}#idea .row{display:flex;flex-wrap:wrap;gap:6px}#idea .btn{flex:1 0 auto;min-height:48px}#idea .btn[aria-pressed=true],#techD .btn[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}#idea .fold p{margin:0 0 14px;font-weight:700}#pad h2{font-size:18px;margin:0}#techL h3{margin:18px 0 4px;font-size:14px}#techL h3:first-child{margin-top:0}#techL button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--rule);background:none;font-weight:700;font-size:16px;text-align:left;cursor:pointer;padding:0 2px}#techL button span{flex:1}#techL em{font-style:normal;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;border:1.5px solid var(--rule)}#techL .s1 em{background:var(--yellow-soft);border-color:var(--ink)}#techL .s2 em{background:var(--green);border-color:var(--ink)}#techL .tag{margin:0}#techD{display:grid;gap:12px;scroll-margin:8px}#techD h2{margin:0}#techD iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:var(--ink)}#techD ul{margin:0;padding-left:1.2em}#techD .row{display:flex;gap:6px}#techD .row .btn{flex:1;min-width:0;padding:0 4px;min-height:48px}#techD p,#techD h3{margin:0}#ownU{font-size:16px;min-height:48px}.steps{margin:6px 0 0;padding-left:1.4em;font-weight:700;font-size:14px}#srcB[hidden]{display:none}#srcB{display:flex;gap:8px}#srcB .btn{flex:1}#srcB [aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}#menu{scroll-margin:8px}#vid{display:grid;gap:10px}#vid[hidden]{display:none}#ytb{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden}#ytb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ctl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-weight:700;font-size:14px}.ctl .row{display:flex;gap:6px;flex-wrap:nowrap;margin:0}.ctl .btn{flex:1;min-width:0;padding:0 4px;min-height:44px;white-space:nowrap}.ctl .btn[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}#vbpm{flex:1;text-align:center;font:700 20px/44px var(--f-num)}#abT{margin:0}#io{width:100%}
 #road{scroll-margin:8px}#road>svg{display:block;width:100%;max-width:480px;margin:0 auto;border:2px solid var(--ink);border-radius:12px;touch-action:pan-y}#road .sp{cursor:pointer;outline:0}#road .sp:focus-visible circle{stroke:var(--purple);stroke-width:4}#road text{text-anchor:middle;fill:var(--ink)}#road .num{font:700 17px var(--f-num)}#road .nm{font-weight:900;font-size:12.5px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 #me{transition:transform 1.2s ease-in-out;pointer-events:none}.hop{animation:hop 1.6s ease-in-out infinite}@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
@@ -131,7 +131,7 @@ body.busy .status{padding-bottom:110px}
 </style></head><body><header class="bar"><div class="bar-in"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C12 29 3 14 3 9C3 4 9 3 16 3S29 4 29 9C29 14 20 29 16 29Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.2"/></svg>エレキギターの練習</span>
 <nav class="tabs" id="tabs" aria-label="画面">
 <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>今日</button>
-<button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l4 18H5zM12 16l5-11M6 16h12"/></svg>弾く</button>
+<button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C9 21 4 12 4 7.500C4 3.500 8 3 12 3S20 3.500 20 7.500C20 12 15 21 12 21Z"/></svg>奏法</button>
 <button data-tab="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h4M17 12h4M3 18h18"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>TAB</button>
 <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>記録</button>
 <button data-tab="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>目標</button>
@@ -143,16 +143,18 @@ body.busy .status{padding-bottom:110px}
 <div class="screen" id="today-s">
 <div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="eb" hidden>前の記録</p><p class="hero-label" id="date"></p><div class="big"><i id="cnt">0</i><small id="of"></small></div><p class="hero-note" id="phase"></p></div><div class="doodle"><svg viewBox="0 0 300 300" aria-hidden="true"><g transform="translate(112 190) rotate(-20)"><rect x="-9" y="-168" width="18" height="124" fill="var(--beige)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -144H9M-9 -122H9M-9 -101H9M-9 -81H9" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -168L-14 -204Q8 -214 16 -196L10 -168Z" fill="var(--purple)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -44C-30 -40 -32 -72 -48 -66C-64 -58 -54 -30 -47 -14C-42 0 -60 10 -62 34C-64 68 -32 82 0 82C32 82 64 68 62 34C60 10 42 2 45 -12C49 -26 60 -42 47 -53C35 -62 30 -42 14 -44Z" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -8H28C38 14 24 40 32 60C8 54 -22 44 -24 -8Z" fill="var(--lav)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 -44V-26H12V-44" fill="var(--beige)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15 0H15M-15 18H15M-15 36H15" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><circle cx="42" cy="44" r="5" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(6 236 214)"><rect x="196" y="160" width="86" height="98" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 184H282" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="212" cy="172" r="3" fill="var(--ink)"/><circle cx="226" cy="172" r="3" fill="var(--ink)"/><circle cx="239" cy="221" r="25" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="239" cy="221" r="8" fill="var(--ink)"/></g><path d="M196 92V52L230 43V82" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="188" cy="94" rx="10" ry="8" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="222" cy="85" rx="10" ry="8" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 134L264 120M274 146L288 140" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="all"></div></div><div id="week"></div></div></div>
 <section class="wrap"><div class="line"><h2 id="menuT">今日のコース</h2><div id="mode"><button data-m="30">30分</button><button data-m="15">15分</button></div></div>
-<div id="course"></div><button class="btn dark" id="startB">はじめる</button><div id="menu"></div>
+<div id="course"></div><button class="btn dark" id="startB">はじめる</button><div id="menu"></div><div id="idea" hidden></div><div id="padT"></div>
 <div id="vid" hidden><div id="ytb"><div id="yt"></div></div><div id="fb" hidden></div>
 <div class="ctl"><span>速さ</span><div class="row" id="rate"><button class="btn sm" data-r="0.5">0.5</button><button class="btn sm" data-r="0.75">0.75</button><button class="btn sm" data-r="1">1.0</button></div></div>
 <div class="lp"><span id="abL">くり返し</span><div class="row" id="ab"></div><p class="muted" id="abT" aria-live="polite"></p></div>
 <div class="ctl"><span>テンポ</span><div class="row" id="vm"><button class="btn sm" data-m="-4" aria-label="テンポを4下げる">−4</button><span id="vbpm">60</span><button class="btn sm" data-m="4" aria-label="テンポを4上げる">＋4</button><button class="btn sm" data-m="0" id="vmB">鳴らす</button></div></div></div><div id="ask" hidden></div>
-<details class="fold" id="tone" hidden><summary>ギターの音の設定</summary><div id="toneB"></div></details><div id="quest"></div></section>
+<details class="fold" id="tone" hidden><summary>ギターの音の設定</summary><div id="toneB"></div></details><div id="quest"></div><details class="fold" id="set"><summary>チューニング</summary><div class="row" id="open"><button class="btn sm" data-s="6" aria-label="6弦のミ">6弦</button><button class="btn sm" data-s="5" aria-label="5弦のラ">5弦</button><button class="btn sm" data-s="4" aria-label="4弦のレ">4弦</button><button class="btn sm" data-s="3" aria-label="3弦のソ">3弦</button><button class="btn sm" data-s="2" aria-label="2弦のシ">2弦</button><button class="btn sm" data-s="1" aria-label="1弦のミ">1弦</button></div>
+<p class="muted">音が出ないときは、iPhone の消音を切る。</p></details></section>
 </div>
 <div class="screen" id="play-s" hidden>
-<div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="plW">今やること</p><p class="hero-label" id="plT"></p><div class="tabOnly tp"><button class="btn sq" id="dn" aria-label="テンポを1下げる">−</button><span><b id="bpm">60</b><small>BPM</small></span><button class="btn sq" id="up" aria-label="テンポを1上げる">＋</button></div><p class="hero-note tabOnly" id="perT"></p></div><div class="doodle tabOnly" id="pend"></div></div></div>
-<section class="wrap"><p id="task"></p>
+<div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="plW">今週の基礎練</p><p class="hero-label" id="plT"></p><div class="tabOnly tp"><button class="btn sq" id="dn" aria-label="テンポを1下げる">−</button><span><b id="bpm">60</b><small>BPM</small></span><button class="btn sq" id="up" aria-label="テンポを1上げる">＋</button></div><p class="hero-note tabOnly" id="perT"></p></div><div class="doodle tabOnly" id="pend"></div></div></div>
+<section class="wrap" id="techW"><div id="techD" hidden></div><div id="techL"></div></section>
+<section class="wrap" id="padP"><div id="pad"><h2 class="tabOnly">今週の形で弾く</h2><p id="task"></p>
 <div class="stp"><i>1</i><h2 id="posT"></h2><button class="btn sm" id="hide" aria-pressed="false">隠す</button></div>
 <button class="btn dark tabOnly" id="playB">お手本を鳴らす</button>
 <div class="board" id="main"></div><p class="muted tabOnly key"><i></i>今弾く所</p>
@@ -160,9 +162,8 @@ body.busy .status{padding-bottom:110px}
 <div class="stp tabOnly"><i>2</i><h2>最後まで弾けたか押す</h2></div>
 <div class="two tabOnly"><button class="btn go" id="ok">弾けた <span id="dots">0/3</span></button><button class="btn" id="ng">弾けなかった</button></div>
 <p class="muted tabOnly" id="rule"></p>
-<div class="stp" id="chT"><i>2</i><h2>コードが変わったら、この音で止まる</h2></div><div id="chords"></div><p class="muted" id="chN">コードの名前を押すと、上の図にそのコードの音が出る。</p>
-<details class="fold" id="set"><summary>チューニング</summary><div class="row" id="open"><button class="btn sm" data-s="6" aria-label="6弦のミ">6弦</button><button class="btn sm" data-s="5" aria-label="5弦のラ">5弦</button><button class="btn sm" data-s="4" aria-label="4弦のレ">4弦</button><button class="btn sm" data-s="3" aria-label="3弦のソ">3弦</button><button class="btn sm" data-s="2" aria-label="2弦のシ">2弦</button><button class="btn sm" data-s="1" aria-label="1弦のミ">1弦</button></div>
-<p class="muted">音が出ないときは、iPhone の消音を切る。</p></details></section>
+<div class="stp" id="chT"><i>2</i><h2>コードが変わったら、この音で止まる</h2></div><div id="chords"></div><p class="muted" id="chN">コードの名前を押すと、上の図にそのコードの音が出る。</p></div>
+</section>
 </div>
 <div class="screen" id="log-s" hidden>
 <div class="yellow"><div class="yellow-in"><div><p class="hero-label">最高テンポ</p><p id="topN"></p><div class="big"><i id="top">—</i><small>BPM</small></div><p class="hero-note" id="gain"></p></div><div class="doodle"><svg viewBox="0 0 300 300" aria-hidden="true"><g transform="rotate(-6 140 160)"><rect x="56" y="50" width="164" height="214" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 88H220" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 40V62M116 40V62M148 40V62M180 40V62" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 226L112 196L138 208L166 164L194 128" fill="none" stroke="var(--purple)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="194" cy="128" r="9" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(34 244 160)"><rect x="230" y="84" width="28" height="124" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 208L244 238L258 208" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="230" y="84" width="28" height="18" fill="var(--lav)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M22 92L34 98M18 120H32" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
@@ -216,8 +217,19 @@ const WEEKS=[
 {n:'仕上げ',c:[JUST,'4小節を止まらずに。弾けたら続きを少し足す。'],s:['好きな形で弾く','夢現に合わせて、2つの形を使う。',S13],t:[['苦手なものを1つ'],'これまでの曲の中から選ぶ。'],o:['8小節を通す','間違えても止まらずに最後まで弾く。コツ：強く弾く音と弱く弾く音を分ける。']},
 {n:'録音の練習',c:[['いちばん好きだった曲'],'通して弾く。'],s:['8つの音をおさらい','力を抜いて、きれいな音で。',S8],t:[['ソロで使うもの'],'ソロの中で難しい所だけを取り出す。'],o:['8小節を録音してみる','毎回1回録音して、いちばんよいものを残す。']},
 {n:'録音',c:[['いちばん好きだった曲'],'通して弾く。'],s:['指ならし','ゆっくり上り下り。',S8],t:[['ソロで使うもの'],'難しい所だけ。'],o:['8小節を録音する','3回録音して、1つ選ぶ。']}];
-// コピーの最初の3分でやる基礎
+// 基礎練で毎日1つ気をつけること
 const BASE=['ピックは下・上を交互に','左手の指を弦から離しすぎない','4つのうち、1つ目だけを強く弾く'];
+// 考え方：曲ごとに、月〜土の [題, すること, 図の種類, まねて作るで使うこと]。曲の音の並びは書かず、端末に入れた音から図を作る
+const IDEA={'7lXwKDegxGk':{lo:0,root:11,chords:[['Bm7',11,[0,3,7,10]],['Gsus2',7,[0,2,7]],['Asus4',9,[0,5,7]],['D/A',2,[0,4,7]]],bass:[['6弦の開放（Em7）',4,[0,3,7,10]],['5弦の開放（A）',9,[0,4,7]],['6弦3（G）',7,[0,4,7]]],days:[
+ ['スケール','使っているのは、シから始まるマイナースケール（レのメジャーと同じ7つの音）。①黄色の音を低い順に弾く。②小さい丸も足して、7つの音を上り下りする。','scale','4つの音のうち、3つだけで作る。'],
+ ['中心の音','紫のシが中心の音。①紫を3か所とも弾く。②フレーズを弾いたあと、2弦の開放のシで終わる。終わった感じになるかを聴く。','center','最後を紫の音（3弦13）で終える。'],
+ ['コードトーン','コードの名前を押すと、フレーズの音の度数が出る。①紫と黄色の音だけを弾く。②2弦3のレの度数を、4つのコードで順に言う。','chords','下のコードの名前を押して、紫か黄色の音で止まる。'],
+ ['リフの仕組み','黄色のレを何度も弾き、1弦だけを動かしている。レは4つのコード全部に入っているので、動かさなくても合う。①1弦の音だけを順に弾く。②間にレを戻す。','fixed','夢現では、3弦13が4つのコード全部に入っている。3弦13を何度も弾き、間に2弦の13か16を入れる。'],
+ ['別のコードで試す','低い弦を1回鳴らして、伸ばしたまま1小節目を弾く。3つとも試す。同じレでも、低い音が変わると度数が変わる。','bass','作った2小節を、4つのコード全部で弾く。最後の音だけを、コードに合わせて変える。'],
+ ['おさらい','先に答えを言ってから、押して確かめる。','quiz','5日分から1つ選んで作り、録音する。']],
+ quiz:[['中心の音は何か','シ'],['動かさずに何度も弾く音は何か','レ（2弦3）'],['Bm7 のとき、レは何度か','♭3度'],['D/A のとき、レは何度か','ルート'],['レを動かさなくても合うのはなぜか','4つのコード全部に入っているから']]}};
+const ideaId=w=>w.c[0][1]?new URL(w.c[0][1]).searchParams.get('v'):'',ideaOf=w=>IDEA[ideaId(w)];
+const DO=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'],MINOR=[0,2,3,5,7,8,10];
 const dayNo=d=>Math.round((new Date(d+'T12:00')-new Date(START+'T12:00'))/864e5),weekNo=d=>Math.min(WEEKS.length-1,Math.max(0,Math.floor(dayNo(d)/7)));
 const weekDay=(w,n)=>{const d=new Date(START+'T12:00');d.setDate(d.getDate()+w*7+n);const v=iso(d);return v>END?END:v};
 // 進み方：軽めの週と最後の2週は日付どおり。ほかは「もう1週」と、弾かなかった週の分だけ後ろへずれる
@@ -280,7 +292,7 @@ function form(){const last=ears().filter(v=>v[0]<cur).at(-1),sun=((dayNo(cur)%7)
  const r=rec(),a=document.activeElement;
  if(a!==$('best'))$('best').value=r.bests[slot()]??'';$('bestL').textContent=`弾けた最高テンポ（${slotName(slot())}）`;if(a!==$('note'))$('note').value=r.note||'';$('rec').checked=!!r.rec;
 }
-function draw(){form();menu();ask();
+function draw(){form();menu();ask();techDraw();
  cal();goal();
 }
 
@@ -291,17 +303,17 @@ const keep=()=>ls.set('run',JSON.stringify(run));
 const makePos=w=>(w.o[2]||w.s[2]).pos;
 function items(date=cur){const w=wk(weekNo(date)),n=dayNo(date),day=((n%7)+7)%7;
  const it=(id,t,d,m30,m15,x={})=>({id,t,d,m:mode==='30'?m30:m15,...x}),vid=v=>v[1]?{v:v[1]}:{};
- const scale=it('scale',w.s[0],w.s[1],5,5,{pos:w.s[2].pos,hide:/見ないで/.test(w.s[0]+w.s[1])});
  // 奏法の最後の1分は、前に習ったもの。1日おきに、直前のものと、もっと前のものを出す
  const old=WEEKS.slice(0,w.i).map(v=>v.t[0]).filter((v,i,a)=>v[1]&&v[0]!==w.t[0][0]&&a.findIndex(z=>z[0]===v[0])===i),rv=old.length?old[n%2?n%old.length:old.length-1]:null;
- const week=makePos(w);
- // 新しい奏法の初日だけ10分にして、まねて作るを休む（先の日付は、その週の月曜を初日とみなす）
- const seen=Object.keys(days).some(v=>v<date&&days[v].done?.tech&&wk(weekNo(v)).t[0][0]===w.t[0][0]),fresh=mode==='30'&&w.t[0][1]&&!seen&&!days[date]?.done?.adlib&&(date<=today()||(day===0&&WEEKS.findIndex(v=>v.t[0][0]===w.t[0][0])===w.i));
+ const week=makePos(w),idea=ideaOf(w)?.days[day];
+ // 新しい奏法の初日だけ、基礎練10分・コピー10分にする（先の日付は、その週の月曜を初日とみなす）
+ const seen=Object.keys(days).some(v=>v<date&&days[v].done?.tech&&wk(weekNo(v)).t[0][0]===w.t[0][0]),fresh=mode==='30'&&w.t[0][1]&&!seen&&(date<=today()||(day===0&&WEEKS.findIndex(v=>v.t[0][0]===w.t[0][0])===w.i));
  const list=day===6?[it('sunday','録音して聴く','今週のコピーとソロを1回ずつ。先週の音と比べる。',10,5),it('ear','耳コピ','好きな曲から、歌える2小節を1つ選ぶ。TAB譜を見ずに音を探す。全部見つけたら「終わり」を押すと、かかった分数が残る。',10,5),
   it('impro','アドリブ','夢現のAメロを流して、図の音だけで弾く。作ったソロは使わない。間違えても止まらない。',5,5,{pos:week,back:true}),it('free','好きに弾く','弾きたい曲を弾く。',5,0)]
- :[it('phrase','コピー：'+w.c[0][0],w.c[1]+`最初の3分はゆっくり。${BASE[day%3]}。`,15,10,vid(w.c[0])),scale,
-  it('tech','奏法：'+w.t[0][0],(fresh?'初日。動画を見てから弾く。':'')+w.t[1]+(rv?` 最後の1分は「${rv[0]}」のおさらい。`:''),fresh?10:5,0,{...vid(w.t[0]),rv}),
-  w.r&&day===3?it('adlib',w.r[0],w.r[1],fresh?0:5,0,{pos:13,back:true}):it('adlib',w.o[0],w.o[1],fresh?0:5,0,{pos:week,back:true})];
+ :[it('tech','基礎練：'+w.t[0][0],(fresh?'初日。動画を見てから弾く。':'')+w.t[1]+`そのあと、下の形をお手本に合わせて弾く。${BASE[day%3]}。`+(rv?`最後の1分は「${rv[0]}」のおさらい。`:''),fresh?10:5,3,{...vid(w.t[0]),rv,pos:w.s[2].pos,hide:/見ないで/.test(w.s[0]+w.s[1])}),
+  it('phrase','コピー：'+w.c[0][0],w.c[1],fresh?10:15,7,vid(w.c[0])),
+  it('scale','考え方：'+(idea?idea[0]:w.s[0]),(idea?(w.i===1?'2回目の週は、図を見る前に答えを言う。':'')+idea[1]:w.s[1])+(mode==='15'?'残りの時間で、今日の考え方を使って自分の2小節を弾く。':''),5,5),
+  w.r&&day===3?it('adlib',w.r[0],w.r[1],5,0,{pos:13,back:true}):it('adlib',w.o[0],idea?`カポを外す。${idea[3]}`:w.o[1],5,0,{pos:week,back:true})];
  return list.filter(i=>i.m).map((i,k)=>k?i:{...i,d:'チューニングを合わせてから。'+i.d})}
 const donePatch=(id,v)=>({done:{...rec().done,[id]:v},...(id==='sunday'?{rec:v}:{})});
 const left=()=>run.rest??Math.max(0,Math.ceil((run.end-Date.now())/1000)),mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
@@ -313,7 +325,7 @@ const REST=2;
 function streak(){const p=Object.keys(days).filter(d=>d<=today()&&Object.values(days[d].done||{}).some(Boolean)).sort().map(dayNo),t=dayNo(today());if(!p.length||t-p.at(-1)-1>REST)return 0;
  let i=p.length-1;while(i>0&&p[i]-p[i-1]-1<=REST)i--;return p.at(-1)-p[i]+1}
 function quest(){const now=cur===today();$('quest').hidden=!now;if(!now)return;
- const sc=items().find(i=>i.id==='scale'),k=weekNo(cur),did=[0,1,2,3,4,5,6].filter(n=>Object.values(days[weekDay(k,n)]?.done||{}).some(Boolean)).length,need=WEEKS[k].easy?3:5,g=nextGoal();
+ const sc=items().find(i=>i.id==='tech'),k=weekNo(cur),did=[0,1,2,3,4,5,6].filter(n=>Object.values(days[weekDay(k,n)]?.done||{}).some(Boolean)).length,need=WEEKS[k].easy?3:5,g=nextGoal();
  let t='録音を1つ残す',ok=!!rec().rec,sub='';
  if(sc){const p=sc.pos,old=topIn(p,d=>d<cur),got=topIn(p,d=>d<=cur),aim=old[1]===2&&old[0]>=NEXT_AT?[NEXT_FROM,4]:[old[0]+4,old[1]];
   t=old[0]?`${NAMES[p]}を ${tempoText(aim)}で弾く`:`${NAMES[p]}の最初の速さを決める`;ok=score(got)>score(old);
@@ -340,7 +352,7 @@ $('phase').onclick=e=>{if(e.target.id==='see')toRoad()};
 $('backToday').onclick=()=>pick(today());
 $('startB').onclick=()=>{if(cur!==today())return goToday();const i=nextItem();if(i)begin(i)};
 function clock(){const nx=offer&&!run&&cur===today()&&!$('play-s').hidden?nextItem():null;$('now').hidden=!run&&!nx;document.body.classList.toggle('busy',!!run||!!nx);
- tools();{const l=items(),w=wk(weekNo(cur)),p=run&&['scale','adlib','impro'].includes(run.id)?run:l.find(i=>i.id==='scale')??{t:w.s[0],d:w.s[1]};$('plT').textContent=p.t;$('task').textContent=p.d}
+ tools();{const l=items(),w=wk(weekNo(cur)),p=run&&run.id==='tech'?run:l.find(i=>i.id==='tech')??{t:w.t[0][0],d:w.t[1]};$('plT').textContent=p.t.replace('基礎練：','');$('task').textContent=p.d;$('task').hidden=back}
  const key=run?run.id+run.t+(run.rest!=null):nx?'next'+nx.id:'';if($('now').dataset.key!==key){$('now').dataset.key=key;
   $('now').innerHTML=run?`<div><span><b>${esc(run.t)}</b><em id="tm"></em></span><button class="btn sm" data-n="pause">${run.rest!=null?'再開':'一時停止'}</button><button class="btn sm go" data-n="end">終わり</button></div>`:nx?`<div><b>次：${esc(nx.t)}（${nx.m}分）</b><button class="btn sm go" data-n="next">はじめる</button></div>`:''}
  if(run){$('tm').textContent=mmss(left());$('ring')?.setAttribute('stroke-dashoffset',run.total?left()/run.total-1:0)}}
@@ -358,15 +370,29 @@ async function renew(){if(document.hidden||inUse())return;
 setInterval(renew,RENEW_MS);setTimeout(renew,3000);
 function begin(i){audio();offer=false;opened=null;run={id:i.id,t:i.t,d:i.d,day:cur,end:Date.now()+i.m*60000,rest:null,rv:i.rv?.[0],total:i.m*60};cover(!!i.hide);keep();screenOn();
  if(back!==!!i.back)kind(!!i.back);
- if(i.pos){if(pos!==i.pos)setPos(i.pos);history.replaceState(null,'','#play');go('play')}
- menu();if(i.v)$('menu').scrollIntoView()}
+ if(i.pos&&pos!==i.pos)setPos(i.pos);if(i.id==='tech')techOff();
+ {const t=i.pos&&!i.back?'play':'today';history.replaceState(null,'','#'+t);go(t)}
+ menu();if(i.v||i.back||i.id==='scale')$('menu').scrollIntoView()}
 function pause(){run=run.rest!=null?{...run,end:Date.now()+run.rest*1000,rest:null}:{...run,rest:left()};if(run.rest!=null&&on)stop();keep();menu()}
-function finish(rang){quiet();const {id,day,total}=run,ear=id==='ear'&&total?{ear:{m:Math.max(1,Math.ceil((total-left())/60)),ok:!rang}}:{};run=null;offer=true;opened=null;keep();if(on)stop();if(back)kind(false);if(cur!==day){cur=day;autoDay=cur===today()}
+function finish(rang){quiet();const {id,day,total}=run,ear=id==='ear'&&total?{ear:{m:Math.max(1,Math.ceil((total-left())/60)),ok:!rang}}:{};run=null;offer=true;opened=null;keep();techOff();if(on)stop();if(back)kind(false);if(cur!==day){cur=day;autoDay=cur===today()}
  if(rang){chime();tell('時間です。')}const was=allDone();save({...donePatch(id,true),...ear});draw();screenOff();if(!was&&allDone()){if(!rang)strum();mood('joy',2500);history.replaceState(null,'','#today');go('today')}}
 $('now').onclick=e=>{const n=e.target.dataset.n;if(n==='pause')pause();else if(n==='end')finish(false);else if(n==='next'){const i=nextItem();if(i){go('today');begin(i)}}};
+const TGROUP=[['左手',['hp','slide','bend','vib']],['右手',['mute','pm','cut']],['両手',['dbl']],['あとで（今の予定の曲には出てこない）',['oct']]],TSTATE=['まだ','練習中','曲で使えた'];
+let techSel=null,techKey0='';
+const techOf=t=>t[1]?Object.keys(T).find(k=>T[k][0]===t[0])??Object.keys(T).find(k=>T[k][1]===t[1]):undefined;
+const techDone=k=>Object.keys(days).some(d=>days[d].done?.tech&&techOf(wk(weekNo(d)).t[0])===k),techAt=k=>days[START]?.tk?.[k]??(techDone(k)?1:0);
+function techDraw(){if($('play-s').hidden)return;const live=run?.id==='tech',now=techOf(wk(weekNo(today())).t[0]);
+ $('techL').hidden=live||!!techSel;$('techL').innerHTML=TGROUP.map(([g,ks])=>`<h3>${g}</h3>${ks.map(k=>`<button data-k="${k}" class="s${techAt(k)}" aria-expanded="${k===techSel}"><span>${esc(T[k][0])}</span>${k===now?'<i class="tag">今週</i>':''}<em>${TSTATE[techAt(k)]}</em></button>`).join('')}`).join('');
+ const k=techSel;$('techD').hidden=!k;if(k!==techKey0){techKey0=k;
+  const at=k?WEEKS.filter(w=>techOf(w.t[0])===k):[];
+  $('techD').innerHTML=k?`<h2>${esc(T[k][0])}</h2><iframe src="https://www.youtube.com/embed/${new URL(T[k][1]).searchParams.get('v')}?playsinline=1&rel=0" title="${esc(T[k][0])}の弾き方" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${at.length?`<h3>使う所</h3><ul>${at.map(w=>`<li><b>${esc(w.n)}</b>：${esc(w.t[1])}</li>`).join('')}</ul>`:''}<div class="row">${TSTATE.map((t,i)=>`<button class="btn sm" data-st="${i}">${t}</button>`).join('')}</div><p class="muted">曲の中で止まらずに弾けたら「曲で使えた」。</p><button class="btn sm" data-x>一覧に戻る</button>`:''}
+ if(k){$('techD').querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===techAt(k)));$('techD').querySelector('[data-x]').hidden=live}}
+const techOff=()=>{techSel=null;techKey0='';$('techD').innerHTML='';$('techD').hidden=true};
+$('techL').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;techSel=k;techDraw();$('techD').scrollIntoView()};
+$('techD').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset){techOff();techDraw();return}if(b.dataset.st)save({tk:{...days[START]?.tk,[techSel]:+b.dataset.st}},0,START)};
 const TABS=['today','play','tab','log','goal'];
 let tabMode=false;
-function go(t,top=true){t=TABS.includes(t)?t:'today';const was=tabMode;tabMode=t==='tab';TABS.forEach(k=>{$(k+'-s').hidden=k!==t;document.querySelector(`[data-tab=${k}]`).toggleAttribute('aria-current',k===t);if(k===t)document.querySelector(`[data-tab=${k}]`).setAttribute('aria-current','page')});if(tabMode)$('today-s').hidden=false;$('today-s').classList.toggle('tabmode',tabMode);if(was!==tabMode){quiet();fbMode='view';scan=NOSCAN;menu();if(tabMode)srcDraw()}if(top)scrollTo(0,0);if(t==='play'&&!run){const p=wk(weekNo(cur)).s[2].pos;if(pos!==p)setPos(p)}if(t==='log')pick(cur);if(t==='today')course();clock()}
+function go(t,top=true){t=TABS.includes(t)?t:'today';const was=tabMode;tabMode=t==='tab';TABS.forEach(k=>{$(k+'-s').hidden=k!==t;document.querySelector(`[data-tab=${k}]`).toggleAttribute('aria-current',k===t);if(k===t)document.querySelector(`[data-tab=${k}]`).setAttribute('aria-current','page')});if(tabMode)$('today-s').hidden=false;$('today-s').classList.toggle('tabmode',tabMode);if(was!==tabMode){quiet();fbMode='view';scan=NOSCAN;menu();if(tabMode)srcDraw()}if(top)scrollTo(0,0);if(t==='play'){if(!run){const p=wk(weekNo(cur)).s[2].pos;if(pos!==p)setPos(p)}if(run?.id==='tech')techSel??=techOf(wk(weekNo(run.day)).t[0])??null;techDraw()}else techOff();if(t==='log')pick(cur);if(t==='today')course();clock()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab!=='today')quiet();history.replaceState(null,'','#'+b.dataset.tab);go(b.dataset.tab)}};
 addEventListener('hashchange',()=>{if(!openNotes())go(location.hash.slice(1))});
 function openNotes(){if(!takeNotes(location.hash))return false;history.replaceState(null,'',location.pathname+location.search);go('today');if(items().some(i=>i.id==='phrase')){opened='phrase';menu()}return true}
@@ -582,14 +608,37 @@ setInterval(()=>{if(!vmOn)return;while(vmNext<ac.currentTime+.2){beep(Math.max(v
 $('vm').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;if(m==='0')return click(!vmOn);vbpm=Math.min(240,Math.max(30,vbpm+ +m));ls.set('vbpm',vbpm);panel()};
 // ---- 今日のコース：練習を道の上の丸で出す ----
 const K='fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',NOTE='<path d="M-4 8V-11L10-14V5" '+K+'/><circle cx="-8" cy="8" r="4.5" fill="var(--ink)"/><circle cx="6" cy="5" r="4.5" fill="var(--ink)"/>';
-const STOP={phrase:['コピー','<path d="M-7-11L12 0L-7 11Z" fill="var(--ink)"/>'],scale:['音','<path d="M-14-8H14M-14 0H14M-14 8H14" '+K+' stroke-width="2"/><circle cx="-6" cy="-8" r="5" fill="var(--purple)" stroke="var(--ink)" stroke-width="2"/><circle cx="6" cy="8" r="5" fill="var(--purple)" stroke="var(--ink)" stroke-width="2"/>'],
- tech:['奏法','<path d="M-14 9Q2 9 4-10M-3-4L4-12L11-4" '+K+'/>'],adlib:['作る',NOTE],sunday:['録音','<circle r="10" fill="var(--red)" stroke="var(--ink)" stroke-width="2.5"/>'],
+const STOP={phrase:['コピー','<path d="M-7-11L12 0L-7 11Z" fill="var(--ink)"/>'],scale:['考え方','<path d="M-14-8H14M-14 0H14M-14 8H14" '+K+' stroke-width="2"/><circle cx="-6" cy="-8" r="5" fill="var(--purple)" stroke="var(--ink)" stroke-width="2"/><circle cx="6" cy="8" r="5" fill="var(--purple)" stroke="var(--ink)" stroke-width="2"/>'],
+ tech:['基礎練','<path d="M-14 9Q2 9 4-10M-3-4L4-12L11-4" '+K+'/>'],adlib:['作る',NOTE],sunday:['録音','<circle r="10" fill="var(--red)" stroke="var(--ink)" stroke-width="2.5"/>'],
  ear:['耳コピ','<path d="M-8-3A9 9 0 1 1 7 4Q2 7 2 11A5 5 0 0 1-7 11M-3-3A4 4 0 1 1 3 0" '+K+'/>'],impro:['アドリブ','<path d="M-15 0Q-11-16-6 0T3 0T14-3" '+K+'/>'],free:['好きに弾く','<path d="M-11-9Q0-15 11-9Q12 2 0 13Q-12 2-11-9Z" fill="var(--purple)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>']};
 const stopName=i=>i.id==='adlib'&&/リフ/.test(i.t)?'リフ':STOP[i.id][0];
 // 練習の数ごとの丸の場所。最後の1つはゴール
 const WAY={2:[[80,262],[280,190],[130,84]],3:[[72,280],[284,250],[166,158],[280,80]],4:[[58,282],[178,264],[300,204],[126,156],[232,74]]};
 const trail=p=>p.slice(1).reduce((d,[x,y],i)=>{const [a,b]=p[i],m=(b+y)/2;return d+`C${a+(x>a?50:-50)} ${b} ${x} ${m+18} ${x} ${y}`},`M${p[0]}`);
 const field=()=>`<rect width="360" height="350" fill="var(--lav)"/><path d="M0 130Q90 104 190 128T360 118V350H0Z" fill="var(--mint)"/><path d="M0 236Q90 214 180 236T360 226V350H0Z" fill="var(--yellow-soft)"/><g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${tree(28,196)}${tree(338,106,.8)}${tree(56,116,.8)}${tree(336,322,.9)}${note(36,60)}${note(330,44)}</g>`;
+let ideaCd=0;
+const heard=id=>{try{const a=JSON.parse(ls.get('notes-'+id));return Array.isArray(a)?a.filter(n=>Array.isArray(n)&&Number.isInteger(n[0])&&Number.isInteger(n[1])):[]}catch{return []}};
+function ideaBoard(q,kind,used,ch){const L=50,w=FW2,y=n=>28+(n-1)*56,x=f=>L+(f-q.lo+.5)*w,pc=(n,f)=>(STR[n]+f)%12,mine=new Set(used.map(n=>n[0]+'-'+n[1])),count=k=>used.filter(n=>n[0]+'-'+n[1]===k).length,fixed=[...mine].sort((a,b)=>count(b)-count(a))[0];
+ let g=`<rect x="${L}" y="8" width="${w*FRETS}" height="320" fill="var(--beige)"/>`;
+ for(let f=0;f<=FRETS;f++)g+=`<path d="M${L+f*w} 8V328" stroke="var(--ink)" stroke-width="${q.lo+f===1?8:3}"/>`;
+ for(let n=1;n<7;n++)g+=`<path d="M${L} ${y(n)}H${L+w*FRETS}" stroke="var(--ink)" stroke-width="${1.2+n*.45}"/><text x="0" y="${y(n)+7}" font-size="20">${n}弦</text>`;
+ for(let f=0;f<FRETS;f++)g+=`<text x="${x(q.lo+f)}" y="358" font-size="24" text-anchor="middle">${q.lo+f||'開放'}</text>`;
+ for(let n=1;n<7;n++)for(let f=q.lo;f<q.lo+FRETS;f++){const p=pc(n,f),k=mine.has(n+'-'+f),inScale=MINOR.includes((p-q.root+12)%12),deg=ch?(p-ch[1]+12)%12:0,rt=ch?deg===0:p===q.root;
+  let fill='',t=DO[p];
+  if(ch){if(!k&&!rt)continue;fill=rt?'var(--purple)':ch[2].includes(deg)?'var(--yellow)':'#fff';t=DEG[deg]}
+  else if(kind==='fixed'){if(!k)continue;fill=n+'-'+f===fixed?'var(--yellow)':'#fff'}
+  else if(kind==='center'&&rt)fill='var(--purple)';
+  else if(k)fill=kind==='center'?'#fff':'var(--yellow)';
+  else{if(inScale&&kind==='scale')g+=`<circle cx="${x(f)}" cy="${y(n)}" r="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/>`;continue}
+  g+=`<circle cx="${x(f)}" cy="${y(n)}" r="22" fill="${fill}" stroke="var(--ink)" stroke-width="3"/><text x="${x(f)}" y="${y(n)+7}" font-size="${t.length>2?16:20}" text-anchor="middle">${t}</text>`}
+ return `<svg viewBox="0 0 560 368" role="img" aria-label="考え方の指板">${g}</svg>`}
+const KEYS={scale:'黄色はフレーズの音。小さい丸は、スケールの残りの音。',center:'紫が中心の音。白はフレーズの音。',chords:'数字は度数。紫はルート、黄色はほかのコードの音、白はコードにない音。',fixed:'黄色がいちばん多く弾く音。',bass:'数字は度数。紫はルート、黄色はほかのコードの音、白はコードにない音。'};
+function ideaDraw(i){const on=i?.id==='scale';$('idea').hidden=!on;if(!on)return;const w=wk(weekNo(cur)),q=ideaOf(w),day=q?.days[((dayNo(cur)%7)+7)%7];
+ if(!day){const v=w.s[2];$('idea').innerHTML=board(v.notes,v.lo,'i')+'<p class="muted">数字は指。紫が中心の音。</p>';return}
+ const kind=day[2];if(kind==='quiz'){$('idea').innerHTML=q.quiz.map(([a,b])=>`<details class="fold"><summary>${a}</summary><p>${b}</p></details>`).join('');return}
+ const used=heard(ideaId(w)),list=kind==='chords'?q.chords:kind==='bass'?q.bass:null;ideaCd=list?Math.min(ideaCd,list.length-1):0;
+ $('idea').innerHTML=(list?`<div class="row" id="ideaB">${list.map((c,j)=>`<button class="btn sm" data-i="${j}" aria-pressed="${j===ideaCd}">${c[0]}</button>`).join('')}</div>`:'')+ideaBoard(q,kind,used,list?.[ideaCd])+`<p class="muted">${KEYS[kind]}音の名前は、カポの所を開放として数えたもの。</p>`+(used.length?'':'<p class="muted">「TAB」で音を入れると、フレーズの音が図に出る。</p>')}
+$('idea').onclick=e=>{const j=e.target.closest('[data-i]')?.dataset.i;if(j!=null){ideaCd=+j;ideaDraw({id:'scale'})}};
 let courseKey='',courseDay='',courseAt=0,walk=0;
 function course(){if($('today-s').hidden)return;const list=items(),n=list.length,p=WAY[n],done=rec().done||{},day=cur+mode+n,at=list.findIndex(i=>!done[i.id]),to=at<0?n:at,key=[day,list.map(i=>+!!done[i.id]).join(''),opened,run?.id].join('/');
  if(key===courseKey)return;courseKey=key;
@@ -611,13 +660,13 @@ function menu(){
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
  const done=rec().done||{},i=items().find(i=>i.id===(opened??run?.id)),live=i&&run?.id===i.id;
  $('menu').innerHTML=i?`<div class="card"><h3>${esc(i.t)}</h3><p class="d">${esc(i.d)}</p><div class="row">${live?'':`<button class="btn sm go" data-g="${i.id}">はじめる（${i.m}分）</button>`}${i.v?`<a class="btn sm yt" href="${esc(i.v)}" target="_blank" rel="noopener">YouTube で開く</a>`:''}${i.rv?`<button class="btn sm" data-rv="${esc(i.rv[1])}">${rvOn===i.id?'今日の動画に戻す':'おさらいの動画'}</button>`:''}</div>${live?'':`<label><input type="checkbox" data-c="${i.id}" ${done[i.id]?'checked':''}>弾いた</label>`}</div>`:'';
- course();film(i);
+ course();film(tabMode?null:i);ideaDraw(tabMode?null:i);
  hero();
 }
 setInterval(()=>{
  if(autoDay&&cur!==today()&&!run){cur=sel=today();draw()}
  if(!run)return;
- if(left()>0){if(run.rest!=null)return;if(run.rv&&left()<=60){run={...run,t:'おさらい：'+run.rv,d:`残り1分は「${run.rv}」のおさらい。`,rv:null};keep();audio();[0,.18].forEach(z=>beep(ac.currentTime+z,1400,.3))}clock();const b=document.querySelector(`[data-l="${run.id}"]`);if(b)b.textContent=mmss(left());return}
+ if(left()>0){if(run.rest!=null)return;if(run.rv&&left()<=60){const was=run.rv;run={...run,t:'おさらい：'+run.rv,d:`残り1分は「${run.rv}」のおさらい。`,rv:null};techSel=Object.keys(T).find(k=>T[k][0]===was)??techSel;keep();techDraw();audio();[0,.18].forEach(z=>beep(ac.currentTime+z,1400,.3))}clock();const b=document.querySelector(`[data-l="${run.id}"]`);if(b)b.textContent=mmss(left());return}
  if(ready)finish(true);
 },500);
 $('menu').onclick=e=>{const v=e.target.closest('[data-rv]');if(v){const id=opened??run?.id;rvOn=rvOn===id?'':id;menu();return}const b=e.target.closest('[data-g]');if(!b)return;const i=items().find(i=>i.id===b.dataset.g);if(i)begin(i)};
@@ -696,8 +745,8 @@ const MIDI=[0,64,59,55,50,45,40];
 // ソロ作りの画面に出す、コードごとの終わる音
 function chords(){$('chords').innerHTML=CHORDS.map(([c,to,root],i)=>{const n=shape().notes.find(n=>MIDI[n[0]]+n[1]===to);return `<button data-c="${i}" aria-pressed="${i===cd}"><b>${c}</b><span>${n?`${n[0]}弦${n[1]}`:'—'}</span><span>${DEG[(to-root+120)%12]}度</span></button>`}).join('')}
 $('chords').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cd=cd===+b.dataset.c?-1:+b.dataset.c;neck()}};
-function kind(b){if(on)stop();back=b;if(cd>=0){cd=-1;neck()}if(b&&[5,9,10].includes(pos)){pos=makePos(wk(weekNo(cur)));neck()}
- document.querySelectorAll('.tabOnly').forEach(e=>e.hidden=b);$('chords').hidden=$('chT').hidden=$('chN').hidden=!b;load();if(b)chords();light(-1);show();tools()}
+function kind(b){if(on)stop();back=b;cd=-1;if(b&&[5,9,10].includes(pos))pos=makePos(wk(weekNo(cur)));neck();
+ $(b?'padT':'padP').append($('pad'));document.querySelectorAll('.tabOnly').forEach(e=>e.hidden=b);$('chords').hidden=$('chT').hidden=$('chN').hidden=!b;load();if(b)chords();light(-1);show();tools()}
 function pump(){
  if(next<ac.currentTime-.3)next=ac.currentTime+.05;
  while(next<ac.currentTime+.12){const q=tick%4===0;
@@ -740,7 +789,7 @@ function goal(){const g=nextGoal(),j=here(g),end=j>=AT.length,k=weekNo(today()),
  $('msT').textContent=end?'ロードマップ':j<PH.length?`今の目標（${md(PH[j].to)} まで）`:`今の目標（${ROAD[j-PH.length].w}）`;$('msN').textContent=end?'10か所とも達成':j<PH.length?LEN[j]:ROAD[j-PH.length].n;$('msB').hidden=rest<0;$('rest').textContent=rest;
  $('msD').innerHTML=end?'':`${j<PH.length&&rest<0?'期限を過ぎても続ける。':''}できた条件<span class="star" role="img" aria-label="${condOf(j).length}つのうち${ticked(j)}つ">${condOf(j).map((_,i)=>`<i class="${i<ticked(j)?'on':''}"></i>`).join('')}</span>`;
  $('condW').hidden=end;
- if(!end){const ic=['scale','phrase','adlib'],all=ticked(j)===condOf(j).length;$('cond').innerHTML=condOf(j).map((t,i)=>{const on=!!ticks()[j+'-'+i],x=j<PH.length?ic[i]:null;let bar='';
+ if(!end){const ic=['tech','phrase','adlib'],all=ticked(j)===condOf(j).length;$('cond').innerHTML=condOf(j).map((t,i)=>{const on=!!ticks()[j+'-'+i],x=j<PH.length?ic[i]:null;let bar='';
   if(i===0&&j<PH.length){const [b,n]=fast(),[tb,tn]=SPEED[j],p=Math.min(1,b*n/(tb*tn));bar=`<span class="bar"><span style="width:${Math.round(p*100)}%"></span></span><span class="num">今 ${b?`${b}（1拍に${n}つ）`:'まだ記録なし'} → 目標 ${tb}（1拍に${tn}つ）</span>`}
   return `<button class="cd" role="checkbox" aria-checked="${on}" data-t="${j}-${i}"><svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="${x?`color-mix(in srgb,${HUE[x]} 45%,#fff)`:'var(--yellow-soft)'}" stroke="var(--ink)" stroke-width="2"/>${x?`<g transform="scale(.9)">${STOP[x][1]}</g>`:`<text y="6" text-anchor="middle" style="font:700 18px var(--f-num)">${i+1}</text>`}</svg><span>${esc(t)}${bar}</span><i aria-hidden="true">${on?'✓':''}</i></button>`}).join('')+(all?`<button class="btn dark" data-hit="${j}">次の「${esc(j+1<AT.length?(j+1<PH.length?LEN[j+1]:ROAD[j+1-PH.length].n):'ゴール')}」へ進む</button>`:'')}
  const need=WEEKS[k].easy?3:5,did=wd.filter(d=>Object.values(d?.done||{}).some(Boolean)).length,rc=wd.some(d=>d?.rec),er=ears(),el=er.at(-1),ep=er.at(-2);
@@ -780,7 +829,7 @@ function hit(e){const j=e.target.closest('[data-hit]')?.dataset.hit;if(j==null)r
 const stageOf=i=>PH.findIndex(p=>weekDay(i,0)<=p.to),uniq=a=>[...new Set(a)];
 
 function weeks(n){const k=weekNo(today());const link=v=>v[1]?`<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`:esc(v[0]);
- return WEEKS.map((_,i)=>i).filter(i=>stageOf(i)===n).map(i=>{const w=wk(i);return `<li class="${i<k?'past':''}"><details><summary><span class="w">${md(weekDay(i,0))}〜${md(weekDay(i,6))}</span><b>${i<=k&&playedWeek(i)?'<span class="ck2" aria-label="弾いた">✓</span>':''}${esc(w.n)}${again(i)?'（もう1週）':''}${i===k?'<span class="tag">今</span>':''}${w.easy?'<span class="tag m">15分</span>':''}</b></summary><dl><dt>コピー</dt><dd>${link(w.c[0])}</dd><dt>音</dt><dd>${esc(w.s[0])}</dd><dt>奏法</dt><dd>${link(w.t[0])}</dd><dt>作る</dt><dd>${esc(w.o[0])}</dd>${w.r?`<dt>リフ</dt><dd>木曜：${esc(w.r[0])}</dd>`:''}</dl></details></li>`}).join('')}
+ return WEEKS.map((_,i)=>i).filter(i=>stageOf(i)===n).map(i=>{const w=wk(i);return `<li class="${i<k?'past':''}"><details><summary><span class="w">${md(weekDay(i,0))}〜${md(weekDay(i,6))}</span><b>${i<=k&&playedWeek(i)?'<span class="ck2" aria-label="弾いた">✓</span>':''}${esc(w.n)}${again(i)?'（もう1週）':''}${i===k?'<span class="tag">今</span>':''}${w.easy?'<span class="tag m">15分</span>':''}</b></summary><dl><dt>基礎練</dt><dd>${link(w.t[0])}</dd><dt>コピー</dt><dd>${link(w.c[0])}</dd><dt>考え方</dt><dd>${ideaOf(w)?'スケールからリフの仕組みまで、1日1つ':esc(w.s[0])}</dd><dt>作る</dt><dd>${esc(w.o[0])}</dd>${w.r?`<dt>リフ</dt><dd>木曜：${esc(w.r[0])}</dd>`:''}</dl></details></li>`}).join('')}
 
 // ---- 入力 ----
 
@@ -819,7 +868,7 @@ neck();kind(!!run&&!!items(run.day).find(i=>i.id===run.id)?.back);draw();if(!ope
 const DAY=/^\d{4}-\d{2}-\d{2}$/,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},pickKeys=(o,ok)=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>ok(k,v)));
 // 貼られた記録は、決まった形のものだけ通す
 const clean=d=>({mode:d.mode==='15'?'15':'30',rec:d.rec===true,note:typeof d.note==='string'?d.note.slice(0,500):'',done:pickKeys(d.done,(k,v)=>/^[a-z]{1,12}$/.test(k)&&typeof v==='boolean'),bests:pickKeys(d.bests,(k,v)=>/^\d{1,2}-[24]$/.test(k)&&v>=30&&v<=240),
- ...(Number.isInteger(d.ear?.m)&&d.ear.m>=1&&d.ear.m<=60?{ear:{m:d.ear.m,ok:d.ear.ok===true}}:{}),...(['go','again'].includes(d.next)?{next:d.next}:{}),...(d.ticks?{ticks:pickKeys(d.ticks,(k,v)=>/^\d-[0-2]$/.test(k)&&DAY.test(v))}:{}),...(d.goals?{goals:pickKeys(d.goals,(k,v)=>/^\d$/.test(k)&&DAY.test(v))}:{})});
+ ...(Number.isInteger(d.ear?.m)&&d.ear.m>=1&&d.ear.m<=60?{ear:{m:d.ear.m,ok:d.ear.ok===true}}:{}),...(['go','again'].includes(d.next)?{next:d.next}:{}),...(d.ticks?{ticks:pickKeys(d.ticks,(k,v)=>/^\d-[0-2]$/.test(k)&&DAY.test(v))}:{}),...(d.tk?{tk:pickKeys(d.tk,(k,v)=>/^[a-z]{2,4}$/.test(k)&&[0,1,2].includes(v))}:{}),...(d.goals?{goals:pickKeys(d.goals,(k,v)=>/^\d$/.test(k)&&DAY.test(v))}:{})});
 const cleanAll=o=>Object.fromEntries(Object.entries(obj(o)).filter(([k,v])=>DAY.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,clean(v)]));
 const FIRST_REC={'2026-12-28':{bests:{'4-2':68}}};
 const readAll=()=>{const t=localStorage.getItem('gtr-days');return cleanAll(t?JSON.parse(t):FIRST_REC)};
