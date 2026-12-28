@@ -43,7 +43,7 @@ svg{display:block;user-select:none;-webkit-user-select:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.mid{justify-content:center}
 .two{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.two .btn{padding:8px 6px;min-height:56px;font-size:15px}#dots{font-family:var(--f-num)}
 #pend{cursor:pointer;max-width:220px;justify-self:center}
-.lp{display:grid;gap:6px;font-weight:700;font-size:14px}.lp .row{flex-wrap:nowrap;gap:6px}.lp .btn{flex:1;min-width:0;padding:0 2px;min-height:48px;white-space:nowrap}.lp .btn[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}.lp p{margin:0;font-weight:400}.key{display:flex;align-items:center;gap:6px;margin:0}.key[hidden]{display:none}.key i{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}.key .rt{background:var(--purple)}.key .sm{width:11px;height:11px;border-width:2px;background:#fff;margin-left:14px}#fb{display:grid;gap:10px}#fb h3{margin:0;font-size:16px;font-weight:900}#fb p{margin:0}#fb svg{display:block;width:100%;max-width:560px;height:auto}#fb.edit svg{cursor:pointer;touch-action:manipulation}#fb text{font-weight:700;fill:var(--ink)}#fb .big1{min-height:72px;font-size:18px}#fb .row .btn{flex:1;padding:0 6px;min-height:44px;white-space:nowrap}#fb .list{font:700 14px/1.7 var(--f-num);overflow-wrap:anywhere}#tone[hidden]{display:none}#toneB svg{display:block;width:100%;max-width:480px;height:auto}#toneB text{font-weight:700;fill:var(--ink);text-anchor:middle}#toneB h3{margin:14px 0 6px;font-size:15px;font-weight:900}#toneB p{margin:8px 0 0}#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
+.lp{display:grid;gap:6px;font-weight:700;font-size:14px}.lp .row{gap:6px}.lp .btn{flex:1 0 44px;padding:0 2px;min-height:48px;white-space:nowrap}.lp .btn[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}.lp p{margin:0;font-weight:400}.key{display:flex;align-items:center;gap:6px;margin:0}.key[hidden]{display:none}.key i{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}.key .rt{background:var(--purple)}.key .sm{width:11px;height:11px;border-width:2px;background:#fff;margin-left:14px}#fb{display:grid;gap:10px}#fb h3{margin:0;font-size:16px;font-weight:900}#fb p{margin:0}#fb svg{display:block;width:100%;max-width:560px;height:auto}#fb.edit svg{cursor:pointer;touch-action:manipulation}#fb text{font-weight:700;fill:var(--ink)}#fb .big1{min-height:72px;font-size:18px}#fb .row .btn{flex:1;padding:0 6px;min-height:44px;white-space:nowrap}#fb .shot{overflow-x:auto;border:2px solid var(--rule);border-radius:10px}#fb .shot svg{display:block;cursor:pointer}#fb .chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#fb .chips>b{min-width:20px;font:700 16px var(--f-num)}#fb .chips button{min-height:44px;padding:0 8px;border:2px solid var(--rule);border-radius:8px;background:#fff;font-size:13px}#fb .chips button b{margin-left:3px;font-size:17px}#fb .chips .low{border-color:var(--red)}#fb .pickf{position:relative;display:flex;align-items:center;justify-content:center}#fb .pickf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#fb .stack{display:grid;gap:10px;padding-bottom:14px}#fb .list{font:700 14px/1.7 var(--f-num);overflow-wrap:anywhere}#tone[hidden]{display:none}#toneB svg{display:block;width:100%;max-width:480px;height:auto}#toneB text{font-weight:700;fill:var(--ink);text-anchor:middle}#toneB h3{margin:14px 0 6px;font-size:15px;font-weight:900}#toneB p{margin:8px 0 0}#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
 .todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 .todo:first-child{border-top:1px solid var(--rule)}
 .todo input,.ck input{width:24px;height:24px;accent-color:var(--ink);margin:0;cursor:pointer}
@@ -379,17 +379,21 @@ function toneFig(t){
 const CUT={'7lXwKDegxGk':{a:38,b:51}};
 // 小節の頭の時刻。分かっている動画は、小節を選んでくり返す。pre は弾き始める前の1拍
 const BARS={'7lXwKDegxGk':{at:39.79,len:8/3,n:4,pre:2/3}};
-const barLoop=k=>{const q=BARS[clip.id];return k==='x'?{}:k==='all'?CUT[clip.id]:{a:+(q.at+(k-1)*q.len-q.pre).toFixed(2),b:+(q.at+k*q.len).toFixed(2)}};
+const barsOf=()=>{try{const q=JSON.parse(ls.get('bars-'+clip?.id));if(q&&[q.at,q.len,q.n,q.pre].every(Number.isFinite)&&q.len>0&&q.n>0&&q.n<=64)return q}catch{}return BARS[clip?.id]};
+const barLoop=k=>{const q=barsOf();return k==='x'?{}:k==='all'?(q===BARS[clip.id]&&CUT[clip.id])||{a:Math.max(0,+(q.at-q.pre).toFixed(2)),b:+(q.at+q.n*q.len).toFixed(2)}:{a:Math.max(0,+(q.at+(k-1)*q.len-q.pre).toFixed(2)),b:+(q.at+k*q.len).toFixed(2)}};
 const sameLoop=(p,q)=>p.a===q.a&&p.b===q.b;
 const clipOf=u=>{const p=new URL(u).searchParams;return {id:p.get('v'),s:parseInt(p.get('t'))||0}};
+// 貼られた YouTube のリンクから、動画の番号だけを取り出す
+const videoUrl=t=>{try{const u=new URL(t.trim()),h=u.hostname.replace(/^(www|m)\./,''),id=h==='youtu.be'?u.pathname.slice(1):h==='youtube.com'?u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]:'';return /^[\w-]{11}$/.test(id||'')?yt(id,parseInt(u.searchParams.get('t'))||0):null}catch{return null}};
+const ownVideo=()=>{const v=ls.get('own');return v?videoUrl(v):null};
 const part=()=>{try{return JSON.parse(ls.get('loop-'+clip?.id))??CUT[clip?.id]??{}}catch{return {}}};
 const speed=()=>+ls.get('rate-'+clip?.id)||1;
-function film(i){fretShow(i);const u=i?.v?(rvOn===i.id&&i.rv?i.rv[1]:i.v):null;{const t=u&&Object.entries(TONE).find(([k])=>JSON.stringify(u).includes(k))?.[1];$('tone').hidden=!t;$('toneB').innerHTML=t?toneFig(t):''}$('vid').hidden=!u;if(!u){quiet();return}
+function film(i){fretShow(i);const u=i?.v?(rvOn===i.id&&i.rv?i.rv[1]:(i.id==='phrase'&&ownVideo())||i.v):null;{const t=u&&Object.entries(TONE).find(([k])=>JSON.stringify(u).includes(k))?.[1];$('tone').hidden=!t;$('toneB').innerHTML=t?toneFig(t):''}$('vid').hidden=!u;if(!u){quiet();return}
  const c=clipOf(u);if(c.id!==clip?.id){clip=c;fretReset();if(playerOk)player.cueVideoById({videoId:c.id,startSeconds:part().a??c.s})}
  $('abT').textContent=''; panel();if(ytAsked)return;ytAsked=true;
  window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:clip.id,playerVars:{playsinline:1,rel:0,start:Math.floor(part().a??clip.s),origin:location.origin},events:{onReady:()=>{playerOk=true;if(player.getVideoData?.().video_id!==clip.id)player.cueVideoById({videoId:clip.id,startSeconds:part().a??clip.s});player.setPlaybackRate(speed())},onStateChange:e=>{if(e.data===1)player.setPlaybackRate(speed())},onError:()=>{$('abT').textContent='動画を再生できません。「YouTube で開く」を押す。'}}})};
  const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>{ytAsked=false;$('abT').textContent='動画を読み込めません。通信を確かめる。'};document.head.append(j)}
-function loopDraw(p){const q=BARS[clip?.id],b=(k,t,on)=>`<button class="btn sm" data-p="${k}"${on==null?'':` aria-pressed="${on}"`}>${t}</button>`;
+function loopDraw(p){const q=barsOf(),b=(k,t,on)=>`<button class="btn sm" data-p="${k}"${on==null?'':` aria-pressed="${on}"`}>${t}</button>`;
  if(q){const ks=['x','all',...Array.from({length:q.n},(_,i)=>i+1)],now=ks.find(k=>sameLoop(p,barLoop(k)));$('abL').textContent='くり返す小節';$('ab').innerHTML=ks.map(k=>b(k,k==='x'?'なし':k==='all'?'全部':k,k===now)).join('');
   $('abT').textContent=now==='x'?'くり返さずに最後まで流れる':now==='all'?`1〜${q.n}小節目をくり返す`:now?`${now}小節目だけをくり返す（1拍前から）`:'小節を選ぶ';return}
  $('abL').textContent='くり返し';
@@ -399,11 +403,11 @@ function panel(){const p=part();document.querySelectorAll('#rate button').forEac
  loopDraw(p);$('vbpm').textContent=vbpm;$('vmB').textContent=vmOn?'止める':'鳴らす'}
 function quiet(){held=Date.now()+1000;if(playerOk&&player.getPlayerState?.()===1)player.pauseVideo();if(vmOn)click(false)}
 $('rate').onclick=e=>{const v=e.target.dataset.r;if(!v||!clip)return;ls.set('rate-'+clip.id,v);if(playerOk)player.setPlaybackRate(+v);panel()};
-$('ab').onclick=e=>{const k=e.target.closest('[data-p]')?.dataset.p;if(!k||!clip)return;if(!playerOk)return tell('動画が出てから押してください');const bars=BARS[clip.id],t=player.getCurrentTime(),p=part();
+$('ab').onclick=e=>{const k=e.target.closest('[data-p]')?.dataset.p;if(!k||!clip)return;if(!playerOk)return tell('動画が出てから押してください');const bars=barsOf(),t=player.getCurrentTime(),p=part();
  if(!bars&&k==='b'&&t<=(p.a??0)+.5)return tell('始めた所より後ろで押してください');
  const next=bars?barLoop(k):k==='x'?{}:k==='a'?{a:t}:{...p,b:t};ls.set('loop-'+clip.id,JSON.stringify(next));panel();
  if(next.b!=null){held=0;player.seekTo(next.a,true);player.playVideo()}};
-setInterval(()=>{if(Date.now()<held||!playerOk||player.getPlayerState?.()!==1)return;const p=part();if(p.b!=null&&fbMode!=='time'&&player.getCurrentTime()>=p.b)player.seekTo(p.a??0,true)},150);
+setInterval(()=>{if(Date.now()<held||!playerOk||player.getPlayerState?.()!==1)return;const p=part();if(p.b!=null&&!['time','pair'].includes(fbMode)&&player.getCurrentTime()>=p.b)player.seekTo(p.a??0,true)},150);
 // ---- コピーの指板：自分で入れた音を、動画に合わせて光らせる。音はこの端末の中だけに残す ----
 const FRETS=6,FW2=84,MAXF=22,LEAD=2;
 // 曲のスケール。root は中心の音（ド=0）を TAB の数字で数えたもの（カポ2なら2つ下）、lo は最初に見せるフレット
@@ -419,13 +423,13 @@ const fretSave=a=>ls.set(fretKey(),JSON.stringify(a));
 const NOTES=/#notes=([A-Za-z0-9_-]+)/;
 function takeNotes(text){const m=NOTES.exec(text);if(!m)return false;
  try{const o=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))),ok=/^[\w-]{11}$/.test(o.v)&&Array.isArray(o.n)&&o.n.length>0&&o.n.length<=400&&o.n.every(n=>Array.isArray(n)&&n.length===3&&Number.isInteger(n[0])&&n[0]>=1&&n[0]<=6&&Number.isInteger(n[1])&&n[1]>=0&&n[1]<=MAXF&&Number.isFinite(n[2])&&n[2]>=0);
-  if(!ok)throw 0;ls.set('notes-'+o.v,JSON.stringify(o.n));if(clip?.id===o.v)fretReset();tell(`指板に${o.n.length}音を入れました`)}catch{tell('リンクが途中で切れています。もう一度コピーしてください。')}return true}
+  if(!ok)throw 0;ls.set('notes-'+o.v,JSON.stringify(o.n));ls.set('plan-'+o.v,'');ls.set('bars-'+o.v,'');if(clip?.id===o.v)fretReset();tell(`指板に${o.n.length}音を入れました`)}catch{tell('リンクが途中で切れています。もう一度コピーしてください。')}return true}
 const fretReady=a=>a.length>0&&a.every(n=>n.length===3);
 const fretFit=f=>{if(f<fbLo)fbLo=f;else if(f>=fbLo+FRETS)fbLo=f-FRETS+1};
 // YouTube の位置は約0.26秒おきにしか変わらないので、その間を時計で補う
 let ckV=0,ckP=0;const MAXGAP=.5;
 function videoNow(){const v=player.getCurrentTime(),n=performance.now();if(v!==ckV){ckV=v;ckP=n}return player.getPlayerState()===1?v+Math.min(MAXGAP,(n-ckP)/1000*speed()):v}
-function fretReset(){fbMode='view';fbAt=-2;const a=frets();fbLo=a.length?Math.min(...a.map(n=>n[1])):scaleOf()?.lo??3;fretDraw()}
+function fretReset(){fbMode='view';scan=NOSCAN;pair=[];fbAt=-2;const a=frets();fbLo=a.length?Math.min(...a.map(n=>n[1])):scaleOf()?.lo??3;fretDraw()}
 function fretShow(i){const v=i?.id==='phrase'&&!!i.v&&rvOn!==i.id;if(v===fbOn&&!$('fb').hidden===v)return;fbOn=v;$('fb').hidden=!v;if(!v)fbMode='view';else if(clip)fretDraw()}
 // now は音の番号。編集中は全部の音を番号つきで出す
 function fretBoard(a,now){const L=50,w=FW2,h=56,y=n=>28+(n-1)*h,x=f=>L+(f-fbLo+.5)*w;
@@ -437,27 +441,131 @@ function fretBoard(a,now){const L=50,w=FW2,h=56,y=n=>28+(n-1)*h,x=f=>L+(f-fbLo+.
  const mine=new Set(a.map(n=>n[0]+'-'+n[1])),dim=now>=0?.5:1;
  for(let n=1;n<7;n++)for(let f=fbLo;f<fbLo+FRETS;f++){const d=degree(n,f),k=mine.has(n+'-'+f),fill=k?'var(--yellow-soft)':d===0?'var(--purple)':'#fff';
   if(k||d===0||d===1)g+=spot([n,f],fill,'var(--ink)',18,f,k?1:dim);else if(d===2)g+=`<circle cx="${x(f)}" cy="${y(n)}" r="8" fill="#fff" stroke="var(--ink)" stroke-width="2" opacity="${dim}"/>`}
- if(now>=0&&a[now])g+=spot(a[now],'var(--yellow)','var(--ink)',26,a[now][1],1);
+ if(now>=0&&a[now])a.filter((n,i)=>i===now||(n.length===3&&n[2]===a[now][2])).forEach(n=>{g+=spot(n,'var(--yellow)','var(--ink)',26,n[1],1)});
  return `<svg viewBox="0 0 560 368" role="img" aria-label="${fbLo}〜${fbLo+FRETS-1}フレットの指板">${g}</svg>`}
-function fretDraw(){if(!fbOn||!clip)return;const a=frets(),ok=fretReady(a),b=(k,t,c='')=>`<button class="btn sm ${c}" data-f="${k}">${t}</button>`;$('fb').className=fbMode==='edit'?'edit':'';
- const name=scaleOf()?.n??'指板',guide=scaleOf()?'<p class="muted key"><i class="rt"></i>中心の音<i class="sm"></i>スケールの残りの音</p>':'';const move=`<div class="row">${b('lo-','‹ 低いほう')}${b('lo+','高いほう ›')}</div>`;
- $('fb').innerHTML=fbMode==='edit'?`<h3>弾く順に、指板を押す</h3><p class="muted">動画の TAB の数字どおりに押す。丸のない所も押せる。</p>${fretBoard(a,a.length-1)}${move}<p class="list">${a.length?`${a.length}音：`+a.map(n=>`${n[0]}弦${n[1]}`).join(' → '):'まだ0音'}</p><div class="row">${b('undo','1つ消す')}${b('time','次へ','go')}</div>`
+// ---- TAB の画像を読む：6本の線 → 小節の線 → 線の上の数字。画像は端末の外に出さない ----
+const TABR=(()=>{
+const GW=12,GH=16,FONTS=['Arial','Helvetica','Verdana','Georgia','Times New Roman','Courier New'],MINSCORE=.72;
+let shapes=null;
+const grayOf=(cv)=>{const {width:W,height:H}=cv,d=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;return {g,W,H}};
+// 囲みの中の濃さを GW×GH にそろえる
+function norm(g,W,x0,y0,x1,y1,bg,dark){const w=x1-x0+1,h=y1-y0+1,side=Math.max(w,h*GW/GH),cx=(x0+x1)/2,v=new Float32Array(GW*GH),span=Math.max(1,bg-dark);
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const x=cx+((i+(a+.5)/3)/GW-.5)*side,y=y0-.5+(j+(b+.5)/3)/GH*h,xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,at=(p,q)=>p<x0-1||p>x1+1||q<y0||q>y1?0:Math.max(0,Math.min(1,(bg-g[q*W+p])/span));
+  s+=at(xi,yi)*(1-fx)*(1-fy)+at(xi+1,yi)*fx*(1-fy)+at(xi,yi+1)*(1-fx)*fy+at(xi+1,yi+1)*fx*fy}v[j*GW+i]=s/9}
+ const m=v.reduce((a,b)=>a+b)/v.length;let n=0;for(let i=0;i<v.length;i++){v[i]-=m;n+=v[i]*v[i]}n=Math.sqrt(n)||1;return v.map(a=>a/n)}
+const inkBox=(g,W,x0,y0,x1,y1,th)=>{let a=x1,b=y1,c=x0,d=y0,n=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*W+x]<th){n++;a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}return n?[a,b,c,d]:null};
+function samples(){if(shapes)return shapes;shapes=[];const cv=document.createElement('canvas');cv.width=cv.height=40;const c=cv.getContext('2d',{willReadFrequently:true});
+ for(const f of FONTS)for(const wt of ['400','700'])for(const px of [13,26])for(let d=0;d<10;d++){c.fillStyle='#fff';c.fillRect(0,0,40,40);c.fillStyle='#000';c.font=`${wt} ${px}px "${f}"`;c.textAlign='center';c.textBaseline='middle';c.fillText(d,20,20);const {g,W,H}=grayOf(cv),b=inkBox(g,W,0,0,W-1,H-1,150);if(b)shapes.push({d,v:norm(g,W,...b,255,0),r:(b[2]-b[0]+1)/(b[3]-b[1]+1)})}
+ return shapes}
+function digit(g,W,b,bg){let dark=255;for(let y=b[1];y<=b[3];y++)for(let x=b[0];x<=b[2];x++)dark=Math.min(dark,g[y*W+x]);const v=norm(g,W,...b,bg,dark),r=(b[2]-b[0]+1)/(b[3]-b[1]+1),best=new Array(10).fill(-1);
+ for(const s of samples()){let k=0;for(let i=0;i<v.length;i++)k+=v[i]*s.v[i];k-=Math.min(.3,Math.abs(r-s.r)*.4);if(k>best[s.d])best[s.d]=k}
+ const o=best.map((k,d)=>[k,d]).sort((a,b)=>b[0]-a[0]);return {d:o[0][1],k:o[0][0],gap:o[0][0]-o[1][0]}}
+function staves({g,W,H}){const rows=[];
+ for(let y=4;y<H-4;y++){let n=0;for(let x=0;x<W;x+=2){const v=g[y*W+x];if(v>90&&v<Math.min(g[(y-3)*W+x],g[(y+3)*W+x])-10)n++}rows.push([y,n*2])}
+ const lines=[];let cur=null;for(const [y,n] of rows){if(n>W*.2){cur??={s:0,w:0};cur.s+=y*n;cur.w+=n;cur.y1=y}else if(cur){lines.push(cur.s/cur.w);cur=null}}
+ // 等しい間かくで並ぶ6本を探す。間に余分な線があっても飛ばす
+ const out=[];for(let i=0;i<lines.length;i++){if(out.length&&lines[i]<=out.at(-1).L[5]+1)continue;
+  for(let j=i+1;j<Math.min(lines.length,i+4);j++){const sp=lines[j]-lines[i];if(sp<6||sp>H/8)continue;
+   const L=[0,1,2,3,4,5].map(k=>lines.reduce((m,y)=>Math.abs(y-lines[i]-k*sp)<Math.abs(m-lines[i]-k*sp)?y:m,-1e9)),q=(L[5]-L[0])/5;
+   if(L.every((y,k)=>Math.abs(y-L[0]-k*q)<q*.16)&&new Set(L).size===6){out.push({L,sp:q});break}}}return out}
+const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+function barLines({g,W},{L,sp}){const y0=Math.round(L[0]),y1=Math.round(L[5]),hit=[];
+ for(let x=2;x<W-2;x++){const col=[];for(let y=y0;y<=y1;y++)col.push(g[y*W+x]);const bg=Math.max(median(Array.from({length:21},(_,i)=>g[Math.round(L[0]+sp/2)*W+Math.min(W-1,Math.max(0,x-10+i))])),120);
+  const need=bg-70,full=col.filter(v=>v<need).length/col.length;const past=[.45,.7,.95].every(k=>g[Math.round(y1+sp*k)*W+x]<need),above=[.45,.7].every(k=>g[Math.round(y0-sp*k)*W+x]<need);if(full>.93&&!past&&!above)hit.push(x)}
+ const bars=[];for(const x of hit)if(!bars.length||x-bars.at(-1)[1]>sp*.8)bars.push([x,x]);else bars.at(-1)[1]=x;return bars.filter(b=>b[1]-b[0]<sp).map(b=>(b[0]+b[1])/2)}
+function numbers({g,W},{L,sp},xa,xb){const out=[];
+ L.forEach((ly,si)=>{const y0=Math.round(ly-sp*.52),y1=Math.round(ly+sp*.52),cols=[];
+  const bg=median(Array.from({length:Math.max(1,Math.round((xb-xa)/3))},(_,i)=>g[Math.round(ly+sp*.5)*W+Math.round(xa+i*3)])),th=bg-75;
+  for(let x=Math.ceil(xa);x<=xb;x++){let n=0;for(let y=y0;y<=y1;y++)if(g[y*W+x]<th)n++;cols.push(n)}
+  const gr=[];cols.forEach((n,i)=>{if(!n)return;const x=Math.ceil(xa)+i,l=gr.at(-1);if(l&&x-l[1]<=1)l[1]=x;else gr.push([x,x])});
+  const marks=[];for(const [a,b] of gr){const w=b-a+1,box=inkBox(g,W,a,y0,b,y1,th);if(!box)continue;const h=box[3]-box[1]+1;
+   if(h<sp*.55||w<sp*.12||w>sp*2.1)continue;
+   // 数字は線のそばに収まる。上下へはみ出すものは、音符の棒か休符
+   const over=(yy,p,q,lim)=>{const y=Math.round(yy);for(let x=p;x<=q;x++)if(g[y*W+x]<lim)return true;return false};
+   const lim=w<sp*.42?bg-60:bg-110;if(over(ly-sp*.5,a,b,lim)||over(ly+sp*.5,a,b,lim))continue;
+   const parts=w>h*1.05?[[a,Math.round((a+b)/2)],[Math.round((a+b)/2)+1,b]]:[[a,b]];
+   for(const [p,q] of parts){const bb=inkBox(g,W,p,y0,q,y1,th);if(!bb)continue;marks.push({x0:p,x1:q,...digit(g,W,bb,bg)})}}
+  for(let i=0;i<marks.length;i++){const m=marks[i],n=marks[i+1];if(m.k<MINSCORE)continue;
+   if(n&&n.k>=MINSCORE&&n.x0-m.x1<sp*.4&&m.d>0&&m.d<3){out.push({s:si+1,f:m.d*10+n.d,x:(m.x0+n.x1)/2,k:Math.min(m.k,n.k)});i++}else out.push({s:si+1,f:m.d,x:(m.x0+m.x1)/2,k:m.k})}});
+ // 縦に並ぶ数字は和音。同じ横の位置にそろえて、弦の順に並べる
+ const chords=[];for(const n of out.sort((a,b)=>a.x-b.x)){const c=chords.at(-1);if(c&&n.x-c[0].x<sp*.5)c.push(n);else chords.push([n])}
+ return chords.flatMap(c=>{const x=c.reduce((t,n)=>t+n.x,0)/c.length;return c.map(n=>({...n,x})).sort((a,b)=>a.s-b.s)})}
+const BIG=22;
+function scaled(cv,k){const c=document.createElement('canvas');c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(cv,0,0,c.width,c.height);return c}
+// 線の間かくを BIG にそろえてから読み、位置は元の画像の大きさで返す
+function read(cv){const first=staves(grayOf(cv));if(!first.length)return [];
+ const k=Math.min(3,Math.max(.5,BIG/first[0].sp)),im=grayOf(scaled(cv,k));
+ return staves(im).map(st=>{const bl=barLines(im,st),bars=[];
+  for(let i=0;i+1<bl.length;i++){const a=bl[i],b=bl[i+1];if(b-a<st.sp*3)continue;
+   bars.push({x0:a/k,x1:b/k,y0:(st.L[0]-st.sp*.9)/k,y1:(st.L[5]+st.sp*.9)/k,notes:numbers(im,st,a+st.sp*.25,b-st.sp*.25).map(n=>({...n,x:n.x/k}))})}
+  return {top:st.L[0]/k,sp:st.sp/k,bars}}).filter(s=>s.bars.length)}
+return {read}})();
+
+// 画像から読んだ音。plan は [弦, フレット, 16分で数えた位置]。タイミングを付け直すときに使う
+const NOSCAN={imgs:[],picked:[],busy:false},STEPS=16;
+let scan=NOSCAN,pair=[],fold=false;
+const planOf=()=>{try{const q=JSON.parse(ls.get('plan-'+clip?.id));return q&&Array.isArray(q.n)&&q.n.length&&q.n.every(n=>n.length===3&&n.every(Number.isInteger))&&q.bars>0?q:null}catch{return null}};
+const slotsOf=p=>new Set(p.n.map(n=>n[2])).size;
+async function readImages(files){const list=[...files].filter(f=>f.type.startsWith('image/')).slice(0,12);if(!list.length)return tell('画像を選んでください');
+ fbMode='scan';scan={...scan,busy:true};fretDraw();let miss=0;
+ for(const f of list){await new Promise(z=>setTimeout(z,30));const url=URL.createObjectURL(f);
+  try{const im=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=url}),k=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cv.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,cv.width,cv.height);
+   const st=TABR.read(cv).filter(q=>q.bars.some(b=>b.notes.length));if(!st.length){miss++;continue}
+   const all=st.flatMap(q=>q.bars),x0=Math.max(0,Math.min(...all.map(b=>b.x0))-8),x1=Math.min(cv.width,Math.max(...all.map(b=>b.x1))+8),y0=Math.max(0,Math.min(...all.map(b=>b.y0))),y1=Math.min(cv.height,Math.max(...all.map(b=>b.y1))),c=document.createElement('canvas');
+   c.width=x1-x0;c.height=y1-y0;c.getContext('2d').drawImage(cv,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
+   scan={...scan,imgs:[...scan.imgs,{src:c.toDataURL('image/jpeg',.85),x0,y0,w:c.width,h:c.height,sp:st[0].sp,bars:st.flatMap(q=>q.bars.map(b=>({...b,sp:q.sp})))}]}}
+  catch(e){console.warn('画像を読めませんでした',e);miss++}finally{URL.revokeObjectURL(url)}}
+ scan={...scan,busy:false};fretDraw();if(miss)tell(`${miss}枚は TAB の線を見つけられませんでした`)}
+// 選んだ小節を、1つの曲の並びにする。拍の位置は、音の横の位置から決める
+function planFrom(picked){const pad=Math.min(...picked.filter(b=>b.notes.length).map(b=>(b.notes[0].x-b.x0)/b.sp));
+ const n=picked.flatMap((b,k)=>{const p=pad*b.sp,w=b.x1-b.x0-1.1*p;return b.notes.map(q=>[q.s,q.f,k*STEPS+Math.max(0,Math.min(STEPS-1,Math.round((q.x-b.x0-p)/w*STEPS)))])});
+ return {n:n.sort((a,b)=>a[2]-b[2]||a[0]-b[0]),bars:picked.length}}
+function scanDraw(b){const im=scan.imgs.map((m,i)=>{const z=Math.max(1,10/m.sp);return `<div class="shot"><svg viewBox="0 0 ${m.w} ${m.h}" style="width:${Math.round(m.w*z)}px;max-width:none"><image href="${m.src}" width="${m.w}" height="${m.h}"/>${m.bars.map((q,j)=>{const at=scan.picked.findIndex(p=>p.key===i+'-'+j),x=q.x0-m.x0,y=q.y0-m.y0,w=q.x1-q.x0,h=q.y1-q.y0;return `<g role="button" tabindex="0" data-bar="${i}-${j}" aria-label="${j+1}つ目の小節" aria-pressed="${at>=0}"><rect x="${x+2}" y="${y}" width="${w-4}" height="${h}" rx="${m.sp*.4}" fill="${at>=0?'var(--yellow)':'transparent'}" fill-opacity=".35" stroke="${at>=0?'var(--ink)':'var(--purple)'}" stroke-width="${m.sp*.18}"/>${at>=0?`<circle cx="${x+w/2}" cy="${y+h/2}" r="${m.sp*1.3}" fill="var(--ink)"/><text x="${x+w/2}" y="${y+h/2+m.sp*.6}" font-size="${m.sp*1.7}" text-anchor="middle" style="fill:var(--yellow)">${at+1}</text>`:''}</g>`}).join('')}</svg></div>`}).join('');
+ return `<h3>${scan.imgs.length?'弾く小節を、順番に押す':'TAB の画像を選ぶ'}</h3><p class="muted">${scan.busy?'読み取り中…':scan.imgs.length?'同じ小節が2枚に写っているときは、片方だけ押す。もう一度押すと外れる。':'動画を止めて、TAB が写るように画面を撮る。何枚でも選べる。Mac は貼り付けもできる。画像は、この端末の外に出ない。'}</p>${im}
+ ${scan.picked.map((q,i)=>`<div class="chips"><b>${i+1}</b>${q.notes.map((n,j)=>`<button data-fix="${i}-${j}" class="${n.k<.8?'low':''}" aria-label="${n.s}弦${n.f}を直す">${n.s}弦<b>${n.f}</b></button>`).join('')||'<span class="muted">休み</span>'}</div>`).join('')}${scan.picked.length?'<p class="muted">数字がちがう所は、押して直す。赤い枠は、読み取りに自信がない所。</p>':''}
+ <label class="btn sm ${scan.imgs.length?'':'go'} pickf">${scan.imgs.length?'画像を足す':'画像を選ぶ'}<input type="file" accept="image/*" multiple data-files></label><div class="row">${b('stop','やめる')}${scan.picked.length?b('plan','次へ','go'):''}</div>`}
+const videoBox=b=>`<label class="f wide">YouTube のリンク<input type="url" id="ownU" autocomplete="off" placeholder="https://youtu.be/…"></label><div class="row">${b('own','この動画にする')}${ownVideo()?b('ownx','今週の曲に戻す'):''}</div>`;
+function fretDraw(){if(!fbOn||!clip)return;const a=frets(),ok=fretReady(a),b=(k,t,c='')=>`<button class="btn sm ${c}" data-f="${k}">${t}</button>`;$('fb').className=fbMode==='edit'?'edit':'';const sx=[...document.querySelectorAll('#fb .shot')].map(q=>q.scrollLeft);
+ const name=ownVideo()?'自分で選んだ動画':scaleOf()?.n??'指板',guide=scaleOf()?'<p class="muted key"><i class="rt"></i>中心の音<i class="sm"></i>スケールの残りの音</p>':'';const move=`<div class="row">${b('lo-','‹ 低いほう')}${b('lo+','高いほう ›')}</div>`;
+ $('fb').innerHTML=fbMode==='scan'?scanDraw(b)
+ :fbMode==='edit'?`<h3>弾く順に、指板を押す</h3><p class="muted">動画の TAB の数字どおりに押す。丸のない所も押せる。</p>${fretBoard(a,a.length-1)}${move}<p class="list">${a.length?`${a.length}音：`+a.map(n=>`${n[0]}弦${n[1]}`).join(' → '):'まだ0音'}</p><div class="row">${b('undo','1つ消す')}${b('time','次へ','go')}</div>`
+ :fbMode==='pair'?`<h3>${pair.length?'最後の音が鳴ったら押す':'最初の音が鳴ったら押す'}</h3><p class="muted">${pair.length?'間の音は、自動でそろう。':'動画を、弾き始めの少し前から流す。'}</p>${fretBoard(a,pair.length?a.length-1:0)}<button class="btn go big1" data-f="tap2">いま（${pair.length?'最後':'最初'}の音）</button><div class="row">${b('pair','最初から')}${b('stop','やめる')}</div>`
  :fbMode==='time'?`<h3>音が鳴ったら押す</h3>${fretBoard(a,fbTimes.length)}<button class="btn go big1" data-f="tap">いま（${fbTimes.length+1} / ${a.length}）</button><div class="row">${b('time','最初から')}${b('stop','やめる')}</div>`
- :a.length?`<h3>${name}</h3><div id="fbB">${fretBoard(a,-1)}</div>${ok?'<p class="muted key"><i></i>今弾く所</p>':'<p class="muted">タイミングを合わせると、動画に合わせて光る。</p>'}<div class="row">${b('edit','音を直す')}${b('time','タイミングを合わせる',ok?'':'go')}</div>`
- :`<h3>${name}</h3>${fretBoard(a,-1)}${guide}${move}<p class="muted">弾く音を入れると、動画に合わせて光る。入れた音は、この端末の中だけに残る。</p>${b('edit','弾く音を入れる','go')}`}
+ :`<h3>${name}</h3><div id="fbB">${fretBoard(a,-1)}</div>${ok?'<p class="muted key"><i></i>今弾く所</p>':guide}${ok?'':move}${a.length&&!ok?'<p class="muted">タイミングを合わせると、動画に合わせて光る。</p>'+b(planOf()?'pair':'time','タイミングを合わせる','go'):''}${a.length?'':'<p class="muted">TAB の画像を読み取ると、動画に合わせて光る。入れた音は、この端末の中だけに残る。</p>'+b('scan','TAB の画像から入れる','go')}
+ <details class="fold" id="fbF" ${fold?'open':''}><summary>音と動画を変える</summary><div class="stack">${ok?`<div class="ctl"><span>光るのを</span><div class="row">${b('soon','早く')}${b('late','遅く')}</div></div>${b(planOf()?'pair':'time','タイミングを合わせ直す')}`:''}${a.length?b('scan','TAB の画像から入れ直す'):''}${b('edit',a.length?'手で音を直す':'手で音を入れる')}${videoBox(b)}</div></details>`;
+ document.querySelectorAll('#fb .shot').forEach((q,i)=>{q.scrollLeft=sx[i]||0}); const d=$('fbF');if(d)d.ontoggle=()=>{fold=d.open}}
+const clearPlan=()=>{ls.set('plan-'+clip.id,'');ls.set('bars-'+clip.id,'')};
+function usePlan(){if(!scan.picked.some(b=>b.notes.length))return tell('音のある小節を選んでください');const p=planFrom(scan.picked);if(slotsOf(p)<2)return tell('音が2つ以上ある小節を選んでください');clearPlan();ls.set('loop-'+clip.id,'{}');ls.set('plan-'+clip.id,JSON.stringify(p));fretSave(p.n.map(n=>[n[0],n[1]]));scan=NOSCAN;panel();startPair()}
+function startPair(){if(!playerOk){fbMode='view';fretDraw();return tell('動画が出てから押してください')}const a=frets();fbMode='pair';pair=[];fretFit(a[0][1]);player.seekTo(a[0][2]!=null?Math.max(0,a[0][2]-LEAD):CUT[clip.id]?.a??(player.getCurrentTime()||clip.s),true);player.playVideo();fretDraw()}
+function tapPair(){const p=planOf();if(!p)return;if(player.getPlayerState()!==1)return tell('動画を流してから押してください');const t=videoNow();
+ if(!pair.length){pair=[t];fretFit(p.n.at(-1)[1]);return fretDraw()}
+ const first=p.n[0][2],beats=(p.n.at(-1)[2]-first)/4,raw=60*beats/(t-pair[0]);if(!(raw>=30&&raw<=320)){tell('間かくが合いません。最初から押してください');return startPair()}
+ const near=Math.round(raw),bpm=Math.abs(near-raw)/raw<.015?near:raw,step=15/bpm,t0=(pair[0]+t-beats*4*step)/2-first*step;
+ ls.set('bars-'+clip.id,JSON.stringify({at:+t0.toFixed(3),len:STEPS*step,n:p.bars,pre:4*step}));fretSave(p.n.map(n=>[n[0],n[1],+Math.max(0,t0+n[2]*step).toFixed(3)]));
+ ls.set('loop-'+clip.id,JSON.stringify(barLoop('all')));fbMode='view';fbAt=-2;pair=[];fretDraw();panel();player.seekTo(barLoop('all').a,true);tell(`保存しました（テンポ ${Math.round(bpm)}）`)}
+function shift(d){const p=part(),q=barsOf(),all=q&&Object.keys(p).length&&['all',...Array.from({length:q.n},(_,i)=>i+1)].find(k=>sameLoop(p,barLoop(k)));fretSave(frets().map(n=>[n[0],n[1],+Math.max(0,n[2]+d).toFixed(3)]));if(q){ls.set('bars-'+clip.id,JSON.stringify({...q,at:+(q.at+d).toFixed(3)}));if(all)ls.set('loop-'+clip.id,JSON.stringify(barLoop(all)))}fbAt=-2;fretDraw();panel();tell(d<0?'0.05秒早くしました':'0.05秒遅くしました')}
 function fretTime(){if(!playerOk)return tell('動画が出てから押してください');const a=frets();if(!a.length)return tell('音を1つ以上入れてください');
  fbMode='time';fbTimes=[];fretFit(a[0][1]);const p=part();player.seekTo(a[0][2]!=null?Math.max(0,a[0][2]-LEAD):CUT[clip.id]?.a??p.a??player.getCurrentTime(),true);player.playVideo();fretDraw()}
 function fretTap(){const a=frets(),raw=videoNow(),last=fbTimes.at(-1),t=last!=null&&raw<=last&&raw>last-MAXGAP?last+.01:raw;if(player.getPlayerState()!==1)return tell('動画が止まっています');
  if(fbTimes.length&&t<=fbTimes.at(-1))return fretTime();fbTimes=[...fbTimes,t];
  if(fbTimes.length<a.length){fretFit(a[fbTimes.length][1]);return fretDraw()}
  fretSave(a.map((n,i)=>[n[0],n[1],+fbTimes[i].toFixed(2)]));fbMode='view';fbAt=-2;fretDraw();player.seekTo(part().a??Math.max(0,fbTimes[0]-LEAD),true);tell('保存しました')}
-$('fb').onpointerdown=e=>{if(e.target.closest('[data-f=tap]')){e.preventDefault();fretTap()}};
+$('fb').onpointerdown=e=>{if(e.target.closest('[data-f=tap]')){e.preventDefault();fretTap()}else if(e.target.closest('[data-f=tap2]')){e.preventDefault();tapPair()}};
+$('fb').onchange=e=>{if(e.target.matches('[data-files]'))readImages(e.target.files)};
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length&&fbOn&&!$('fb').hidden){e.preventDefault();readImages(f)}});
+function pickBar(key){const [i,j]=key.split('-').map(Number),had=scan.picked.some(p=>p.key===key);scan={...scan,picked:had?scan.picked.filter(p=>p.key!==key):[...scan.picked,{...scan.imgs[i].bars[j],key}]};fretDraw()}
+function fixNote(key){const [i,j]=key.split('-').map(Number),n=scan.picked[i].notes[j],t=prompt(`${n.s}弦のフレット（消すときは空にする）`,n.f);if(t===null)return;const v=t.trim();if(v&&!(/^\d{1,2}$/.test(v)&&+v<=MAXF))return tell(`0〜${MAXF} の数字を入れてください`);
+ const notes=scan.picked[i].notes.flatMap((q,k)=>k!==j?[q]:v?[{...q,f:+v,k:1}]:[]);scan={...scan,picked:scan.picked.map((p,k)=>k!==i?p:{...p,notes})};fretDraw()}
+function setOwn(on){const u=on?videoUrl($('ownU').value):'';if(on&&!u)return tell('YouTube のリンクを貼ってください');ls.set('own',u||'');fold=false;menu()}
 $('fb').onclick=e=>{const k=e.target.closest('[data-f]')?.dataset.f,a=frets();
- if(k==='tap'){if(e.detail===0)fretTap();return}
+ if(k==='tap'){if(e.detail===0)fretTap();return}if(k==='tap2'){if(e.detail===0)tapPair();return}
+ const bar=e.target.closest('[data-bar]')?.dataset.bar,fix=e.target.closest('[data-fix]')?.dataset.fix;if(bar)return pickBar(bar);if(fix)return fixNote(fix);
+ if(k==='own'||k==='ownx')return setOwn(k==='own');if(k==='plan')return usePlan();if(k==='pair')return startPair();if(k==='soon'||k==='late')return shift(k==='soon'?-.05:.05);
+ if(k==='scan'){scan=NOSCAN;if(playerOk&&player.getPlayerState()===1)player.pauseVideo();fbMode='scan';return fretDraw()}
  if(k==='edit'){fbMode='edit';if(playerOk&&player.getPlayerState()===1)player.pauseVideo()}
- else if(k==='time')return fretTime();else if(k==='stop')fbMode='view';else if(k==='undo')fretSave(a.slice(0,-1));
+ else if(k==='time')return fretTime();else if(k==='stop'){fbMode='view';scan=NOSCAN}else if(k==='undo'){clearPlan();fretSave(a.slice(0,-1))}
  else if(k==='lo-')fbLo=Math.max(0,fbLo-1);else if(k==='lo+')fbLo=Math.min(MAXF-FRETS+1,fbLo+1);
- else{const v=fbMode==='edit'&&e.target.closest('svg');if(!v)return;const q=v.getBoundingClientRect(),m=560/q.width,f=Math.floor(((e.clientX-q.left)*m-50)/FW2),n=Math.round(((e.clientY-q.top)*m-28)/56)+1;if(f<0||f>=FRETS||n<1||n>6)return;fretSave([...a,[n,fbLo+f]])}
+ else{const v=fbMode==='edit'&&e.target.closest('svg');if(!v)return;const q=v.getBoundingClientRect(),m=560/q.width,f=Math.floor(((e.clientX-q.left)*m-50)/FW2),n=Math.round(((e.clientY-q.top)*m-28)/56)+1;if(f<0||f>=FRETS||n<1||n>6)return;clearPlan();fretSave([...a,[n,fbLo+f]])}
  fretDraw()};
 setInterval(()=>{if(!fbOn||!playerOk||player.getPlayerState?.()!==1)return;const now=videoNow();if(fbMode!=='view'||!$('fbB'))return;const a=frets();if(!fretReady(a))return;
  const i=a.findLastIndex(n=>n[2]<=now+.02);if(i===fbAt)return;fbAt=i;const j=i+1<a.length?i+1:-1;if(j>=0)fretFit(a[j][1]);if(i>=0)fretFit(a[i][1]);$('fbB').innerHTML=fretBoard(a,i)},40);
