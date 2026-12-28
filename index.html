@@ -42,8 +42,8 @@ svg{display:block;user-select:none;-webkit-user-select:none}
 .yt{margin-top:8px;text-decoration:none;color:inherit}.btn.sq{width:48px;padding:0;font-size:22px;border-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.mid{justify-content:center}
 .two{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.two .btn{padding:8px 6px;min-height:56px;font-size:15px}#dots{font-family:var(--f-num)}
-#pend{touch-action:none;cursor:grab;max-width:220px;justify-self:center}#pend:active{cursor:grabbing}
-#tab svg,.board svg{width:100%;height:auto;cursor:pointer}#tab svg{touch-action:pan-y;overflow:visible}#main svg{touch-action:none}
+#pend{cursor:pointer;max-width:220px;justify-self:center}
+#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
 .todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 .todo:first-child{border-top:1px solid var(--rule)}
 .todo input,.ck input{width:24px;height:24px;accent-color:var(--ink);margin:0;cursor:pointer}
@@ -465,33 +465,13 @@ function frame(now){raf=0;
  if(vib.length||(on&&!calm.matches))wake()}
 const wy=b=>18+(Math.min(200,b)-30)/170*72;
 const MOUTH={idle:'M56 131Q66 141 76 131',open:'M60 128Q66 124 72 128Q75 141 66 143Q57 141 60 128Z',sad:'M57 139Q66 129 75 139',joy:'M53 128H79Q77 146 66 146Q55 146 53 128Z'};
-$('pend').innerHTML=`<svg viewBox="4 -6 124 174" role="img" aria-label="顔のあるメトロノーム。おもりを上下に動かすとテンポが変わる"><path d="M34 154V163M98 154V163" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M48 7H84L115 154H17Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M55 14H77L89 97H43Z" fill="var(--lav)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>${[40,60,80,100,120,140,160,180,200].map(b=>`<path d="M${b%40?62:58} ${wy(b)}H${b%40?70:74}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`).join('')}<g id="rod"><path d="M66 116V-2" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path id="wt" d="M-15 -10H15L10 10H-10Z" fill="var(--purple)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M28.5 99H103.5L113 152.4H19Z" fill="#fff"/><path d="M28 98H104" stroke="var(--ink)" stroke-width="2.4"/><circle cx="47" cy="116" r="8.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle cx="85" cy="116" r="8.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><g id="eyes"><circle cx="47" cy="116" r="4" fill="var(--ink)"/><circle cx="85" cy="116" r="4" fill="var(--ink)"/></g><path id="mouth" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="${MOUTH.idle}"/></svg>`;
+$('pend').innerHTML=`<svg viewBox="4 -6 124 174" role="img" aria-label="顔のあるメトロノーム"><path d="M34 154V163M98 154V163" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M48 7H84L115 154H17Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M55 14H77L89 97H43Z" fill="var(--lav)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>${[40,60,80,100,120,140,160,180,200].map(b=>`<path d="M${b%40?62:58} ${wy(b)}H${b%40?70:74}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`).join('')}<g id="rod"><path d="M66 116V-2" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path id="wt" d="M-15 -10H15L10 10H-10Z" fill="var(--purple)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M28.5 99H103.5L113 152.4H19Z" fill="#fff"/><path d="M28 98H104" stroke="var(--ink)" stroke-width="2.4"/><circle cx="47" cy="116" r="8.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><circle cx="85" cy="116" r="8.5" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/><g id="eyes"><circle cx="47" cy="116" r="4" fill="var(--ink)"/><circle cx="85" cy="116" r="4" fill="var(--ink)"/></g><path id="mouth" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="${MOUTH.idle}"/></svg>`;
 let feel='idle',feelT=0,shown='idle';
 function mouth(m){if(m===shown)return;shown=m;$('mouth').setAttribute('d',MOUTH[m]);$('mouth').setAttribute('fill',m==='joy'||m==='open'?'var(--ink)':'none')}
 function mood(m,ms){clearTimeout(feelT);feel=m;mouth(m);feelT=setTimeout(()=>{feel='idle';mouth('idle')},ms)}
 function swing(a){$('rod').setAttribute('transform',`rotate(${a} 66 116)`);$('eyes').setAttribute('transform',`translate(${a/24*4} ${on?-2:0})`)}
 function weight(){$('wt').setAttribute('transform',`translate(66 ${wy(bpm)})`)}
-let grab=null;
-$('pend').onpointerdown=e=>{audio();grab={y:e.clientY,b:bpm,moved:false};$('pend').setPointerCapture(e.pointerId)};
-$('pend').onpointermove=e=>{if(!grab)return;const dy=e.clientY-grab.y;if(Math.abs(dy)>5)grab.moved=true;if(!grab.moved)return;
- const b=Math.min(200,Math.max(30,Math.round(grab.b+dy*1.3)));if(b!==bpm){hits=0;tempo(b);beep(ac.currentTime,1800,.12,.02);$('eyes').setAttribute('transform',`translate(0 ${(wy(b)-54)/9})`)}};
-$('pend').onpointerup=()=>{const g=grab;grab=null;audio();if(g&&!g.moved)$('playB').click()};
-$('pend').onpointercancel=()=>grab=null;
-
-// 指板と TAB 譜をさわる
-const at=(svg,e)=>{const q=svg.getBoundingClientRect(),w=svg.viewBox.baseVal.width;return[(e.clientX-q.left)*w/q.width,(e.clientY-q.top)*w/q.width]};
-function touch(svg,n,f){pluck(n,f);shake(svg,n,f)}
-const fretAt=(svg,x)=>+svg.dataset.lo+Math.max(0,Math.min(3,Math.floor((x-56)/FW))),strAt=y=>Math.max(1,Math.min(6,Math.round((y-24)/42)+1));
-let neckY=null,tabI=-1;
-$('main').onpointerdown=e=>{const v=e.target.closest('svg');if(!v)return;$('main').setPointerCapture(e.pointerId);const[x,y]=at(v,e);neckY=strAt(y);touch(v,neckY,fretAt(v,x))};
-$('main').onpointermove=e=>{if(neckY===null)return;const v=$('main').firstElementChild,[x,y]=at(v,e),n=strAt(y);
- while(neckY!==n){neckY+=Math.sign(n-neckY);touch(v,neckY,fretAt(v,x))}};
-$('main').onpointerup=$('main').onpointercancel=()=>{neckY=null;audio()};
-const tabAt=e=>{const v=$('tab').firstElementChild,[x]=at(v,e);let b=0,d=1e9;for(let i=0;i<12;i++){const w=Math.abs(84+i*51+Math.floor(i/4)*8-x);if(w<d){d=w;b=i}}return b};
-function tapTab(e){const i=tabAt(e);if(i===tabI)return;tabI=i;const n=line()[i];touch($('main').firstElementChild,n[0],n[1]);if(!on)light(i)}
-$('tab').onpointerdown=e=>{tabI=-1;tapTab(e)};
-$('tab').onpointermove=e=>{if(tabI>=0)tapTab(e)};
-$('tab').onpointerup=$('tab').onpointercancel=$('tab').onpointerleave=()=>{if(tabI<0)return;tabI=-1;audio();if(!on)setTimeout(()=>!on&&light(-1),250)};
+$('pend').onclick=()=>$('playB').click();
 
 // 赤ペン
 const flowerPath=(cx,cy,k)=>{let d='';for(let i=0;i<=60;i++){const a=i/60*Math.PI*5,r=(4+i/60*30)*k;d+=(i?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1)}
