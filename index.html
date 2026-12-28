@@ -894,8 +894,6 @@ function grip(root,type,form){const [name,rs,at,lo,hi]=CAGED[form],s=CTYPE[type]
  const g=has?raw.map((v,n)=>n&&s[6-n]!=='x'?v+r:-1):null,fr=has?g.filter(f=>f>=0):[];if(has&&Math.max(0,...Object.values(fingers(g)))>4)g[1]=-1;
  return {name,rs,r,g,from:Math.min(r+lo,...fr),to:Math.max(r+hi,...fr),fg:has?fingers(g):{}}}
 const degOf=(root,n,f)=>((STR[n]+f-root)%12+12)%12;
-// 今週の曲のコード（カポの所を開放として数えた名前）
-const SONGC={'7lXwKDegxGk':{list:[['Bm7',11,4],['Gsus2',7,5],['Asus4',9,6],['D/A',2,0]],note:'カポ2の所を開放として数える。D/A は D のいちばん低い音をラにしたもの。'}};
 let chd=(()=>{try{const [r,t]=JSON.parse(ls.get('chord'));if(CNAME[r]&&CTYPE[t])return {r,t}}catch{}return {r:0,t:0}})(),chForm=0,chFin=false;
 // 9 が付くコードの2度は、9 と書く
 const chDeg=d=>d===2&&/9/.test(CTYPE[chd.t][1])?'9':DEG[d];
@@ -911,10 +909,9 @@ function neckSvg(a,n,w,label,mark,mute){const L=64,y=k=>28+(k-1)*48,x=f=>L+(f-a+
  return `<svg viewBox="0 0 ${L+w*n+4} 328" role="img" aria-label="${label}">${g}</svg>`}
 const chBoard=(a,n,p,w,label)=>neckSvg(a,n,w,label,(k,f)=>{const d=degOf(chd.r,k,f);return CTYPE[chd.t][2].includes(d)?{big:p.g?p.g[k]===f:f>=p.from&&f<=p.to,fill:d?'var(--yellow)':'var(--root)',t:chFin&&p.g?String(p.fg[k]??'0'):chDeg(d)}:null},p.g?[1,2,3,4,5,6].filter(k=>p.g[k]<0):[]);
 const chAll=()=>CAGED.map((_,i)=>({...grip(chd.r,chd.t,i),i})).sort((a,b)=>a.from-b.from);
-function chordDraw(){if($('chord-s').hidden)return;const list=chAll(),song=SONGC[ideaId(wk(weekNo(today())))],b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===chForm),left=$('chMap')?.scrollLeft||0;
+function chordDraw(){if($('chord-s').hidden)return;const list=chAll(),b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===chForm),left=$('chMap')?.scrollLeft||0;
  $('cdName').textContent=chName();$('cdTone').textContent=CTYPE[chd.t][2].map(d=>`${DO[(chd.r+d)%12]}（${chDeg(d)}）`).join('・');
- $('chP').innerHTML=(song?`<h2>今週の曲</h2><div class="cg c4">${song.list.map(([n,r,t],i)=>b('song',i,r===chd.r&&t===chd.t,n)).join('')}</div><p class="muted">${song.note}</p>`:'')+
- `<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===chd.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c4">${CTYPE.map((c,i)=>b('type',i,i===chd.t,c[0])).join('')}</div>`;
+ $('chP').innerHTML=`<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===chd.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c4">${CTYPE.map((c,i)=>b('type',i,i===chd.t,c[0])).join('')}</div>`;
  $('chL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===chForm,p.name+'の形')).join('')}</div><div id="chMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${chBoard(0,NECK,sel,64,chName()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。赤がルート。形の名前は、開放弦で押さえる C・A・G・E・D と同じ形という意味。</p>
  <div class="line"><h2>5つの形</h2><div class="cg c2">${b('fin',0,!chFin,'度数')}${b('fin',1,chFin,'指番号')}</div></div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
   return `<article><div class="line"><h3>${p.name}の形<small>${p.g?`${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート`:'分けて弾く'}</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${p.name}の形`)}${p.g?'':'<p class="muted">一度に押さえにくいので、大きい丸を1つずつ弾く。</p>'}</article>`}).join('')+
@@ -927,7 +924,7 @@ function chPlay(p){const t=audio().currentTime+.05;if(p.g)return [6,5,4,3,2,1].f
  let i=0;for(let n=6;n;n--)for(let f=p.from;f<=p.to;f++)if(CTYPE[chd.t][2].includes(degOf(chd.r,n,f)))pluck(n,f,t+i++*.25,.4)}
 $('chord-s').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;const key=Object.keys(d)[0],v=+d[key];
  if(key==='play'){chForm=v;chPlay(chAll().find(p=>p.i===v))}else if(key==='form')chForm=v;else if(key==='fin')chFin=!!v;
- else{chd=key==='song'?{r:SONGC[ideaId(wk(weekNo(today())))].list[v][1],t:SONGC[ideaId(wk(weekNo(today())))].list[v][2]}:key==='root'?{...chd,r:v}:{...chd,t:v};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i}
+ else{chd=key==='root'?{...chd,r:v}:{...chd,t:v};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i}
  chordDraw();if(key!=='fin')chShow();$('chord-s').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})};
 // ---- スケール：CAGED の5つの形 ----
 // 名前、記号、度数、骨組みの5音（何番目の音か）。骨組みを1本の弦に2つずつ置き、残りの音を間に入れる
@@ -944,8 +941,6 @@ function scaleForm(root,type,form){const [,,tones,five]=STYPE[type],b=five.map(i
   if((i<=0)&&out(best[1]))continue;add.push(best)}
  notes=[...notes,...add];const low=Math.min(...notes.map(v=>v[1])),sh=low<0?12:low>=12?-12:0;notes=notes.map(([n,f])=>[n,f+sh]).sort((x,y)=>LOWP[x[0]]+x[1]-LOWP[y[0]]-y[1]);
  const r=notes.find(([n,f])=>degOf(root,n,f)===0);return {i:form,name:SFORM[form],notes,from:Math.min(...notes.map(v=>v[1])),to:Math.max(...notes.map(v=>v[1])),r}}
-// 練習で使うスケール（予定の曲と、自分のソロ）
-const SCUSE=[['花に亡霊',11,3],['花に亡霊のソロ',1,0],['ただ君に晴れのソロ',2,0],['夢現（自分のソロ）',5,0]];
 let scl=(()=>{try{const [r,t]=JSON.parse(ls.get('scale'));if(CNAME[r]&&STYPE[t])return {r,t}}catch{}return {r:11,t:3}})(),scForm=0,scName=false,scOn=[];
 const scTitle=()=>CNAME[scl.r]+STYPE[scl.t][1],scDeg=d=>d===6&&STYPE[scl.t][2].includes(7)&&!STYPE[scl.t][2].includes(5)?'♯4':DEG[d];
 // コードの音（3度・5度・7度）は黄色
@@ -956,8 +951,7 @@ function scBoard(a,n,p,w,label){const on=new Set(p.notes.map(v=>v.join('-'))),T=
 const scAll=()=>SFORM.map((_,i)=>scaleForm(scl.r,scl.t,i)).sort((a,b)=>a.from-b.from);
 function scaleDraw(){if($('scale-s').hidden)return;const list=scAll(),b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===scForm),left=$('scMap')?.scrollLeft||0;
  $('slName').textContent=scTitle();$('slTone').textContent=STYPE[scl.t][2].map(d=>`${DO[(scl.r+d)%12]}（${scDeg(d)}）`).join('・');
- $('scP').innerHTML=`<h2>練習で使うもの</h2><div class="cg c2w">${SCUSE.map(([n,r,t],i)=>b('song',i,r===scl.r&&t===scl.t,n)).join('')}</div><p class="muted">「花に亡霊」は、カポ2の所を開放として数える。</p>
- <h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===scl.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c2w">${STYPE.map((c,i)=>b('type',i,i===scl.t,c[0])).join('')}</div>`;
+ $('scP').innerHTML=`<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===scl.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c2w">${STYPE.map((c,i)=>b('type',i,i===scl.t,c[0])).join('')}</div>`;
  $('scL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===scForm,p.name+'の形')).join('')}</div><div id="scMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${scBoard(0,NECK,sel,64,scTitle()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。赤がルート、黄色はコードの音（3度・5度・7度）。形の名前は「コード」の5つの形と同じ。</p>
  <div class="line"><h2>5つの形</h2><div class="cg c2">${b('nm',0,!scName,'度数')}${b('nm',1,scName,'音の名前')}</div></div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
   return `<article><div class="line"><h3>${p.name}の形<small>${p.r[0]}弦${p.r[1]?p.r[1]+'フレット':'の開放'}がルート</small></h3>${b('play',p.i,false,'鳴らす')}</div>${scBoard(a,n,p,(560-68)/n,`${scTitle()} ${p.name}の形`)}</article>`}).join('')+'<p class="muted">小さい丸は、となりの形の音。</p>';
@@ -965,7 +959,7 @@ function scaleDraw(){if($('scale-s').hidden)return;const list=scAll(),b=(k,v,on,
 function scPlay(p){scOn.forEach(o=>{try{o.stop()}catch{}});const t=audio().currentTime+.05;scOn=p.notes.map(([n,f],i)=>pluck(n,f,t+i*.25,.4))}
 $('scale-s').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;const key=Object.keys(d)[0],v=+d[key];
  if(key==='play'){scForm=v;scPlay(scAll().find(p=>p.i===v))}else if(key==='form')scForm=v;else if(key==='nm')scName=!!v;
- else{scl=key==='song'?{r:SCUSE[v][1],t:SCUSE[v][2]}:key==='root'?{...scl,r:v}:{...scl,t:v};ls.set('scale',JSON.stringify([scl.r,scl.t]));scForm=scAll()[0].i}
+ else{scl=key==='root'?{...scl,r:v}:{...scl,t:v};ls.set('scale',JSON.stringify([scl.r,scl.t]));scForm=scAll()[0].i}
  scaleDraw();if(key!=='nm')mapShow($('scMap'),scAll().find(p=>p.i===scForm).from);$('scale-s').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})};
 neck();kind(!!run&&!!items(run.day).find(i=>i.id===run.id)?.back);draw();if(!openNotes())go(location.hash.slice(1),false);
 
