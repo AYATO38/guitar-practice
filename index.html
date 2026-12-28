@@ -932,14 +932,17 @@ function findDo(key,v){const h=findChord(fd.g)[fd.pick];
  if(key==='move')fd={...fd,lo:Math.max(0,Math.min(12,fd.lo+v))};else if(key==='wipe')fd={g:NONE,lo:0,pick:0};else if(key==='pick')fd={...fd,pick:v};
  else if(key==='ring')chPlay({g:fd.g});else if(key==='open'&&h){chd={r:h.r,t:h.t};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i;chMode='name'}
  chordDraw();if(key==='open')scrollTo(0,0);else $('chR').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})}
-const chAll=()=>CAGED.map((_,i)=>({...grip(chd.r,chd.t,i),i})).filter(p=>p.g).sort((a,b)=>a.from-b.from);
+// 形の名前（C・A・G・E・D）を出す種類。ほかは、押さえるフレットの範囲で呼ぶ
+const NAMED=['','m','7','M7','m7','sus2','sus4','add9'],chNamed=()=>NAMED.includes(CTYPE[chd.t][1]);
+const gripLow=p=>Math.min(...p.g.filter(f=>f>=0)),chSpan=p=>{const lo=gripLow(p),hi=Math.max(...p.g);return lo===hi?String(lo||'開放'):`${lo||'開放'}〜${hi}`};
+const chAll=()=>CAGED.map((_,i)=>({...grip(chd.r,chd.t,i),i})).filter(p=>p.g).sort((a,b)=>chNamed()?a.from-b.from:gripLow(a)-gripLow(b)||Math.max(...a.g)-Math.max(...b.g));
 function chordDraw(){if($('chord-s').hidden)return;const find=chMode==='find';$('chM').innerHTML=[['name','名前から'],['find','形から名前を調べる']].map(([k,t])=>`<button class="btn sm" data-mode="${k}" aria-pressed="${k===chMode}">${t}</button>`).join('');
  $('chP').hidden=$('chL').hidden=find;$('chR').hidden=!find;if(find)return findDraw(findChord(fd.g));const list=chAll(),b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===chForm),left=$('chMap')?.scrollLeft||0;
  $('cdName').textContent=chName();$('cdTone').textContent=CTYPE[chd.t][2].map(d=>`${DO[(chd.r+d)%12]}（${chDeg(d)}）`).join('・');
  $('chP').innerHTML=`<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===chd.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c4">${CTYPE.map((c,i)=>b('type',i,i===chd.t,c[0])).join('')}</div>`;
- $('chL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===chForm,p.name+'の形')).join('')}</div><div id="chMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${chBoard(0,NECK,sel,64,chName()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。紫がルート。形の名前は、開放弦で押さえる C・A・G・E・D と同じ形という意味。</p>
+ $('chL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===chForm,chNamed()?p.name+'の形':chSpan(p)+'<small>フレット</small>')).join('')}</div><div id="chMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${chBoard(0,NECK,sel,64,chName()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。紫がルート。${chNamed()?'形の名前は、開放弦で押さえる C・A・G・E・D と同じ形という意味。':''}</p>
  <div class="line"><h2>${list.length}つの形</h2><div class="cg c2">${b('fin',0,!chFin,'度数')}${b('fin',1,chFin,'指番号')}</div></div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
-  return `<article><div class="line"><h3>${p.name}の形<small>${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${p.name}の形`)}</article>`}).join('')+
+  return `<article><div class="line"><h3>${chNamed()?p.name+'の形':chSpan(p)+'フレット'}<small>${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${chNamed()?p.name+'の形':chSpan(p)+'フレット'}`)}</article>`}).join('')+
  `<p class="muted">${chFin?'1 人差し指、2 中指、3 薬指、4 小指、0 開放。同じ数字は1本の指でまとめて押さえる。':'数字は度数。'}× は鳴らさない弦。小さい丸は、同じコードのほかの音。</p>`;
  $('chMap').scrollLeft=left}
 // 選んだ形が見える所まで、指板の全体を横に動かす
