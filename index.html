@@ -876,7 +876,7 @@ $('prevM').onclick=()=>turn(-1);$('nextM').onclick=()=>turn(1);
 
 addEventListener('pagehide',flush);
 // ---- コード：CAGED の5つの形 ----
-// 種類：名前、記号、度数、5つの形の押さえ方（C A G E D の開放の形。6弦から1弦。x は鳴らさない。空は、まとめて押さえにくい形）
+// 種類：名前、記号、度数、5つの形の押さえ方（C A G E D の開放の形。6弦から1弦。x は鳴らさない。- は、押さえられる形がないので出さない）
 const CTYPE=[['メジャー','',[0,4,7],'x32010 x02220 320003 022100 xx0232'],['マイナー','m',[0,3,7],'x3101x x02210 3100xx 022000 xx0231'],['7','7',[0,4,7,10],'x32310 x02020 320001 020100 xx0212'],['M7','M7',[0,4,7,11],'x32000 x02120 320002 021100 xx0222'],
  ['m7','m7',[0,3,7,10],'x3131x x02010 3100x1 020000 xx0211'],['sus2','sus2',[0,2,7],'x3003x x02200 300033 022x02 xx0230'],['sus4','sus4',[0,5,7],'x3301x x02230 33001x 022200 xx0233'],['add9','add9',[0,2,4,7],'x32030 x02420 300003 02x102 xx4230'],
  ['9','9',[0,2,4,7,10],'x3233x - 300001 020102 -'],['m9','m9',[0,2,3,7,10],'x3133x - - 020002 -'],['m7♭5','m7♭5',[0,3,6,10],'x31312 x0101x 313x2x 012030 xx0111'],['dim','dim',[0,3,6],'x31x12 x0121x 31x02x 0120xx xx0131']];
@@ -907,7 +907,7 @@ function neckSvg(a,n,w,label,mark,mute,H=48){const L=64,y=k=>28+(k-1)*H,x=f=>L+(
  for(let k=1;k<7;k++)for(let f=a;f<a+n;f++){const m=mark(k,f);if(m)g+=m.big?dotC(x(f),y(k),21,m.fill,m.t):`<circle cx="${x(f)}" cy="${y(k)}" r="8" fill="${m.fill==='var(--root)'?m.fill:'#fff'}" stroke="var(--ink)" stroke-width="2"/>`}
  for(const k of mute)g+=`<text x="${L-10}" y="${y(k)+8}" font-size="22" text-anchor="middle">×</text>`;
  return `<svg viewBox="0 0 ${L+w*n+4} ${H*5+88}" role="img" aria-label="${label}">${g}</svg>`}
-const chBoard=(a,n,p,w,label)=>neckSvg(a,n,w,label,(k,f)=>{const d=degOf(chd.r,k,f);return CTYPE[chd.t][2].includes(d)?{big:p.g?p.g[k]===f:f>=p.from&&f<=p.to,fill:d?'var(--yellow)':'var(--root)',t:chFin&&p.g?String(p.fg[k]??'0'):chDeg(d)}:null},p.g?[1,2,3,4,5,6].filter(k=>p.g[k]<0):[]);
+const chBoard=(a,n,p,w,label)=>neckSvg(a,n,w,label,(k,f)=>{const d=degOf(chd.r,k,f);return CTYPE[chd.t][2].includes(d)?{big:p.g[k]===f,fill:d?'var(--yellow)':'var(--root)',t:chFin?String(p.fg[k]??'0'):chDeg(d)}:null},[1,2,3,4,5,6].filter(k=>p.g[k]<0));
 // ---- 形からコードの名前を調べる ----
 // 調べるときだけ使う種類（一覧にはない）
 const FTYPE=[...CTYPE.map(c=>[c[1],c[2]]),['6',[0,4,7,9]],['m6',[0,3,7,9]],['7sus4',[0,5,7,10]],['mM7',[0,3,7,11]],['M9',[0,2,4,7,11]],['aug',[0,4,8]],['dim7',[0,3,6,9]],['5',[0,7]]];
@@ -926,27 +926,26 @@ function findDraw(hits){const h=hits[fd.pick],on=[6,5,4,3,2,1].filter(n=>fd.g[n]
  $('chR').innerHTML=`<p class="muted">押さえている所を押す。もう一度押すと消える。開放弦は「開放」の列を押す。</p>`+neckSvg(fd.lo,FN+1,w,'押さえた所',mark,[1,2,3,4,5,6].filter(k=>fd.g[k]<0),H).replace('role="img"','role="group"').replace('</svg>',cells+'</svg>')+
  `<div class="cg c2w">${b('move',-3,false,'‹ 低いほう')}${b('move',3,false,'高いほう ›')}${b('ring',0,false,'鳴らす')}${b('wipe',0,false,'全部消す')}</div><p class="muted">6弦から順に：${[6,5,4,3,2,1].map(n=>fd.g[n]<0?'×':fd.g[n]).join('・')}</p>`+
  (hits.length>1?`<h2>名前の候補</h2><div class="cg c2w">${hits.map((x,i)=>b('pick',i,i===fd.pick,x.name)).join('')}</div>`:'')+
- (h&&h.t<CTYPE.length?`<button class="btn dark" data-open="0">${CNAME[h.r]+FTYPE[h.t][0]} の5つの形を見る</button>`:'')+(!h&&on.length>1?'<p class="muted">当てはまる名前がない。いらない弦を消すか、1音足す。</p>':'')}
+ (h&&h.t<CTYPE.length?`<button class="btn dark" data-open="0">${CNAME[h.r]+FTYPE[h.t][0]} のほかの形を見る</button>`:'')+(!h&&on.length>1?'<p class="muted">当てはまる名前がない。いらない弦を消すか、1音足す。</p>':'')}
 function findTap(c){const [n,f]=c.split('-').map(Number);fd={...fd,g:fd.g.map((v,i)=>i===n?(v===f?-1:f):v),pick:0};chordDraw();$('chR').querySelector(`[data-cell="${c}"]`)?.focus({preventScroll:true})}
 function findDo(key,v){const h=findChord(fd.g)[fd.pick];
  if(key==='move')fd={...fd,lo:Math.max(0,Math.min(12,fd.lo+v))};else if(key==='wipe')fd={g:NONE,lo:0,pick:0};else if(key==='pick')fd={...fd,pick:v};
  else if(key==='ring')chPlay({g:fd.g});else if(key==='open'&&h){chd={r:h.r,t:h.t};ls.set('chord',JSON.stringify([chd.r,chd.t]));chForm=chAll()[0].i;chMode='name'}
  chordDraw();if(key==='open')scrollTo(0,0);else $('chR').querySelector(`[data-${key}="${v}"]`)?.focus({preventScroll:true})}
-const chAll=()=>CAGED.map((_,i)=>({...grip(chd.r,chd.t,i),i})).sort((a,b)=>a.from-b.from);
+const chAll=()=>CAGED.map((_,i)=>({...grip(chd.r,chd.t,i),i})).filter(p=>p.g).sort((a,b)=>a.from-b.from);
 function chordDraw(){if($('chord-s').hidden)return;const find=chMode==='find';$('chM').innerHTML=[['name','名前から'],['find','形から名前を調べる']].map(([k,t])=>`<button class="btn sm" data-mode="${k}" aria-pressed="${k===chMode}">${t}</button>`).join('');
  $('chP').hidden=$('chL').hidden=find;$('chR').hidden=!find;if(find)return findDraw(findChord(fd.g));const list=chAll(),b=(k,v,on,t)=>`<button class="btn sm" data-${k}="${v}" aria-pressed="${on}">${t}</button>`,sel=list.find(p=>p.i===chForm),left=$('chMap')?.scrollLeft||0;
  $('cdName').textContent=chName();$('cdTone').textContent=CTYPE[chd.t][2].map(d=>`${DO[(chd.r+d)%12]}（${chDeg(d)}）`).join('・');
  $('chP').innerHTML=`<h2>ルート</h2><div class="cg c6">${CNAME.map((n,i)=>b('root',i,i===chd.r,`${n}<small>${DO[i]}</small>`)).join('')}</div><h2>種類</h2><div class="cg c4">${CTYPE.map((c,i)=>b('type',i,i===chd.t,c[0])).join('')}</div>`;
  $('chL').innerHTML=`<h2>指板の全体</h2><div class="cg c5">${list.map(p=>b('form',p.i,p.i===chForm,p.name+'の形')).join('')}</div><div id="chMap" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${chBoard(0,NECK,sel,64,chName()+' の全部の音')}</div><p class="muted">大きい丸が、選んだ形で弾く音。紫がルート。形の名前は、開放弦で押さえる C・A・G・E・D と同じ形という意味。</p>
- <div class="line"><h2>5つの形</h2><div class="cg c2">${b('fin',0,!chFin,'度数')}${b('fin',1,chFin,'指番号')}</div></div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
-  return `<article><div class="line"><h3>${p.name}の形<small>${p.g?`${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート`:'分けて弾く'}</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${p.name}の形`)}${p.g?'':'<p class="muted">一度に押さえにくいので、大きい丸を1つずつ弾く。</p>'}</article>`}).join('')+
+ <div class="line"><h2>${list.length}つの形</h2><div class="cg c2">${b('fin',0,!chFin,'度数')}${b('fin',1,chFin,'指番号')}</div></div>`+list.map(p=>{const a=Math.max(0,Math.min(p.from,NECK-5)),n=Math.max(5,p.to-a+1);
+  return `<article><div class="line"><h3>${p.name}の形<small>${p.rs}弦${p.r?p.r+'フレット':'の開放'}がルート</small></h3>${b('play',p.i,false,'鳴らす')}</div>${chBoard(a,n,p,(560-68)/n,`${chName()} ${p.name}の形`)}</article>`}).join('')+
  `<p class="muted">${chFin?'1 人差し指、2 中指、3 薬指、4 小指、0 開放。同じ数字は1本の指でまとめて押さえる。':'数字は度数。'}× は鳴らさない弦。小さい丸は、同じコードのほかの音。</p>`;
  $('chMap').scrollLeft=left}
 // 選んだ形が見える所まで、指板の全体を横に動かす
 function mapShow(m,from){m.scrollLeft=from<2?0:(64+from*64)*(m.firstElementChild.getBoundingClientRect().width/(68+64*NECK))-30}
 const chShow=()=>mapShow($('chMap'),chAll().find(p=>p.i===chForm).from);
-function chPlay(p){const t=audio().currentTime+.05;if(p.g)return [6,5,4,3,2,1].filter(n=>p.g[n]>=0).forEach((n,i)=>pluck(n,p.g[n],t+i*.05,.35));
- let i=0;for(let n=6;n;n--)for(let f=p.from;f<=p.to;f++)if(CTYPE[chd.t][2].includes(degOf(chd.r,n,f)))pluck(n,f,t+i++*.25,.4)}
+function chPlay(p){const t=audio().currentTime+.05;[6,5,4,3,2,1].filter(n=>p.g[n]>=0).forEach((n,i)=>pluck(n,p.g[n],t+i*.05,.35))}
 $('chord-s').onkeydown=e=>{const c=e.target.dataset?.cell;if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();findTap(c)}};
 $('chord-s').onclick=e=>{const c=e.target.dataset?.cell;if(c)return findTap(c);const d=e.target.closest('button')?.dataset;if(!d)return;const key=Object.keys(d)[0],v=+d[key];
  if(key==='mode'){chMode=d.mode;chordDraw();return $('chM').querySelector(`[data-mode="${chMode}"]`).focus({preventScroll:true})}if(chMode==='find')return findDo(key,v);
