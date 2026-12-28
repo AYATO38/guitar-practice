@@ -622,26 +622,26 @@ const fretFit=f=>{if(f<fbLo)fbLo=f;else if(f>=fbLo+FRETS)fbLo=f-FRETS+1};
 // YouTube の位置は約0.26秒おきにしか変わらないので、その間を時計で補う
 let ckV=0,ckP=0;const MAXGAP=.5;
 function videoNow(){const v=player.getCurrentTime(),n=performance.now();if(v!==ckV){ckV=v;ckP=n}return player.getPlayerState()===1?v+Math.min(MAXGAP,(n-ckP)/1000*speed()):v}
-function fretReset(){fbMode='view';scan=NOSCAN;pair=[];fbAt=-2;const a=frets();fbLo=a.length?Math.min(...a.map(n=>n[1])):scaleOf()?.lo??3;fretDraw();fretSee()}
+function fretReset(){fbMode='view';scan=NOSCAN;pair=[];fbAt=-2;const a=frets();fbLo=a.length?Math.min(...a.map(n=>n[1])):scaleOf()?.lo??3;fretDraw()}
 function fretShow(i){const v=tabMode||(i?.id==='phrase'&&!!i.v&&rvOn!==i.id);if(v===fbOn&&!$('fb').hidden===v)return;fbOn=v;$('fb').hidden=!v;if(!v)fbMode='view'}
 // now は音の番号。編集中は全部の音を番号つきで出す
 // 見るときは指板の全体を出して、横に動かす。押して直すときは6フレットずつ
-const WHOLE=18,WHOLE_K=.61,wholeBoard=(a,now)=>fretBoard(a,now,0,Math.min(MAXF+1,Math.max(WHOLE,...a.map(n=>n[1]+2))),fretLab(a));
+const WHOLE=18,WHOLE_K=.61,wholeBoard=(a,now)=>fretBoard(a,now,0,Math.min(MAXF+1,Math.max(WHOLE,...a.map(n=>n[1]+2))),fretLab(a),null,neckW('fb'));
+const neckW=id=>$(id).clientWidth||343;
 let flKey='',flFg=[];const fretLab=a=>{if(!a.length||labK==='fret'||labK==='deg'&&!scaleOf())return null;const k=JSON.stringify(a);if(k!==flKey){flKey=k;flFg=fingersOf(a)}return (n,i)=>labK==='deg'?DEG[degOf(scaleOf().root,n[0],n[1])]:i==null?(scaleOf()?DEG[degOf(scaleOf().root,n[0],n[1])]:''):FINGER[flFg[i]??0]};
-const fretX=f=>(50+f*FW2)*WHOLE_K,fretSeen=f=>{const m=$('fbB');return fretX(f)>=m.scrollLeft&&fretX(f+1)<=m.scrollLeft+m.clientWidth};
-const fretSee=()=>{const m=$('fbB');if(m)m.scrollLeft=fbLo?fretX(fbLo)-6:0};
-function fretBoard(a,now,lo=fbLo,cnt=FRETS,lab=null,own=null){const degree=own?.deg??baseDeg;const first=new Map();if(lab)a.forEach((n,i)=>{const k=n[0]+'-'+n[1];if(!first.has(k)||i<=now)first.set(k,i)});const tag=(n,i)=>lab?lab(n,i??first.get(n[0]+'-'+n[1])):n[1];const L=50,w=FW2,h=56,y=n=>28+(n-1)*h,x=f=>L+(f-lo+.5)*w;
+function fretBoard(a,now,lo=fbLo,cnt=FRETS,lab=null,own=null,fit=0){const degree=own?.deg??baseDeg;const first=new Map();if(lab)a.forEach((n,i)=>{const k=n[0]+'-'+n[1];if(!first.has(k)||i<=now)first.set(k,i)});const tag=(n,i)=>lab?lab(n,i??first.get(n[0]+'-'+n[1])):n[1];const slim=fit&&fit<620,L=slim?22:50,w=fit?(fit/WHOLE_K-L-6)/cnt:FW2,h=56,y=n=>28+(n-1)*h,x=f=>L+(f-lo+.5)*w;
  let g=`<rect x="${L}" y="8" width="${w*cnt}" height="320" fill="var(--beige)"/>`;
  for(let f=0;f<=cnt;f++)g+=`<path d="M${L+f*w} 8V328" stroke="var(--ink)" stroke-width="${lo+f===1?8:3}"/>`;
- for(let n=1;n<7;n++)g+=`<path d="M${L} ${y(n)}H${L+w*cnt}" stroke="var(--ink)" stroke-width="${1.2+n*.45}"/><text x="0" y="${y(n)+7}" font-size="20">${n}弦</text>`;
- for(let f=0;f<cnt;f++)g+=`<text x="${x(lo+f)}" y="358" font-size="24" text-anchor="middle">${lo+f||'開放'}</text>`;
- const back=(f,n,r)=>`<circle cx="${x(f)}" cy="${y(n)}" r="${r}" fill="var(--beige)"/>`,fit=(t,big)=>`font-size="${String(t).length>1&&/[♭♯]/.test(t)?big*.76:big}" letter-spacing="${/[♭♯]/.test(t)?-big*.1:0}"`;
- const spot=(n,fill,ring,r,t,o)=>n[1]<lo||n[1]>=lo+cnt?'':`${o<1?back(n[1],n[0],r):''}<g opacity="${o}"><circle cx="${x(n[1])}" cy="${y(n[0])}" r="${r}" fill="${fill}" stroke="${ring}" stroke-width="${r>20?6:3}"/><text x="${x(n[1])}" y="${y(n[0])+7.5}" ${fit(t,22)} text-anchor="middle">${t}</text></g>`;
+ for(let n=1;n<7;n++)g+=`<path d="M${L} ${y(n)}H${L+w*cnt}" stroke="var(--ink)" stroke-width="${1.2+n*.45}"/><text x="0" y="${y(n)+7}" font-size="20">${n}${slim?'':'弦'}</text>`;
+ for(let f=0;f<cnt;f++)g+=`<text x="${x(lo+f)}" y="358" font-size="${slim?17:24}" text-anchor="middle">${lo+f||(slim?0:'開放')}</text>`;
+ const half=r=>fit?Math.min(r,w*(r>20?.62:.48)):r,dot=(f,n,r,at)=>{const q=half(r);return `<rect x="${x(f)-q}" y="${y(n)-r}" width="${q*2}" height="${r*2}" rx="${q}" ${at}/>`};
+ const back=(f,n,r)=>dot(f,n,r,'fill="var(--beige)"'),size=(t,big,r)=>{const flat=/[♭♯]/.test(t),long=String(t).length>1;return `font-size="${Math.min(big*(flat?.76:1),half(r)*(flat?(slim?1.12:1.34):long?1.5:1.62))}" letter-spacing="${flat?-big*.1:0}"`};
+ const spot=(n,fill,ring,r,t,o)=>n[1]<lo||n[1]>=lo+cnt?'':`${o<1?back(n[1],n[0],r):''}<g opacity="${o}">${dot(n[1],n[0],r,`fill="${fill}" stroke="${ring}" stroke-width="${slim?(r>20?4:2):r>20?6:3}"`)}<text x="${x(n[1])}" y="${y(n[0])+7}" ${size(t,22,r)} text-anchor="middle">${t}</text></g>`;
  const mine=new Set(a.map(n=>n[0]+'-'+n[1])),dim=own||now>=0?.72:1;
  for(let n=1;n<7;n++)for(let f=lo;f<lo+cnt;f++){const d=degree(n,f),k=mine.has(n+'-'+f),fill=k?'var(--yellow-soft)':d===0?'var(--root)':'#fff';
-  if(k||d===0||d===1)g+=spot([n,f],fill,'var(--ink)',18,tag([n,f]),k?1:dim);else if(d===2){const w=lab||own?String(tag([n,f])):'';g+=w?`${back(f,n,13)}<g opacity="${dim}"><circle cx="${x(f)}" cy="${y(n)}" r="13" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(f)}" y="${y(n)+5.5}" ${fit(w,17)} text-anchor="middle">${w}</text></g>`:`<circle cx="${x(f)}" cy="${y(n)}" r="8" fill="#fff" stroke="var(--ink)" stroke-width="2" opacity="${dim}"/>`}}
+  if(k||d===0||d===1)g+=spot([n,f],fill,'var(--ink)',18,tag([n,f]),k?1:dim);else if(d===2){const t=lab||own?String(tag([n,f])):'';g+=t?`${back(f,n,13)}<g opacity="${dim}">${dot(f,n,13,'fill="#fff" stroke="var(--ink)" stroke-width="1.5"')}<text x="${x(f)}" y="${y(n)+5.5}" ${size(t,17,13)} text-anchor="middle">${t}</text></g>`:`<circle cx="${x(f)}" cy="${y(n)}" r="8" fill="#fff" stroke="var(--ink)" stroke-width="2" opacity="${dim}"/>`}}
  if(now>=0&&a[now])a.map((n,i)=>[n,i]).filter(([n,i])=>i===now||(n.length===3&&n[2]===a[now][2])).forEach(([n,i])=>{g+=spot(n,'var(--yellow)','var(--ink)',26,tag(n,i),1)});
- return `<svg viewBox="0 0 ${cnt===FRETS?560:L+w*cnt+6} 368"${cnt===FRETS?'':` style="width:${Math.round((L+w*cnt+6)*WHOLE_K)}px"`} role="img" aria-label="${lo}〜${lo+cnt-1}フレットの指板">${g}</svg>`}
+ return `<svg viewBox="0 0 ${cnt===FRETS?560:L+w*cnt+6} 368"${cnt===FRETS?'':` style="width:${fit?'100%':Math.round((L+w*cnt+6)*WHOLE_K)+'px'}"`} role="img" aria-label="${lo}〜${lo+cnt-1}フレットの指板">${g}</svg>`}
 // ---- TAB の画像を読む：6本の線 → 小節の線 → 線の上の数字。画像は端末の外に出さない ----
 const TABR=(()=>{
 const GW=12,GH=16,FONTS=['Arial','Helvetica','Verdana','Georgia','Times New Roman','Courier New'],MINSCORE=.72;
@@ -836,14 +836,14 @@ function scanDraw(b){const im=scan.imgs.map((m,i)=>{const z=Math.max(1,10/m.sp);
  return `<h3>${scan.imgs.length?'弾く小節を、順番に押す':'TAB の画像を選ぶ'}</h3><p class="muted">${scan.busy?'読み取り中…':scan.imgs.length?'同じ小節が2枚に写っているときは、片方だけ押す。もう一度押すと外れる。':'動画を止めて、TAB が写るように画面を撮る。何枚でも選べる。Mac は貼り付けもできる。画像は、この端末の外に出ない。'}</p>${im}
  ${scan.picked.map((q,i)=>`<div class="chips"><b>${i+1}</b>${q.notes.map((n,j)=>`<button data-fix="${i}-${j}" class="${n.k<.8?'low':''}" aria-label="${n.s}弦${n.f}を直す">${n.s}弦<b>${n.f}</b></button>`).join('')||'<span class="muted">休み</span>'}</div>`).join('')}${scan.picked.length?'<p class="muted">数字がちがう所は、押して直す。赤い枠は、読み取りに自信がない所。</p>':''}
  <label class="btn sm ${scan.imgs.length?'':'go'} pickf">${scan.imgs.length?'画像を足す':'画像を選ぶ'}<input type="file" accept="image/*" multiple data-files></label><div class="row">${b('stop','やめる')}${scan.picked.length?b('plan','次へ','go'):''}</div>`}
-function fretDraw(){if(!fbOn||!clip)return;const a=frets(),ok=fretReady(a),b=(k,t,c='')=>`<button class="btn sm ${c}" data-f="${k}">${t}</button>`;$('fb').className=fbMode==='edit'?'edit':'';const sx=[...document.querySelectorAll('#fb .shot')].map(q=>q.scrollLeft),bx=$('fbB')?.scrollLeft;
+function fretDraw(){if(!fbOn||!clip)return;const a=frets(),ok=fretReady(a),b=(k,t,c='')=>`<button class="btn sm ${c}" data-f="${k}">${t}</button>`;$('fb').className=fbMode==='edit'?'edit':'';const sx=[...document.querySelectorAll('#fb .shot')].map(q=>q.scrollLeft);
  const name=tabMode&&useOwn()?'貼った動画':scaleOf()?.n??'指板',guide=scaleOf()?'<p class="muted key"><i class="rt"></i>中心の音<i class="sm"></i>スケールの残りの音</p>':'';const move=`<div class="row">${b('lo-','‹ 低いほう')}${b('lo+','高いほう ›')}</div>`;
  $('fb').innerHTML=fbMode==='scan'?scanDraw(b)
  :fbMode==='edit'?`<h3>弾く順に、指板を押す</h3><p class="muted">動画の TAB の数字どおりに押す。丸のない所も押せる。</p>${fretBoard(a,a.length-1)}${move}<p class="list">${a.length?`${a.length}音：`+a.map(n=>`${n[0]}弦${n[1]}`).join(' → '):'まだ0音'}</p><div class="row">${b('undo','1つ消す')}${b('time','次へ','go')}</div>`
  :fbMode==='pair'?`<h3>${pair.length?'最後の音が鳴ったら押す':'最初の音が鳴ったら押す'}</h3><p class="muted">${pair.length?'間の音は、自動でそろう。':'動画を、弾き始めの少し前から流す。'}</p>${fretBoard(a,pair.length?a.length-1:0)}<button class="btn go big1" data-f="tap2">いま（${pair.length?'最後':'最初'}の音）</button><div class="row">${b('pair','最初から')}${b('stop','やめる')}</div>`
  :fbMode==='time'?`<h3>音が鳴ったら押す</h3>${fretBoard(a,fbTimes.length)}<button class="btn go big1" data-f="tap">いま（${fbTimes.length+1} / ${a.length}）</button><div class="row">${b('time','最初から')}${b('stop','やめる')}</div>`
- :`${tabMode&&!a.length?b('scan','TAB の画像から入れる','go')+'<p class="muted">入れた音は、この端末の中だけに残る。</p>':''}<h3>${name}</h3><div id="fbB" class="nmap" tabindex="0" role="group" aria-label="指板の全体。横に動かせる">${wholeBoard(a,-1)}</div>${a.length?labB():''}${ok?'<p class="muted key"><i></i>今弾く所</p>':guide}${a.length&&labK==='fin'?`<p class="muted">${FNOTE.split('。')[0]}。${scaleOf()?'ほかの丸の数字は度数。':''}指は、音の並びから出した目安。</p>`:''}<p class="muted">指板は横に動かせる。</p>${tabMode?(a.length&&!ok?'<p class="muted">タイミングを合わせると、動画に合わせて光る。</p>'+b(planOf()?'pair':'time','タイミングを合わせる','go'):'')+(a.length?b('scan','TAB の画像から入れ直す'):'')+`<details class="fold" id="fbF" ${fold?'open':''}><summary>${a.length?'音とタイミングを直す':'手で入れる'}</summary><div class="stack">${ok?`<div class="ctl"><span>光るのを</span><div class="row">${b('soon','早く')}${b('late','遅く')}</div></div>${b(planOf()?'pair':'time','タイミングを合わせ直す')}`:''}${b('edit',a.length?'手で音を直す':'手で音を入れる')}</div></details>`:ok?'':'<p class="muted">音を入れると、動画に合わせて光る。</p>'+b('totab','「TAB」で音を入れる','go')}`;
- document.querySelectorAll('#fb .shot').forEach((q,i)=>{q.scrollLeft=sx[i]||0});if($('fbB')){if(bx==null)fretSee();else $('fbB').scrollLeft=bx}const d=$('fbF');if(d)d.ontoggle=()=>{fold=d.open}}
+ :`${tabMode&&!a.length?b('scan','TAB の画像から入れる','go')+'<p class="muted">入れた音は、この端末の中だけに残る。</p>':''}<h3>${name}</h3><div id="fbB" class="nmap" role="group" aria-label="指板の全体">${wholeBoard(a,-1)}</div>${a.length?labB():''}${ok?'<p class="muted key"><i></i>今弾く所</p>':guide}${a.length&&labK==='fin'?`<p class="muted">${FNOTE.split('。')[0]}。${scaleOf()?'ほかの丸の数字は度数。':''}指は、音の並びから出した目安。</p>`:''}${tabMode?(a.length&&!ok?'<p class="muted">タイミングを合わせると、動画に合わせて光る。</p>'+b(planOf()?'pair':'time','タイミングを合わせる','go'):'')+(a.length?b('scan','TAB の画像から入れ直す'):'')+`<details class="fold" id="fbF" ${fold?'open':''}><summary>${a.length?'音とタイミングを直す':'手で入れる'}</summary><div class="stack">${ok?`<div class="ctl"><span>光るのを</span><div class="row">${b('soon','早く')}${b('late','遅く')}</div></div>${b(planOf()?'pair':'time','タイミングを合わせ直す')}`:''}${b('edit',a.length?'手で音を直す':'手で音を入れる')}</div></details>`:ok?'':'<p class="muted">音を入れると、動画に合わせて光る。</p>'+b('totab','「TAB」で音を入れる','go')}`;
+ document.querySelectorAll('#fb .shot').forEach((q,i)=>{q.scrollLeft=sx[i]||0});const d=$('fbF');if(d)d.ontoggle=()=>{fold=d.open}}
 const clearPlan=()=>{ls.set('plan-'+clip.id,'');ls.set('bars-'+clip.id,'')};
 function usePlan(){if(!scan.picked.some(b=>b.notes.length))return tell('音のある小節を選んでください');const p=planFrom(scan.picked);if(slotsOf(p)<2)return tell('音が2つ以上ある小節を選んでください');clearPlan();ls.set('loop-'+clip.id,'{}');ls.set('plan-'+clip.id,JSON.stringify(p));fretSave(p.n.map(n=>[n[0],n[1]]));scan=NOSCAN;panel();startPair()}
 function startPair(){if(!playerOk){fbMode='view';fretDraw();return tell('動画が出てから押してください')}const a=frets();fbMode='pair';pair=[];fretFit(a[0][1]);player.seekTo(a[0][2]!=null?Math.max(0,a[0][2]-LEAD):CUT[clip.id]?.a??(player.getCurrentTime()||clip.s),true);player.playVideo();fretDraw()}
@@ -881,7 +881,7 @@ $('fb').onclick=e=>{if(labSet(e)){fbAt=-2;return fretDraw()}const k=e.target.clo
  else{const v=fbMode==='edit'&&e.target.closest('svg');if(!v)return;const q=v.getBoundingClientRect(),m=560/q.width,f=Math.floor(((e.clientX-q.left)*m-50)/FW2),n=Math.round(((e.clientY-q.top)*m-28)/56)+1;if(f<0||f>=FRETS||n<1||n>6)return;clearPlan();fretSave([...a,[n,fbLo+f]])}
  fretDraw()};
 setInterval(()=>{if(!fbOn||!playerOk||player.getPlayerState?.()!==1)return;const now=videoNow();if(fbMode!=='view'||!$('fbB'))return;const a=frets();if(!fretReady(a))return;
- const i=a.findLastIndex(n=>n[2]<=now+.02);if(i===fbAt)return;fbAt=i;const j=i+1<a.length?i+1:-1;if(j>=0)fretFit(a[j][1]);if(i>=0)fretFit(a[i][1]);$('fbB').innerHTML=wholeBoard(a,i);if([i,j].some(v=>v>=0&&!fretSeen(a[v][1])))fretSee()},40);
+ const i=a.findLastIndex(n=>n[2]<=now+.02);if(i===fbAt)return;fbAt=i;const j=i+1<a.length?i+1:-1;if(j>=0)fretFit(a[j][1]);if(i>=0)fretFit(a[i][1]);$('fbB').innerHTML=wholeBoard(a,i);},40);
 function click(v){vmOn=v;if(v){if(on)stop();audio();vmNext=ac.currentTime+.1}panel()}
 setInterval(()=>{if(!vmOn)return;while(vmNext<ac.currentTime+.2){beep(Math.max(vmNext,ac.currentTime),1100,.35);vmNext+=60/vbpm}},60);
 $('vm').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;if(m==='0')return click(!vmOn);vbpm=Math.min(240,Math.max(30,vbpm+ +m));ls.set('vbpm',vbpm);panel()};
@@ -1406,11 +1406,10 @@ const mvBarAt=t=>Math.max(0,mv.bars.findLastIndex(b=>b-.03<=t));
 function mvBoard(t){const i=mvBarAt(t),q=mvNotes(i),last=q.findLast(n=>n[2]<=t+.03)?.[2],a=q.filter(n=>n[1]!=null).map(n=>[n[0],n[1],n[2],n[3],n[4]]),sc=mvKeys[i],[,,T,five]=STYPE[sc.t],main=five.map(j=>T[j]);
  // 0＝ルート、1＝ペンタの音（大きい丸）、2＝スケールの残りの音（小さい丸）
  const deg=(n,f)=>{const d=degOf(sc.r,n,f);return d===0?0:main.includes(d)?1:T.includes(d)?2:-1},lab=labK==='fret'?null:labK==='deg'?n=>DEG[degOf(sc.r,n[0],n[1])]:(n,k)=>k==null?DEG[degOf(sc.r,n[0],n[1])]:mvLab(a[k],sc);
- return fretBoard(a.map(n=>n.slice(0,3)),a.findLastIndex(n=>n[2]===last),0,Math.max(WHOLE,...mv.notes.map(n=>(n[1]??0)+2)),lab,{deg})}
+ return fretBoard(a.map(n=>n.slice(0,3)),a.findLastIndex(n=>n[2]===last),0,Math.max(WHOLE,...mv.notes.map(n=>(n[1]??0)+1)),lab,{deg},neckW('mv'))}
 function mvPaint(t,force){if(!mvOn()||!$('mvB'))return;const i=mvBarAt(t),k=mv.notes.findLastIndex(n=>n[2]<=t+.03);if(k===mvAt&&!force)return;const m=$('mvB'),was=+m.dataset.bar;mvAt=k;m.innerHTML=mvBoard(t);
- if(was!==i||force){m.dataset.bar=i;const f=mvNotes(i).map(n=>n[1]).filter(f=>f!=null);if(f.length){const lo=fretX(Math.min(...f)),hi=fretX(Math.max(...f)+1);if(lo<m.scrollLeft||hi>m.scrollLeft+m.clientWidth)m.scrollLeft=(lo+hi-m.clientWidth)/2}
-  $('mvN').textContent=`${i+1}小節目`;mvScale(i);if(mvV().paused||force)mvChips()}
- {const n=mv.notes[k];if(n&&n[1]!=null&&n[2]>=mvIn(i)[0]){const lo=fretX(n[1]),hi=fretX(n[1]+1);if(lo<m.scrollLeft||hi>m.scrollLeft+m.clientWidth)m.scrollLeft=(lo+hi-m.clientWidth)/2}}}
+ if(was!==i||force){m.dataset.bar=i;$('mvN').textContent=`${i+1}小節目`;mvScale(i);if(mvV().paused||force)mvChips()}}
+let neckT=0;addEventListener('resize',()=>{clearTimeout(neckT);neckT=setTimeout(()=>{if(mvOn()&&$('mvB'))mvPaint(mvV().currentTime,true);else if(fbOn&&$('fbB')){fbAt=-2;fretDraw()}},150)});
 function mvScale(i){const k=mvKeys[i],q=mvNotes(i),f=formOf(k,q),out=[...new Set(q.filter(n=>n[1]!=null&&!STYPE[k.t][2].includes(degOf(k.r,n[0],n[1]))).map(n=>`${DO[(STR[n[0]]+n[1])%12]}（${DEG[degOf(k.r,n[0],n[1])]}）`))];$('mvG').innerHTML=`<b>${keyName(k)}</b>${f==null?'':`<span>${SFORM[f]}の形</span>`}${out.length?`<span>外の音：${out.join('・')}</span>`:''}`}
 function mvLap(){const v=mvV();if(v.paused||v.seeking)return;const [a,b]=mvRange(),t=v.currentTime;if(mvLoop&&mvPrev<b&&t>=b){mvPrev=a;v.currentTime=a}else mvPrev=t}
 function mvTick(){cancelAnimationFrame(mvRaf);const v=mvV();if(!mvOn()||!v||v.paused)return;mvLap();mvPaint(v.currentTime);mvRaf=requestAnimationFrame(mvTick)}
@@ -1419,7 +1418,7 @@ const mvChips=()=>{const i=mvBarAt(mvV().currentTime+.05),q=mvNotes(i),el=$('mvX
 function mvDraw(){const on=tabMode&&mvOn();$('mv').hidden=!on;$('today-s').classList.toggle('mvon',on);if(!on){mvStop();return}
  const b=(k,t,p,c='')=>`<button class="btn sm ${c}" data-mv="${k}"${p==null?'':` aria-pressed="${p}"`}>${t}</button>`;
  $('mv').innerHTML=`<h3>${esc(mv.name)}</h3><video id="mvV" playsinline preload="auto" src="${mvUrl}"></video>${seekHtml('mvK')}
- <div class="mvh"><p class="mvg" id="mvG"></p><b id="mvN"></b></div><div class="nmap" id="mvB" tabindex="0" role="group" aria-label="指板の全体。横に動かせる"></div>${labB()}
+ <div class="mvh"><p class="mvg" id="mvG"></p><b id="mvN"></b></div><div class="nmap" id="mvB" role="group" aria-label="指板の全体"></div>${labB()}
  <div class="mvr">${b('play','再生',null,'go')}</div>
  <div class="mvr c4">${b('j-10','−10秒')}${b('j-5','−5秒')}${b('j+5','＋5秒')}${b('j+10','＋10秒')}</div>
  <div class="mvr c2">${b('-1','前の小節')}${b('+1','次の小節')}</div>
