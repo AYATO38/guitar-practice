@@ -43,7 +43,7 @@ svg{display:block;user-select:none;-webkit-user-select:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.mid{justify-content:center}
 .two{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.two .btn{padding:8px 6px;min-height:56px;font-size:15px}#dots{font-family:var(--f-num)}
 #pend{cursor:pointer;max-width:220px;justify-self:center}
-#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
+#tone[hidden]{display:none}#toneB svg{display:block;width:100%;max-width:480px;height:auto}#toneB text{font-weight:700;fill:var(--ink);text-anchor:middle}#toneB h3{margin:14px 0 6px;font-size:15px;font-weight:900}#toneB p{margin:8px 0 0}#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
 .todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 .todo:first-child{border-top:1px solid var(--rule)}
 .todo input,.ck input{width:24px;height:24px;accent-color:var(--ink);margin:0;cursor:pointer}
@@ -144,7 +144,7 @@ body.busy .status{padding-bottom:110px}
 <div class="ctl"><span>速さ</span><div class="row" id="rate"><button class="btn sm" data-r="0.5">0.5</button><button class="btn sm" data-r="0.75">0.75</button><button class="btn sm" data-r="1">1.0</button></div></div>
 <div class="ctl"><span>くり返し</span><div class="row" id="ab"><button class="btn sm" data-p="a">ここから</button><button class="btn sm" data-p="b">ここまで</button><button class="btn sm" data-p="x">やめる</button></div></div><p class="muted" id="abT" aria-live="polite"></p>
 <div class="ctl"><span>テンポ</span><div class="row" id="vm"><button class="btn sm" data-m="-4" aria-label="テンポを4下げる">−4</button><span id="vbpm">60</span><button class="btn sm" data-m="4" aria-label="テンポを4上げる">＋4</button><button class="btn sm" data-m="0" id="vmB">鳴らす</button></div></div></div><div id="ask" hidden></div>
-<div id="quest"></div></section>
+<details class="fold" id="tone" hidden><summary>ギターの音の設定</summary><div id="toneB"></div></details><div id="quest"></div></section>
 </div>
 <div class="screen" id="play-s" hidden>
 <div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="plW">今やること</p><p class="hero-label" id="plT"></p><div class="tabOnly tp"><button class="btn sq" id="dn" aria-label="テンポを1下げる">−</button><span><b id="bpm">60</b><small>BPM</small></span><button class="btn sq" id="up" aria-label="テンポを1上げる">＋</button></div><p class="hero-note tabOnly" id="perT"></p></div><div class="doodle tabOnly" id="pend"></div></div></div>
@@ -358,11 +358,19 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 // ---- 動画：YouTube をページの中で流す。速さ・くり返し・テンポの音 ----
 let player=null,playerOk=false,clip=null,rvOn='',ytAsked=false,vmOn=false,vmNext=0,held=0,vbpm=+ls.get('vbpm')||60;
+// 曲ごとのギターの音：pu は使うピックアップ（0 ネック側・1 まん中・2 ブリッジ側）、sw は切り替えスイッチの位置（0 ネック側〜4 ブリッジ側）
+const TONE={'7lXwKDegxGk':{pu:[0,1],sw:1,k:[5,5,5,3,5],say:'ネック側から2番目'},'3O67i0FSGls':{pu:[2],sw:4,k:[5,5,5,3,7],say:'いちばんブリッジ側'}};
+function toneFig(t){
+ const knob=(n,v,i)=>{const x=48+i*96,a=(v-5)*27,on=v!==5;return `<circle cx="${x}" cy="62" r="28" fill="${on?'var(--yellow)':'#fff'}" stroke="var(--ink)" stroke-width="3"/><path d="M${x} 62V38" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" transform="rotate(${a} ${x} 62)"/><text x="${x}" y="20" font-size="15">${n}</text><text x="${x}" y="116" font-size="20">${v}</text>`};
+ const pick=i=>{const on=t.pu.includes(i),w=i===2?52:24,x=[70,180,285][i];return `<rect x="${x-w/2}" y="14" width="${w}" height="92" rx="${i===2?5:12}" fill="${on?'var(--yellow)':'#fff'}" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="130" font-size="15">${['ネック側','まん中','ブリッジ側'][i]}</text>`};
+ const dot=i=>`<circle cx="${380+i*20}" cy="60" r="${i===t.sw?10:5}" fill="${i===t.sw?'var(--purple)':'#fff'}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ return `<h3>1. ギターのスイッチ：${t.say}</h3><svg viewBox="0 0 480 140" role="img" aria-label="スイッチは${t.say}。使うピックアップに色">${[0,1,2].map(pick).join('')}<path d="M380 60H460" stroke="var(--ink)" stroke-width="3"/>${[0,1,2,3,4].map(dot).join('')}<text x="420" y="130" font-size="15">スイッチ</text></svg>
+<h3>2. AmpliTube のアンプ：British Blue Tube 30TB</h3><svg viewBox="0 0 480 126" role="img" aria-label="つまみの位置">${['BASS','TREBLE','CUT','REVERB','VOLUME'].map((n,i)=>knob(n,t.k[i],i)).join('')}</svg><p class="muted">5 がまん中。色つきのつまみだけ回す。ひずみは VOLUME で変える。</p>`}
 const CUT={'7lXwKDegxGk':{a:38,b:51}};
 const clipOf=u=>{const p=new URL(u).searchParams;return {id:p.get('v'),s:parseInt(p.get('t'))||0}};
 const part=()=>{try{return JSON.parse(ls.get('loop-'+clip?.id))??CUT[clip?.id]??{}}catch{return {}}};
 const speed=()=>+ls.get('rate-'+clip?.id)||1;
-function film(i){const u=i?.v?(rvOn===i.id&&i.rv?i.rv[1]:i.v):null;$('vid').hidden=!u;if(!u){quiet();return}
+function film(i){const u=i?.v?(rvOn===i.id&&i.rv?i.rv[1]:i.v):null;{const t=u&&Object.entries(TONE).find(([k])=>JSON.stringify(u).includes(k))?.[1];$('tone').hidden=!t;$('toneB').innerHTML=t?toneFig(t):''}$('vid').hidden=!u;if(!u){quiet();return}
  const c=clipOf(u);if(c.id!==clip?.id){clip=c;if(playerOk)player.cueVideoById({videoId:c.id,startSeconds:part().a??c.s})}
  $('abT').textContent=''; panel();if(ytAsked)return;ytAsked=true;
  window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:clip.id,playerVars:{playsinline:1,rel:0,start:Math.floor(part().a??clip.s),origin:location.origin},events:{onReady:()=>{playerOk=true;if(player.getVideoData?.().video_id!==clip.id)player.cueVideoById({videoId:clip.id,startSeconds:part().a??clip.s});player.setPlaybackRate(speed())},onStateChange:e=>{if(e.data===1)player.setPlaybackRate(speed())},onError:()=>{$('abT').textContent='動画を再生できません。「YouTube で開く」を押す。'}}})};
