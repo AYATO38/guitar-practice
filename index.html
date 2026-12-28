@@ -482,7 +482,7 @@ const signs=x=>[...SIGN.filter(v=>x.ev.some(v[2])).map(([a,b])=>`${a}＝${b}`),.
 function lessonHtml(k){const l=LESSON[k],li=a=>a.map(t=>`<li>${t}</li>`).join('');
  return `<p>${l.what}</p><h3>弾き方</h3><ol>${li(l.how)}</ol><h3>うまく鳴らないとき</h3><dl>${l.fix.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`+
  l.ex.map((_,i)=>{const x=exOf(k,i),sg=signs(x);return `<article data-ex="${i}"><h3>練習${i+1}：${x.t}</h3><p>${x.note}</p>${exTab(x)}${sg?`<p class="muted">${sg}</p>`:''}${exNeck(x)}<div class="exb">${[x.slow,x.fast].map(b=>`<button class="btn sm" data-bpm="${b}" aria-pressed="false">${b} で鳴らす</button>`).join('')}</div></article>`}).join('')+
- `<p class="muted">4回数えてから始まり、止めるまでくり返す。遅いほうで3回続けて弾けたら、速いほうへ。</p>`}
+ `<p class="muted">4回数えてから始まり、止めるまでくり返す。遅いほうで3回続けて弾けたら、速いほうへ。</p><p class="muted">ギターの音：FreePats Electric Guitar FSBS（CC0）、Fluid R3 GM（Frank Wen、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、切り出して加工）</p>`}
 // ---- 練習の音 ----
 let exRun=null;
 function exTick(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1500:1000;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05);return o}
@@ -490,14 +490,16 @@ function exPass(x,t0,u,len){const src=[],cur={};
  for(let q=0;q<len;q+=4)src.push(exTick(t0+q*u,q%BAR16===0));
  x.ev.forEach(e=>{const t=t0+e.at*u,end=t+e.d*u,tied=e.link&&e.n.every(n=>cur[n.s]);
   if(!tied)Object.keys(cur).forEach(s=>{voice[s]?.g.gain.setTargetAtTime(0,t,.008);delete cur[s]});
+  const up=x.cut&&e.at%2===1,hard=x.cut&&e.at%4===0?1.25:1;
+  if(e.n.length>1&&e.n.every(n=>n.f===null)){const o=chuck(t,up,.42*hard);if(o){src.push(o);return}}
   e.n.forEach((n,j)=>{
    if(tied){const c=cur[n.s],to=c.r0*2**((n.f-c.f)/12),p=c.o.playbackRate;if(e.link==='/'){p.setValueAtTime(c.now,Math.max(t-.09,t0));p.linearRampToValueAtTime(to,t)}else p.setValueAtTime(to,t);c.now=to;return}
-   const o=pluck(n.s,n.f??0,t+j*.006,e.n.length>1?.32:.5),g=voice[n.s].g.gain,r0=o.playbackRate.value;src.push(o);
-   if(n.f===null)g.setTargetAtTime(0,t+.012,.01);else if(n.pm)g.setTargetAtTime(0,t+.05,.06);else if(x.cut)g.setTargetAtTime(0,t+u*.9,.02);
+   const late=(up?e.n.length-1-j:j)*(x.cut?.0035:.006),o=pluck(n.s,n.f??0,t+late,(e.n.length>1?.32:.5)*hard,n.f===null?'x':n.pm?'m':'n'),{g:{gain:g},real}=voice[n.s],r0=o.playbackRate.value;src.push(o);
+   if(real&&(n.f===null||n.pm));else if(n.f===null)g.setTargetAtTime(0,t+.012,.01);else if(n.pm)g.setTargetAtTime(0,t+.05,.06);else if(x.cut)g.setTargetAtTime(0,t+u*.9,.02);
    if(n.bend){o.playbackRate.setValueAtTime(r0,t+.05);o.playbackRate.linearRampToValueAtTime(r0*2**(n.bend/12),t+.22)}
    if(n.vib){const wave=Float32Array.from({length:Math.max(17,e.d*8+1)},(_,i,)=>r0*2**(.35*(1-Math.cos(2*Math.PI*i*e.d/2/(Math.max(17,e.d*8+1)-1)))/2/12));o.playbackRate.setValueCurveAtTime(wave,t+.02,Math.max(.1,e.d*u-.05))}
    cur[n.s]={o,r0,now:r0,f:n.f}});
-  if(e===x.ev.at(-1))e.n.forEach(n=>voice[n.s].g.gain.setTargetAtTime(0,end-.02,.01))});
+  if(e===x.ev.at(-1))e.n.forEach(n=>cur[n.s]&&voice[n.s].g.gain.setTargetAtTime(0,end-.02,.01))});
  return src}
 function exStop(){if(!exRun)return;const {src,timer,raf,art}=exRun;exRun=null;clearTimeout(timer);cancelAnimationFrame(raf);src.forEach(o=>{try{o.stop()}catch{}});
  art.querySelectorAll('.on').forEach(n=>n.classList.remove('on'));art.querySelectorAll('[data-bpm]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.bpm+' で鳴らす'})}
@@ -804,7 +806,7 @@ $('menu').onchange=e=>{const c=e.target.dataset.c;if(!c)return;opened=null;fresh
 $('mode').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;ls.set('mode',m);menu()}};
 
 // ---- メトロノーム ----
-let ac=null,out=null,beatT=0,beatN=0,flower=0,fresh='',on=false,next=0,tick=0,loop=0,lock=null,bpm=60,hits=0,back=false,pos=SHAPE[ls.get('shape')]?+ls.get('shape'):4;
+let ac=null,out=null,beatT=0,beatN=0,flower=0,fresh='',on=false,next=0,tick=0,loop=0,lock=null,bpm=60,hits=0,back=false,pos=SHAPE[ls.get('shape')]?+ls.get('shape'):4,realOut;
 let per=2,veil=false;
 const NAMES={4:'4つの音',8:'8つの音',13:'全部の弦',15:'となりの形',5:'花に亡霊の形（1〜4弦）',9:'花に亡霊の形',10:'ただ君に晴れの形'},PERS=[2,4],NEXT_AT=100,NEXT_FROM=52;
 const slot=()=>pos+'-'+per,slotName=k=>{const [p,n]=k.split('-');return `${NAMES[p]}・1拍に${n}つ`};
@@ -817,7 +819,7 @@ function setPos(p){pos=p;ls.set('shape',p);tick=0;load();neck();show();form();he
 function setPer(n){per=n;ls.set('per'+pos,n);tick=0;load();neck();show();form();hero()}
 const seq=()=>pos===4||pos===8?FULL:[...FULL,10,9,8,7,6,5,4,3,2,1];
 function audio(){if(!ac){try{navigator.audioSession.type='playback'}catch{}ac=new (window.AudioContext||window.webkitAudioContext)();
- out=ac.createWaveShaper();out.curve=Float32Array.from({length:257},(_,i)=>Math.tanh((i/128-1)*1.6)*.8);const lp=ac.createBiquadFilter();lp.frequency.value=3600;out.connect(lp).connect(ac.destination)}
+ realOut=ac.createWaveShaper();realOut.curve=Float32Array.from({length:513},(_,i)=>Math.tanh((i/256-1)*1.1)*.8);realOut.connect(ac.destination);out=ac.createWaveShaper();out.curve=Float32Array.from({length:257},(_,i)=>Math.tanh((i/128-1)*1.6)*.8);const lp=ac.createBiquadFilter();lp.frequency.value=3600;out.connect(lp).connect(ac.destination)}
  ac.resume().catch(()=>{});return ac}
 function beep(t,f,v,len=.04){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 // 弦をはじいた音を計算で作る（Karplus-Strong）
@@ -828,8 +830,21 @@ function sound(n,f){const k=n+'-'+f;if(bufs[k])return bufs[k];
  for(let i=N;i<len;i++)d[i]=.498*(d[i-N]+(i>N?d[i-N-1]:0));
  let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]*=(1-i/len)/m;
  return bufs[k]={b,rate:hz*(N+.5)/sr}}
-function pluck(n,f,t,v=.5){audio();t=Math.max(t||0,ac.currentTime);const {b,rate}=sound(n,f),o=ac.createBufferSource(),g=ac.createGain();
- voice[n]?.g.gain.setTargetAtTime(0,t,.008);o.buffer=b;o.playbackRate.value=rate;g.gain.value=v;o.connect(g).connect(out);o.start(t);voice[n]={g};return o}
+// 本物のギターの録音。n＝ふつうに弾いた音、m＝ブリッジミュート、x＝ふれただけの弦、d・u＝全部の弦にふれて下・上に弾く
+const SMP={},SMP_ID=[...[41,45,48,52,55,59,64,67,71,74,80].map(m=>'n'+m),...[40,45,50,55,59].map(m=>'m'+m),...[1,2,3,4,5,6].map(n=>'x'+n),'d0','d1','d2','u0','u1','u2'];
+const OPEN_MIDI=[0,64,59,55,50,45,40];
+async function loadSmp(){const dec=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
+ await Promise.all(SMP_ID.map(async id=>{const res=await fetch(`sound/${id}.m4a`);if(!res.ok)throw new Error(`${id} ${res.status}`);const b=await dec.decodeAudioData(await res.arrayBuffer()),d=b.getChannelData(0);
+  let top=0;for(const v of d)top=Math.max(top,Math.abs(v));SMP[id]={b,from:Math.max(0,d.findIndex(v=>Math.abs(v)>top*.06)/b.sampleRate-.002)}}))}
+loadSmp().catch(e=>console.warn('録音を読み込めないので、計算の音で鳴らす',e));
+function nearSmp(kind,midi){const has=SMP_ID.filter(id=>id[0]===kind&&SMP[id]).map(id=>+id.slice(1));if(!has.length)return null;
+ const m=has.reduce((a,c)=>Math.abs(c-midi)<Math.abs(a-midi)?c:a);return {...SMP[kind+m],rate:2**((midi-m)/12)}}
+const pickSmp=(n,f,kind)=>kind==='x'?SMP['x'+n]&&{...SMP['x'+n],rate:1}:nearSmp(kind,OPEN_MIDI[n]+f);
+// 全部の弦にふれて弾く「チャッ」。同じ音が続かないように3つを順に使う
+let chuckN=0;
+function chuck(t,up,v){const p=SMP[(up?'u':'d')+chuckN++%3];if(!p)return null;const o=ac.createBufferSource(),g=ac.createGain();o.buffer=p.b;g.gain.value=v;o.connect(g).connect(realOut);o.start(t,p.from);return o}
+function pluck(n,f,t,v=.5,kind='n'){audio();t=Math.max(t||0,ac.currentTime);const real=pickSmp(n,f,kind),{b,rate}=real||sound(n,f),o=ac.createBufferSource(),g=ac.createGain();
+ voice[n]?.g.gain.setTargetAtTime(0,t,.008);o.buffer=b;o.playbackRate.value=rate;g.gain.value=v;o.connect(g).connect(real?realOut:out);o.start(t,real?real.from:0);voice[n]={g,real:!!real};return o}
 function strum(){[[6,5],[5,7],[4,5],[3,5],[2,5],[1,5]].forEach(([n,f],i)=>{pluck(n,f,audio().currentTime+.05+i*.045,.35);setTimeout(()=>shake($('main').firstElementChild,n,f),50+i*45)})}
 function chime(){strum();setTimeout(strum,900)}
 
