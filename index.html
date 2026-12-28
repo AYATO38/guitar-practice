@@ -43,7 +43,7 @@ svg{display:block;user-select:none;-webkit-user-select:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.mid{justify-content:center}
 .two{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.two .btn{padding:8px 6px;min-height:56px;font-size:15px}#dots{font-family:var(--f-num)}
 #pend{cursor:pointer;max-width:220px;justify-self:center}
-#tone[hidden]{display:none}#toneB svg{display:block;width:100%;max-width:480px;height:auto}#toneB text{font-weight:700;fill:var(--ink);text-anchor:middle}#toneB h3{margin:14px 0 6px;font-size:15px;font-weight:900}#toneB p{margin:8px 0 0}#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
+.key{display:flex;align-items:center;gap:6px;margin:0}.key[hidden]{display:none}.key i{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}.key .nx{background:#fff;border-color:var(--red);margin-left:14px}#tone[hidden]{display:none}#toneB svg{display:block;width:100%;max-width:480px;height:auto}#toneB text{font-weight:700;fill:var(--ink);text-anchor:middle}#toneB h3{margin:14px 0 6px;font-size:15px;font-weight:900}#toneB p{margin:8px 0 0}#tab svg,.board svg{width:100%;height:auto}#tab svg{overflow:visible}
 .todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
 .todo:first-child{border-top:1px solid var(--rule)}
 .todo input,.ck input{width:24px;height:24px;accent-color:var(--ink);margin:0;cursor:pointer}
@@ -150,11 +150,10 @@ body.busy .status{padding-bottom:110px}
 <div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="plW">今やること</p><p class="hero-label" id="plT"></p><div class="tabOnly tp"><button class="btn sq" id="dn" aria-label="テンポを1下げる">−</button><span><b id="bpm">60</b><small>BPM</small></span><button class="btn sq" id="up" aria-label="テンポを1上げる">＋</button></div><p class="hero-note tabOnly" id="perT"></p></div><div class="doodle tabOnly" id="pend"></div></div></div>
 <section class="wrap"><p id="task"></p>
 <div class="stp"><i>1</i><h2 id="posT"></h2><button class="btn sm" id="hide" aria-pressed="false">隠す</button></div>
-<div class="board" id="main"></div><p class="muted" id="capT"></p>
-<div class="stp tabOnly"><i>2</i><h2>お手本に合わせて弾く</h2></div>
 <button class="btn dark tabOnly" id="playB">お手本を鳴らす</button>
-<div class="panel tabOnly"><div id="tab"></div></div><p class="muted tabOnly">左から順に弾く。いちばん上の線が1弦。数字は押さえるフレット。</p>
-<div class="stp tabOnly"><i>3</i><h2>最後まで弾けたか押す</h2></div>
+<div class="board" id="main"></div><p class="muted tabOnly key"><i></i>今弾く所<i class="nx"></i>次に弾く所</p>
+<div class="panel tabOnly"><div id="tab"></div></div><p class="muted" id="capT"></p>
+<div class="stp tabOnly"><i>2</i><h2>最後まで弾けたか押す</h2></div>
 <div class="two tabOnly"><button class="btn go" id="ok">弾けた <span id="dots">0/3</span></button><button class="btn" id="ng">弾けなかった</button></div>
 <p class="muted tabOnly" id="rule"></p>
 <div class="stp" id="chT"><i>2</i><h2>コードが変わったら、この音で止まる</h2></div><div id="chords"></div><p class="muted" id="chN">コードの名前を押すと、上の図にそのコードの音が出る。</p>
@@ -489,7 +488,8 @@ let drawn=0;
 function rings(){const g=document.getElementById('rings');if(!g)return;const c=flower?3:hits;
  g.innerHTML=Array.from({length:c},(_,i)=>{const x=160+i*212;return `<path class="pen ${i>=drawn?'new':''}" pathLength="1" d="M${x-70} 40C${x-40} -6 ${x+92} -2 ${x+98} 92C${x+100} 190 ${x-70} 206 ${x-92} 118C${x-104} 60 ${x-50} 6 ${x+30} 8"/>`}).join('')+(flower?`<path class="pen big new" pathLength="1" style="stroke-width:7" d="${flowerPath(366,100,1.7)}"/>`:'');drawn=c}
 function bloom(){clearTimeout(flower);flower=setTimeout(()=>{flower=0;rings()},1900);rings()}
-function light(i){const k=shape().pat[i];document.querySelectorAll('#main [data-n]').forEach(g=>{const c=g.firstElementChild,h=g.dataset.n==='m'+k;c.setAttribute('fill',h?'var(--yellow)':c.dataset.b);c.setAttribute('r',h?23:19)});
+// 今弾く所は黄色で大きく、次に弾く所は赤い輪、ほかはうすくする
+function light(i,j){const p=shape().pat,k=p[i],nx=i<0?-1:p[j];document.querySelectorAll('#main [data-n]').forEach(g=>{const c=g.firstElementChild,h=i>=0&&g.dataset.n==='m'+k,x=!h&&i>=0&&g.dataset.n==='m'+nx;c.setAttribute('fill',h?'var(--yellow)':c.dataset.b);c.setAttribute('r',h?26:x?21:19);c.setAttribute('stroke',x?'var(--red)':'var(--ink)');c.setAttribute('stroke-width',h||x?6:3);g.setAttribute('opacity',i<0||h||x?1:.35)});
  document.querySelectorAll('#tab [data-t]').forEach(g=>{const h=+g.dataset.t===i;g.firstElementChild.setAttribute('fill',h?'var(--yellow)':'var(--bg)')})}
 // [名前, 終わる音, ルート（ド=0）, コードの音（ルートからの半音の数）]
 const CHORDS=[['C#sus2',68,1,[0,2,7]],['D#sus4',70,3,[0,5,7]],['G#/G',72,8,[0,4,7]],['Fm7',75,5,[0,3,7,10]]],DEG=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
@@ -509,7 +509,7 @@ function pump(){
  while(next<ac.currentTime+.12){const q=tick%4===0;
   if(q){beep(next,1000,.5);beatT=next;beatN=tick/4}else if((per===4||tick%4===2))beep(next,700,.1);
   const step=per===4?1:2;if(tick%step){next+=15/bpm;tick++;continue}
-  const sq=seq(),n=sq[(tick/step)%sq.length];{const z=line()[n];pluck(z[0],z[1],next,.4);setTimeout(()=>on&&shake($('main').firstElementChild,z[0],z[1]),Math.max(0,(next-ac.currentTime)*1000))}setTimeout(()=>on&&light(n),Math.max(0,(next-ac.currentTime)*1000));
+  const sq=seq(),n=sq[(tick/step)%sq.length],nn=sq[(tick/step+1)%sq.length];{const z=line()[n];pluck(z[0],z[1],next,.4);setTimeout(()=>on&&shake($('main').firstElementChild,z[0],z[1]),Math.max(0,(next-ac.currentTime)*1000))}setTimeout(()=>on&&light(n,nn),Math.max(0,(next-ac.currentTime)*1000));
   next+=15/bpm;tick++}
 }
 function stop(){on=false;mouth(feel);swing(0);Object.values(voice).forEach(v=>v.g.gain.setTargetAtTime(0,ac.currentTime,.03));clearInterval(loop);light(-1);$('playB').textContent='お手本を鳴らす';screenOff()}
@@ -529,7 +529,7 @@ function cover(v){veil=v;$('play-s').classList.toggle('veil',v);$('hide').textCo
 function tools(){const i=run&&items(run.day).find(i=>i.id===run.id);$('hide').hidden=!veil&&!i?.hide}
 
 
-function neck(){const q=shape();const deg=back&&cd>=0;$('main').innerHTML=board(deg?degrees(q):q.notes,q.lo,'m');$('capT').textContent=deg?'R と紫はルート。黄色はほかのコードの音。数字は度数で、♭は半音低い。':'数字は指（1 人差し指、2 中指、3 薬指、4 小指）。紫が中心の音。';$('tab').innerHTML=tab(line());drawn=99;rings();$('posT').textContent=back?'この音だけで弾く':'ここを押さえる';if(back)chords()}
+function neck(){const q=shape();const deg=back&&cd>=0;$('main').innerHTML=board(deg?degrees(q):q.notes,q.lo,'m');$('capT').textContent=deg?'R と紫はルート。黄色はほかのコードの音。数字は度数で、♭は半音低い。':'数字は指（1 人差し指、2 中指、3 薬指、4 小指）。紫が中心の音。';$('tab').innerHTML=tab(line());drawn=99;rings();$('posT').textContent=back?'この音だけで弾く':'光った所を順に弾く';if(back)chords()}
 // 地図の場所：PASS は1〜4の合格の条件。ROAD は5〜10（w 時期、n 名前、t 1日、p 合格の条件、s 途中の目標）
 const PASS=[["4つの音を見ないで、1拍に2つ・80 で3回弾ける", "花に亡霊の4小節を 1.0倍で弾ける", "夢現に合わせた2小節のソロを録音した"], ["花に亡霊の形を、1拍に2つ・100 で3回弾ける", "花に亡霊のギターソロを 0.75倍で最後まで弾ける", "コードに合う音で終わる、4小節のソロを録音した"], ["6本の弦のスケールを、1拍に4つ・60 で3回弾ける", "ただ君に晴れのギターソロを 0.75倍で最後まで弾ける", "8小節の案を録音した"], ["1拍に4つ・70 で3回弾ける", "Just the two of us の最初の4小節を 1.0倍で弾ける", "夢現の8小節のソロを、止まらずに録音した"]];
 const ROAD=[{"w": "2027年4〜6月", "n": "スケールの5つの形", "t": "45分", "p": ["5つの形を続けて、1拍に4つ・60 で上り下りできる。ルートの場所も言える", "花に亡霊のギターソロを 1.0倍（BPM 90）で弾ける", "自分の1曲に、4小節のギターのフレーズを入れた"], "s": [["4月", "3つ目と4つ目の形を覚える。スカーのイントロを 0.75倍で弾く"], ["5月", "5つ目の形を覚える。スカーのイントロを 1.0倍で弾く"], ["6月", "コードの音を、度数を言いながらたどる。花に亡霊のソロを 1.0倍に上げる"]]}, {"w": "2027年7〜9月", "n": "1曲通して弾く", "t": "60分", "p": ["カッティングを、1拍に4つ・80 で1分続けられる", "ヨルシカの1曲を、音源と一緒に最後まで弾ける", "自分の1曲に、リフを使った8小節のイントロを録音した"], "s": [["7月", "曲を決めて、イントロとAメロを弾く。カッティングは 60 から"], ["8月", "Bメロとサビを足して、0.75倍で通す。4小節を耳コピする。お手本の曲に近い音をアンプで作る"], ["9月", "ソロを足して、1.0倍で通す"]]}, {"w": "2027年10〜12月", "n": "アドリブ", "t": "60分", "p": ["3つのキーで、5つの形を弾ける", "7th や 9th のコードを10個、見ないで押さえて、ルートと度数を言える", "伴奏に合わせた1分のアドリブを録音した"], "s": [["10月", "2つ目のキーで5つの形。Just the two of us を 0.75倍で最後まで"], ["11月", "3つ目のキー。Isn't She Lovely を弾く。30秒のアドリブを録音"], ["12月", "1分のアドリブを録音。ライブで1曲、エレキのソロを弾く"]]}, {"w": "2028年1〜6月", "n": "速いソロ", "t": "60分", "p": ["12のキーのスケールを弾ける。1つは、1拍に4つ・120 で3回弾ける", "速いソロ1曲を 1.0倍で弾ける", "自分の2曲のギターを全部録音した"], "s": [["1〜2月", "1拍に4つ・100。キーを6つに増やす。速いソロ1曲目を 0.5倍で最後まで"], ["3〜4月", "1拍に4つ・110。キーを9つに増やす。1曲目を 0.75倍、自分の1曲目を録音"], ["5〜6月", "1拍に4つ・120。12のキー。1曲目を 1.0倍。速いソロ2曲目を始める。自分の2曲目を録音"]]}, {"w": "2028年7〜12月", "n": "ソロギター", "t": "60〜90分", "p": ["ソロギターを3曲、最後まで弾ける", "自分の1曲をソロギターに編曲した", "1曲を人前で最後まで弾いた"], "s": [["7〜8月", "1曲目を最後まで。メロディとコードを同時に鳴らす"], ["9〜10月", "2曲目を最後まで。自分の曲を編曲する。ベースかドラムの人と1曲合わせる"], ["11〜12月", "3曲目を最後まで。ライブで1曲弾く"]]}, {"w": "2029年", "n": "その場でソロを作る", "t": "60〜90分", "p": ["コピーしたフレーズ20個を、3つのキーで弾ける", "初めて聴く伴奏3つで、1分ずつソロを弾ける", "新しい曲のギターを全部自分で作った"], "s": [["1〜4月", "コピーしたフレーズを20個選んで、3つのキーで弾く。度数でも言えるようにする"], ["5〜8月", "週に1回、初めて聴く伴奏で30秒のソロを録音。4小節の耳コピを10分以内に"], ["9〜12月", "1分に伸ばす。新しい曲のギターを作って録音"]]}];
