@@ -342,7 +342,16 @@ function clock(){const nx=offer&&!run&&cur===today()&&!$('play-s').hidden?nextIt
  if(run){$('tm').textContent=mmss(left());$('ring')?.setAttribute('stroke-dashoffset',run.total?left()/run.total-1:0)}}
 function screenOn(){if(lock||!(run||on))return;navigator.wakeLock?.request('screen').then(l=>{if(run||on){lock=l;l.addEventListener('release',()=>lock=null)}else l.release()}).catch(()=>{})}
 function screenOff(){if(run||on)return;lock?.release?.().catch(()=>{});lock=null}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)screenOn()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){screenOn();renew()}});
+// 新しい版が出ていたら読み込み直す。練習中・再生中・入力中は、終わるまで待つ
+const RENEW_MS=60000,RENEW_KEY='gtr-renewed',openedAt=Date.parse(document.lastModified);
+const inUse=()=>!!run||on||vmOn||fbMode!=='view'||!!$('io').value||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||(playerOk&&[1,3].includes(player.getPlayerState?.()));
+async function renew(){if(document.hidden||inUse())return;
+ try{const h=(await fetch(location.pathname,{method:'HEAD',cache:'no-store'})).headers.get('last-modified'),t=Date.parse(h);
+  if(!t||!(t>openedAt)||sessionStorage.getItem(RENEW_KEY)===h)return;
+  await fetch(location.href.split('#')[0],{cache:'reload'});if(inUse())return;
+  sessionStorage.setItem(RENEW_KEY,h);flush();location.reload()}catch(e){console.info('新しい版を確かめられませんでした',e.message)}}
+setInterval(renew,RENEW_MS);setTimeout(renew,3000);
 function begin(i){audio();offer=false;opened=null;run={id:i.id,t:i.t,d:i.d,day:cur,end:Date.now()+i.m*60000,rest:null,rv:i.rv?.[0],total:i.m*60};cover(!!i.hide);keep();screenOn();
  if(back!==!!i.back)kind(!!i.back);
  if(i.pos){if(pos!==i.pos)setPos(i.pos);history.replaceState(null,'','#play');go('play')}
