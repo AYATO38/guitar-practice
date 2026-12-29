@@ -147,7 +147,7 @@ body.busy .status{padding-bottom:110px}
 <section class="wrap"><label class="btn go pickf">動画ファイルを選ぶ<input type="file" accept="video/*" multiple id="mvF"></label><p class="muted" id="mvS" aria-live="polite"></p><button class="btn sm" id="mvC" hidden>やめる</button><p class="muted">読んだ動画は、この端末の中に残る。外には出ない。</p><div id="srcB"></div><div id="mv" hidden></div></section></div>
 <div class="screen" id="today-s">
 <div class="yellow"><div class="yellow-in"><div><p class="eyebrow" id="eb" hidden>前の記録</p><p class="hero-label" id="date"></p><div class="big"><i id="cnt">0</i><small id="of"></small></div><p class="hero-note" id="phase"></p></div><div class="doodle"><svg viewBox="0 0 300 300" aria-hidden="true"><g transform="translate(112 190) rotate(-20)"><rect x="-9" y="-168" width="18" height="124" fill="var(--beige)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -144H9M-9 -122H9M-9 -101H9M-9 -81H9" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -168L-14 -204Q8 -214 16 -196L10 -168Z" fill="var(--purple)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -44C-30 -40 -32 -72 -48 -66C-64 -58 -54 -30 -47 -14C-42 0 -60 10 -62 34C-64 68 -32 82 0 82C32 82 64 68 62 34C60 10 42 2 45 -12C49 -26 60 -42 47 -53C35 -62 30 -42 14 -44Z" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 -8H28C38 14 24 40 32 60C8 54 -22 44 -24 -8Z" fill="var(--lav)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 -44V-26H12V-44" fill="var(--beige)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15 0H15M-15 18H15M-15 36H15" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><circle cx="42" cy="44" r="5" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(6 236 214)"><rect x="196" y="160" width="86" height="98" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 184H282" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="212" cy="172" r="3" fill="var(--ink)"/><circle cx="226" cy="172" r="3" fill="var(--ink)"/><circle cx="239" cy="221" r="25" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="239" cy="221" r="8" fill="var(--ink)"/></g><path d="M196 92V52L230 43V82" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="188" cy="94" rx="10" ry="8" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="222" cy="85" rx="10" ry="8" fill="var(--green)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 134L264 120M274 146L288 140" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="all"></div></div><div id="week"></div></div></div>
-<section class="wrap" id="songW"><div id="songC"></div></section><section class="wrap"><div class="line"><h2 id="menuT">今日のコース</h2><div id="mode"><button data-m="30">30分</button><button data-m="15">15分</button></div></div>
+<section class="wrap" id="songW"><div id="songC"></div></section><section class="wrap"><div class="line"><h2 id="menuT">今日のコース</h2><div id="mode"><button data-m="45">45分</button><button data-m="30">30分</button><button data-m="15">15分</button></div></div>
 <div id="course"></div><button class="btn dark" id="startB">はじめる</button><div id="menu"></div><div id="idea" hidden></div><div id="padT"></div>
 <div id="vid" hidden><div id="ytb"><div id="yt"></div></div><div id="fb" hidden></div>
 <div class="ctl"><span>速さ</span><div class="row" id="rate"><button class="btn sm" data-r="0.25">0.25</button><button class="btn sm" data-r="0.5">0.5</button><button class="btn sm" data-r="0.75">0.75</button><button class="btn sm" data-r="1">1.0</button></div></div><button class="btn" id="cpB" hidden></button>
@@ -280,9 +280,9 @@ function tab(notes){
 }
 
 // ---- 記録（1日1件） ----
-let days={},col=null,ready=false,cur=today(),autoDay=true,timer=0,mode=ls.get('mode')||'30';
+let days={},col=null,ready=false,cur=today(),autoDay=true,timer=0,mode=ls.get('mode')||'45';if(!ls.get('modeLong')){if(mode==='30')mode='45';ls.set('mode',mode);ls.set('modeLong','45')}
 // 軽めの週は15分から始める（途中で変えた分はそのまま）
-{const k=weekNo(today()),p=ls.get('modeWk');if(p!==String(k)){if(WEEKS[k].easy)mode='15';else if(WEEKS[+p]?.easy)mode='30';ls.set('mode',mode);ls.set('modeWk',k)}}
+{const k=weekNo(today()),p=ls.get('modeWk');if(p!==String(k)){if(WEEKS[k].easy)mode='15';else if(WEEKS[+p]?.easy)mode=ls.get('modeLong')||'45';ls.set('mode',mode);ls.set('modeWk',k)}}
 const blank=()=>({mode,done:{},bests:{},rec:false,note:''});
 const rec=()=>({...blank(),...days[cur]});
 const say=t=>$('state').textContent=t;
@@ -314,16 +314,16 @@ try{const o=JSON.parse(ls.get('run')||'null');if(o&&o.day===today()&&o.id&&(o.en
 const keep=()=>ls.set('run',JSON.stringify(run));
 const makePos=w=>(w.o[2]||w.s[2]).pos;
 function items(date=cur){const w=wk(weekNo(date)),n=dayNo(date),day=((n%7)+7)%7;
- const it=(id,t,d,m30,m15,x={})=>({id,t,d,m:mode==='30'?m30:m15,...x}),vid=v=>v[1]?{v:v[1]}:{};
+ const it=(id,t,d,m30,m15,x={})=>({id,t,d,m:mode==='15'?m15:mode==='45'?x.m45??m30:m30,...x}),vid=v=>v[1]?{v:v[1]}:{};
  // 奏法の最後の1分は、前に習ったもの。1日おきに、直前のものと、もっと前のものを出す
  const old=WEEKS.slice(0,w.i).map(v=>v.t[0]).filter((v,i,a)=>v[1]&&v[0]!==w.t[0][0]&&a.findIndex(z=>z[0]===v[0])===i),rv=old.length?old[n%2?n%old.length:old.length-1]:null;
  const week=makePos(w),idea=ideaOf(w)?.days[day];
  // 新しい奏法の初日だけ、基礎練10分・コピー10分にする（先の日付は、その週の月曜を初日とみなす）
- const seen=Object.keys(days).some(v=>v<date&&days[v].done?.tech&&wk(weekNo(v)).t[0][0]===w.t[0][0]),fresh=mode==='30'&&w.t[0][1]&&!seen&&(date<=today()||(day===0&&WEEKS.findIndex(v=>v.t[0][0]===w.t[0][0])===w.i));
- const list=day===6?[it('sunday','録音して聴く','今週のコピーとソロを1回ずつ。先週の音と比べる。',10,5),it('ear','耳コピ','好きな曲から、歌える2小節を1つ選ぶ。TAB譜を見ずに音を探す。全部見つけたら「終わり」を押すと、かかった分数が残る。',10,5),
-  it('impro','アドリブ','夢現のAメロを流して、図の音だけで弾く。作ったソロは使わない。間違えても止まらない。',5,5,{pos:week,back:true}),it('free','好きに弾く','弾きたい曲を弾く。',5,0)]
+ const seen=Object.keys(days).some(v=>v<date&&days[v].done?.tech&&wk(weekNo(v)).t[0][0]===w.t[0][0]),fresh=mode!=='15'&&w.t[0][1]&&!seen&&(date<=today()||(day===0&&WEEKS.findIndex(v=>v.t[0][0]===w.t[0][0])===w.i));
+ const list=day===6?[it('sunday','録音して聴く','今週のコピーとソロを1回ずつ。先週の音と比べる。',10,5),it('ear','耳コピ','好きな曲から、歌える2小節を1つ選ぶ。TAB譜を見ずに音を探す。全部見つけたら「終わり」を押すと、かかった分数が残る。',10,5,{m45:15}),
+  it('impro','アドリブ','夢現のAメロを流して、図の音だけで弾く。作ったソロは使わない。間違えても止まらない。',5,5,{pos:week,back:true,m45:10}),it('free','好きに弾く','弾きたい曲を弾く。',5,0,{m45:10})]
  :[it('tech','基礎練','上から順に弾く。時間が来ると、次へ移る。',fresh?10:5,3,{steps:baseSteps(w,day,fresh,rv)}),
-  it('phrase','コピー：'+w.c[0][0],w.c[1],fresh?10:15,7,vid(w.c[0])),
+  it('phrase','コピー：'+w.c[0][0],w.c[1]+(mode==='15'?'':'止まった1〜2小節だけをくり返す時間を、半分以上にする。'),fresh?10:15,7,{...vid(w.c[0]),m45:fresh?25:30}),
   it('scale','考え方：'+(idea?idea[0]:w.s[0]),(idea?(w.i===1?'2回目の週は、図を見る前に答えを言う。':'')+idea[1]:w.s[1])+(mode==='15'?'残りの時間で、今日の考え方を使って自分の2小節を弾く。':''),5,5),
   w.r&&day===3?it('adlib',w.r[0],w.r[1],5,0,{pos:13,back:true}):it('adlib',w.o[0],idea?`カポを外す。${idea[3]}`:w.o[1],5,0,{pos:week,back:true})];
  return list.filter(i=>i.m).map((i,k)=>k?i:{...i,d:'チューニングを合わせてから。'+i.d})}
@@ -480,7 +480,7 @@ burst:{what:'4音だけを速く弾いて、すぐ止まる。止まっている
  fix:[['4音がつぶれる','同じ4音を半分の速さで弾き、指の順番を確かめる'],['力が入る','休みを1拍長くする'],['最後の音が消える','4つ目の指を、休みの間も押さえておく']],
  ex:[['1本の弦で','3音目までが16分。4音目で止まる。',70,110,many(4,'3-5:1 3-7:1 3-5:1 3-7:5')],['弦をまたいで','2音ずつで弦が変わる。',70,110,'1-8:1 1-5:1 2-8:1 2-5:5 2-8:1 2-5:1 3-7:1 3-5:5 1-8:1 1-5:1 2-8:1 2-5:5 3-7:1 3-5:1 4-7:1 4-5:5']]}});
 // 基礎練の中身。先に習った奏法のおさらいは、30分の日の最後の1分
-function baseSteps(w,day,fresh,rv){const s30=mode==='30',o=ORDERS[day%3],weak=BASICS.slice(1).reduce((a,k)=>techAt(k)<techAt(a)?k:a,BASICS[1+day%5]),k=day<5?BASICS[day+1]:weak,m=fresh?7:s30?2:1,rev=s30&&rv?1:0;
+function baseSteps(w,day,fresh,rv){const s30=mode!=='15',o=ORDERS[day%3],weak=BASICS.slice(1).reduce((a,k)=>techAt(k)<techAt(a)?k:a,BASICS[1+day%5]),k=day<5?BASICS[day+1]:weak,m=fresh?7:s30?2:1,rev=s30&&rv?1:0;
  return [{k:'chroma',n:'クロマチック',m:1,d:`指の順番は ${o}。${PITCH}`},{k,n:T[k][0],m:s30?2:1,d:day<5?LESSON[k].what:'今週の基礎練で、いちばん弾けなかったものを弾く。下の一覧からも選べる。'},
   {k:techOf(w.t[0]),n:w.t[0][0],m:m-rev,d:(fresh?'初日。「弾き方」を読んでから弾く。':'')+w.t[1]},...(rev?[{k:techOf(rv),n:'おさらい：'+rv[0],m:1,d:`前に習った「${rv[0]}」のおさらい。`}]:[])]}
 const stepAt=r=>{let t=r.total-left();return r.steps.findIndex(s=>(t-=s.m*60)<0)};
@@ -1031,7 +1031,7 @@ setInterval(()=>{
 },500);
 $('menu').onclick=e=>{const sm=e.target.closest('[data-scm]')?.dataset.scm;if(sm)return scOpen(sm);const k=e.target.closest('[data-les]')?.dataset.les;if(k!=null){techSel=k||null;history.replaceState(null,'','#play');return go('play')}const b=e.target.closest('[data-g]');if(!b)return;const i=items().find(i=>i.id===b.dataset.g);if(i)begin(i)};
 $('menu').onchange=e=>{const c=e.target.dataset.c;if(!c)return;opened=null;fresh=e.target.checked?c:'';const was=allDone();save(donePatch(c,e.target.checked));if(c==='sunday')$('rec').checked=e.target.checked;menu();fresh='';if(!was&&allDone()){strum();mood('joy',2500)}};
-$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;ls.set('mode',m);menu()}};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;ls.set('mode',m);if(m!=='15')ls.set('modeLong',m);menu()}};
 
 // ---- メトロノーム ----
 let ac=null,out=null,beatT=0,beatN=0,flower=0,fresh='',on=false,next=0,tick=0,loop=0,lock=null,bpm=60,hits=0,back=false,pos=SHAPE[ls.get('shape')]?+ls.get('shape'):4,realOut;
