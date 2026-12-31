@@ -18,7 +18,8 @@ svg{display:block;user-select:none;-webkit-user-select:none}
 .bar{position:sticky;top:0;z-index:20;background:var(--bg)}.bar-in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:28px;padding:14px 16px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px}.logo svg{width:26px;height:26px}
 .tabs{display:flex;gap:22px}.tabs button{border:0;background:none;padding:6px 0;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:3px solid transparent}
-.tabs button[aria-current=page]{border-color:var(--yellow)}.tabs svg{display:none;width:22px;height:22px}
+.tabs button[aria-current=page]{border-color:var(--yellow)}.subs{display:flex;gap:4px;max-width:760px;margin:0 auto;padding:4px 16px 12px}.subs[hidden]{display:none}.subs button{flex:1 1 0;min-width:0;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;padding:0 4px;cursor:pointer}.subs button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs svg{display:none;width:22px;height:22px}
 .screen{display:flex;flex-direction:column;gap:48px;padding-bottom:40px}
 .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:18px}
 .yellow{margin:0 16px;background:var(--yellow)}
@@ -124,7 +125,7 @@ body.busy .status{padding-bottom:110px}
 .bar{position:static}.bar-in{padding:0}.logo{display:none}
 .tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;gap:2px;background:var(--ink);box-shadow:0 -6px 20px #0003;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabs button{flex:1 1 0;min-width:0;white-space:nowrap;flex-direction:column;justify-content:center;gap:2px;font-size:11px;padding:4px 0;min-height:50px;border:0;border-radius:14px;color:#fff}
-.tabs button[aria-current=page]{background:var(--yellow);color:var(--ink)}.tabs svg{display:block}
+.tabs button[aria-current=page]{background:var(--yellow);color:var(--ink)}.tabs svg{display:block}.subs{padding:10px 8px 6px}
 .screen{gap:32px;padding-bottom:16px}.yellow{margin:8px 8px 0}.yellow-in{grid-template-columns:minmax(0,1fr) 112px;align-items:start;padding:22px 16px 20px;gap:8px}
 #play-s .yellow-in{grid-template-columns:minmax(0,1fr) 92px;align-items:center;padding:16px}#play-s{gap:16px}
 .big{font-size:56px;margin-top:4px}.hero-label{font-size:17px}.sec h2{font-size:16px}.wrap{gap:14px}.panel{padding:12px 8px}
@@ -133,14 +134,11 @@ body.busy .status{padding-bottom:110px}
 </style></head><body><header class="bar"><div class="bar-in"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C12 29 3 14 3 9C3 4 9 3 16 3S29 4 29 9C29 14 20 29 16 29Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.2"/></svg>エレキギターの練習</span>
 <nav class="tabs" id="tabs" aria-label="画面">
 <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>今日</button>
-<button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C9 21 4 12 4 7.500C4 3.500 8 3 12 3S20 3.500 20 7.500C20 12 15 21 12 21Z"/></svg>奏法</button>
-<button data-tab="chord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16M4 4v17M12 4v17M20 4v17M4 21h16"/><circle cx="12" cy="13" r="3" fill="currentColor"/></svg>コード</button>
-<button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6v6H3zM15 5h6v6h-6zM3 17h6M15 17h6M10 8h4M12.500 6.500L14 8l-1.500 1.500"/></svg>進行</button>
-<button data-tab="scale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><circle cx="5" cy="15" r="2" fill="currentColor"/><circle cx="10" cy="11.500" r="2" fill="currentColor"/><circle cx="15" cy="8" r="2" fill="currentColor"/><circle cx="20" cy="4.500" r="2" fill="currentColor"/></svg>スケール</button>
 <button data-tab="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h4M17 12h4M3 18h18"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>TAB</button>
-<button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>記録</button>
-<button data-tab="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>目標</button>
+<button data-grp="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>調べる</button>
+<button data-grp="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>記録・目標</button>
 </nav></div></header>
+<div id="subs"><nav class="subs" data-sub="ref" aria-label="調べる" hidden><button data-tab="chord">コード</button><button data-tab="scale">スケール</button><button data-tab="prog">進行</button><button data-tab="play">奏法</button></nav><nav class="subs" data-sub="rec" aria-label="記録・目標" hidden><button data-tab="log">記録</button><button data-tab="goal">目標</button></nav></div>
 <main>
 <div class="screen" id="tab-s" hidden>
 <div class="yellow"><div class="yellow-in"><div><p class="hero-label">動画に合わせて指板を光らせる</p><p class="hero-note">鳴っている音が赤くなる TAB の動画を選ぶと、自動で光る。</p></div></div></div>
@@ -601,9 +599,11 @@ const techOff=()=>{exStop();songOff();techSel=null;techKey0='';$('techD').innerH
 $('techL').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;techSel=k;techDraw();$('techD').scrollIntoView()};
 $('techD').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bpm){songPause();return exPlay(b)}if(b.dataset.sg||b.dataset.sr)return songDo(b.dataset);if('x' in b.dataset){techOff();techDraw();return}if(b.dataset.st)save({tk:{...days[START]?.tk,[techSel]:+b.dataset.st}},0,START)};
 const TABS=['today','play','chord','prog','scale','tab','log','goal'];
+const GRP={ref:['chord','scale','prog','play'],rec:['log','goal']};
+function navDraw(t){for(const g in GRP){const on=GRP[g].includes(t),b=document.querySelector(`[data-grp=${g}]`);document.querySelector(`[data-sub=${g}]`).hidden=!on;b.toggleAttribute('aria-current',on);if(on)b.setAttribute('aria-current','page')}if(GRP.ref.includes(t))ls.set('ref',t)}
 let tabMode=false;
-function go(t,top=true){exStop();mvStop();t=TABS.includes(t)?t:'today';const was=tabMode;tabMode=t==='tab';TABS.forEach(k=>{$(k+'-s').hidden=k!==t;document.querySelector(`[data-tab=${k}]`).toggleAttribute('aria-current',k===t);if(k===t)document.querySelector(`[data-tab=${k}]`).setAttribute('aria-current','page')});if(tabMode)$('today-s').hidden=false;$('today-s').classList.toggle('tabmode',tabMode);if(was!==tabMode){quiet();fbMode='view';scan=NOSCAN;menu();if(tabMode)srcDraw()}if(top)scrollTo(0,0);if(t==='play'){if(run?.id==='tech')techSel??=(run.steps?run.steps[run.step]?.k:techOf(wkOn(run.day).t[0]))??null;techDraw()}else techOff();if(t==='chord')chordDraw();if(t==='prog')pgDraw();if(t==='scale')scaleDraw();if(t==='log')pick(cur);if(t==='today')course();clock()}
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab!=='today')quiet();history.replaceState(null,'','#'+b.dataset.tab);go(b.dataset.tab)}};
+function go(t,top=true){exStop();mvStop();t=TABS.includes(t)?t:'today';const was=tabMode;tabMode=t==='tab';TABS.forEach(k=>{$(k+'-s').hidden=k!==t;document.querySelector(`[data-tab=${k}]`).toggleAttribute('aria-current',k===t);if(k===t)document.querySelector(`[data-tab=${k}]`).setAttribute('aria-current','page')});navDraw(t);if(tabMode)$('today-s').hidden=false;$('today-s').classList.toggle('tabmode',tabMode);if(was!==tabMode){quiet();fbMode='view';scan=NOSCAN;menu();if(tabMode)srcDraw()}if(top)scrollTo(0,0);if(t==='play'){if(run?.id==='tech')techSel??=(run.steps?run.steps[run.step]?.k:techOf(wkOn(run.day).t[0]))??null;techDraw()}else techOff();if(t==='chord')chordDraw();if(t==='prog')pgDraw();if(t==='scale')scaleDraw();if(t==='log')pick(cur);if(t==='today')course();clock()}
+$('tabs').onclick=$('subs').onclick=e=>{const b=e.target.closest('[data-tab],[data-grp]');if(!b)return;const g=b.dataset.grp,v=ls.get('ref'),t=b.dataset.tab||(g==='ref'&&GRP.ref.includes(v)?v:GRP[g][0]);if(t!=='today')quiet();history.replaceState(null,'','#'+t);go(t)};
 addEventListener('hashchange',()=>{if(!openNotes())go(location.hash.slice(1))});
 function openNotes(){if(!takeNotes(location.hash))return false;history.replaceState(null,'',location.pathname+location.search);go('today');if(items().some(i=>i.id==='phrase')){opened='phrase';menu()}return true}
 // ---- 動画：YouTube をページの中で流す。速さ・くり返し・テンポの音 ----
